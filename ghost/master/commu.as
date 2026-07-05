@@ -1,5 +1,5 @@
 //Communication event:
-//How hard it's snowing, How many snow drifts, How many snow balls, How many snowmen, Snow drift depth dressups, Wind speed, Wind direction,
+//How hard it's snowing, How many snow drifts, How many snow balls, How many snowmen, Snow drift depth dressups
 //OnFlakesOfFancyStateNotify
 
 //!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!

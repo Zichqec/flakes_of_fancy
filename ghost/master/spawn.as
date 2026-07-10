@@ -1,3 +1,4 @@
+//———————————————————— Snowflakes ————————————————————
 function OnSpawnSnowflake
 {
 	local cmd = "";
@@ -9,6 +10,7 @@ function OnSpawnSnowflake
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
+	
 	output += "\![get,property,OnSpawnSnowflake@ActiveCheck" + cmd + "]";
 	return output;
 }
@@ -18,6 +20,8 @@ function OnSpawnSnowflake@ActiveCheck
 	local scopes = [];
 	for (local i = 0; i < Shiori.Reference.length; i++)
 	{
+		//Chooses how many flakes to spawn based on the user's snow amount choice
+		//This will need to be adjusted later if I add lighter options
 		if (Shiori.Reference[i] == "")
 		{
 			scopes.Add(i + 100);
@@ -33,6 +37,7 @@ function OnSpawnSnowflake@ActiveCheck
 		
 		for (local i = 0; i < scopes.length; i++)
 		{
+			//Select a random dressup
 			local rand = Random.GetIndex(0,SnowFlakeVariants.length);
 			local variant = SnowFlakeVariants[rand];
 		
@@ -45,17 +50,21 @@ function OnSpawnSnowflake@ActiveCheck
 	}
 }
 
+//Sets a variable for use in a later function
 function OnSpawnSnowflake@WidthCheck
 {
 	local rect = Shiori.Reference[0].Split(",");
+	//Right - left
 	FlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
 }
 
 //This is separate because I think the different types of spawning are overlapping and causing a bug...
 //Update: actually it was probably unnecessary to split this but i don't have time to undo that and test aaaaaa
+//This might be the cause of drifts spawning partway off screen, try to track that down...
 function OnSpawning@WidthCheck
 {
 	local rect = Shiori.Reference[0].Split(",");
+	//Right - left
 	NonFlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
 }
 
@@ -72,6 +81,7 @@ function OnSnowDriftPos
 
 function OnSpawnSnowflake@ChoosePosition
 {
+	//Select a monitor and a location on that monitor to spawn at
 	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
 	local leftbound = monitor.left;
 	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
@@ -86,14 +96,17 @@ function OnSpawnSnowflake@ChoosePosition
 	return output;
 }
 
+
+//———————————————————— Snow drifts ————————————————————
 //split this so i can embed stats thing
 function OnSpawnSnowdrift@ChoosePosition
 {
+	//Select a monitor and a location on that monitor to spawn at
 	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
 	local leftbound = monitor.left;
 	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
-	
 	local X = leftbound + position;
+	
 	
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
@@ -108,6 +121,7 @@ function OnSpawnSnowdrift
 	local scope = -1;
 	for (local i = 200; i < 300; i++)
 	{
+		//Pick the first available scope
 		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
 		{
 			scope = i;
@@ -117,12 +131,14 @@ function OnSpawnSnowdrift
 	
 	if (scope != -1)
 	{
+		//Choose a random dressup
 		local rand = Random.GetIndex(0,SnowDriftVariants.length);
 		local variant = SnowDriftVariants[rand];
 	
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
+		
 		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift variant,{variant},1]\![bind,Snow drift stage,0,1]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
@@ -151,6 +167,8 @@ function OnIncreaseSnowdrift
 	return output;
 }
 
+
+//———————————————————— Snowballs ————————————————————
 //TODO there was an odd bug here for a bit where i rolled up snowballs but they appeared in the wrong places... no idea why, investigate later?
 function OnMakeSnowBall
 {
@@ -166,12 +184,14 @@ function OnMakeSnowBall
 	
 	if (scope != -1)
 	{
+		//Choose a random dressup
 		local rand = Random.GetIndex(0,SnowBallVariants.length);
 		local variant = SnowBallVariants[rand];
 	
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
+		
 		output += "\p[{scope}]\![set,alpha,0]\s[3]\![bind,Snow ball variant,{variant},1]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 		output += "\![embed,OnSpawnSnowBall@ChoosePosition,{scope},{Shiori.Reference[0]}]";
@@ -190,6 +210,8 @@ function OnSpawnSnowBall@ChoosePosition
 	return output;
 }
 
+
+//———————————————————— Snowmen ————————————————————
 function OnSpawnSnowman(p)
 {
 	local scope = -1;
@@ -202,12 +224,14 @@ function OnSpawnSnowman(p)
 		}
 	}
 	
+	//Select a random dressup
 	local rand = Random.GetIndex(0,SnowManVariants.length);
 	local variant = SnowManVariants[rand];
 	
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
+	
 	output += "\p[{scope}]\![set,alpha,0]\s[4]\![bind,Snowman variant,{variant},1]";
 	output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 	output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";

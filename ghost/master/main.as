@@ -321,7 +321,7 @@ function OnSecondChange
 			local count = SnowdriftScopes().length;
 			local action = "new";
 			//TODO it might be nice to have the option to change the snow drift limit... for now, 25 is enough to prevent Problems™
-			if (count >= 25) action = "increase";
+			if (count >= 25) action = "increase"; //TODO I swear that the increases aren't happening until it's totally full on drifts...
 			else if (count >= 5 && Random.GetIndex(0,3) == 0) action = "increase";
 			
 			if (action == "increase") return C + "\![raise,OnIncreaseSnowdrift]";

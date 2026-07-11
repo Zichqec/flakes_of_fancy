@@ -42,6 +42,7 @@ function OnSpawnSnowflake@ActiveCheck
 			local variant = SnowFlakeVariants[rand];
 		
 			local scope = scopes[i];
+		
 			output += "\p[{scope}]\![set,alpha,0]\s[1]\![bind,Snowflake variant,{variant},1]";
 			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
 			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
@@ -68,6 +69,27 @@ function OnSpawning@WidthCheck
 	NonFlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
 }
 
+function OnSpawnSnowflake@ChoosePosition
+{
+	local scope = Shiori.Reference[0];
+	local surface = Shiori.Reference[1];
+	
+	//Select a monitor and a location on that monitor to spawn at
+	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
+	local leftbound = monitor.left;
+	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
+	local X = leftbound + position;
+	
+	local output = "";
+	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
+	else if (BalloonIsOpen()) output += "\C";
+	//TODO there's an issue where sometimes it spawns a flake and repeatedly fades it in... but that might be because I was messing with timerraise
+	output += "\p[{scope}]\![move,--X={X},--base=primaryscreen]\s[{surface}]\![set,alpha,100,500]";
+	return output;
+}
+
+
+//———————————————————— Snow drifts ————————————————————
 function OnSnowDriftPos
 {
 	local rect = Shiori.Reference[0].Split(",");
@@ -79,28 +101,12 @@ function OnSnowDriftPos
 	SnowDriftPos = {left: left, right: right, center: center, width: width};
 }
 
-function OnSpawnSnowflake@ChoosePosition
-{
-	//Select a monitor and a location on that monitor to spawn at
-	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
-	local leftbound = monitor.left;
-	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
-	
-	local X = leftbound + position;
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	//TODO there's an issue where sometimes it spawns a flake and repeatedly fades it in... but that might be because I was messing with timerraise
-	output += "\p[{Shiori.Reference[0]}]\![move,--X={X},--base=primaryscreen]\s[{Shiori.Reference[1]}]\![set,alpha,100,500]";
-	return output;
-}
-
-
-//———————————————————— Snow drifts ————————————————————
 //split this so i can embed stats thing
 function OnSpawnSnowdrift@ChoosePosition
 {
+	local scope = Shiori.Reference[0];
+	local surface = Shiori.Reference[1];
+	
 	//Select a monitor and a location on that monitor to spawn at
 	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
 	local leftbound = monitor.left;
@@ -112,7 +118,7 @@ function OnSpawnSnowdrift@ChoosePosition
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
 	//TODO there's an issue where sometimes it spawns a flake and repeatedly fades it in... but that might be because I was messing with timerraise
-	output += "\p[{Shiori.Reference[0]}]\![move,--X={X},--base=primaryscreen]\s[{Shiori.Reference[1]}]\![set,alpha,100,500]\![embed,OnSendStats]";
+	output += "\p[{scope}]\![move,--X={X},--base=primaryscreen]\s[{surface}]\![set,alpha,100,500]\![embed,OnSendStats]";
 	return output;
 }
 
@@ -154,17 +160,19 @@ function OnIncreaseSnowdrift
 		if (Surfaces["{i}"] != -1 && SnowDriftHeight["{i}"] < SnowDriftHeight.length) eligible.Add(i);
 	}
 	
-	if (eligible.length == 0) return;
-	
-	local rand = Random.GetIndex(0,eligible.length);
-	local character = eligible[rand];
-	local height = SnowDriftHeight["{character}"];
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{character}]\![bind,Snow drift stage,{height + 1},1]\![embed,OnSendStats]";
-	return output;
+	if (eligible.length > 0)
+	{
+		local rand = Random.GetIndex(0,eligible.length);
+		local scope = eligible[rand];
+		local height = SnowDriftHeight["{scope}"];
+		
+		local output = "";
+		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
+		else if (BalloonIsOpen()) output += "\C";
+		
+		output += "\p[{scope}]\![bind,Snow drift stage,{height + 1},1]\![embed,OnSendStats]";
+		return output;
+	}
 }
 
 
@@ -201,12 +209,15 @@ function OnMakeSnowBall
 
 function OnSpawnSnowBall@ChoosePosition
 {
+	local snowballscope = Shiori.Reference[0];
+	local snowdriftscope = Shiori.Reference[1];
+	
 	local X = SnowDriftPos.center - (NonFlakeWidth / 2).Floor();
 	
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[0]}]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![embed,OnSendStats]";
+	output += "\p[{snowdriftscope}]\s[-1]\p[{snowballscope}]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![embed,OnSendStats]";
 	return output;
 }
 

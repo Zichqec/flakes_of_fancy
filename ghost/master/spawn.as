@@ -217,7 +217,7 @@ function OnSpawnSnowBall@ChoosePosition
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{snowdriftscope}]\s[-1]\p[{snowballscope}]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![embed,OnSendStats]";
+	output += "\p[{snowdriftscope}]\s[-1]\p[{snowballscope}]\![set,alignmenttodesktop,bottom]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![set,alignmenttodesktop,free]\![embed,OnSendStats]";
 	return output;
 }
 

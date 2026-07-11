@@ -62,7 +62,7 @@ function OnChangeSnowRate
 	local time = Time.GetNowUnixEpoch();
 	LastFlakeTime = time;
 	LastDriftTime = time;
-	return "\![embed,OnSendStats]" + OnMainMenu();
+	return OnMainMenu() + "\![embed,OnSendStats]";
 }
 
 function OnChangeTalkInterval

@@ -15,6 +15,7 @@ function OnSpawnSnowflake
 	return output;
 }
 
+//TODO it would probably help with memory if i cleaned up any and all flakes that are not in use anymore... I wouldn't need this check for the others, just the flakes
 function OnSpawnSnowflake@ActiveCheck
 {
 	local scopes = [];
@@ -42,8 +43,11 @@ function OnSpawnSnowflake@ActiveCheck
 			local variant = SnowFlakeVariants[rand];
 		
 			local scope = scopes[i];
+			
+			local bind = "bind-noevent";
+			if (SnowFlakeVariantLatch) bind = "bind";
 		
-			output += "\p[{scope}]\![set,alpha,0]\s[1]\![bind,Snowflake variant,{variant},1]";
+			output += "\p[{scope}]\![set,alpha,0]\s[1]\![{bind},Snowflake variant,{variant},1]";
 			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
 			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
 		}

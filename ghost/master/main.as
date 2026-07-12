@@ -39,6 +39,21 @@ function OnAosoraLoad
 	InMainMenu = false;
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = false;
+	
+	SnowFlakeVariants = [];
+	SnowDriftVariants = [];
+	SnowBallVariants = [];
+	SnowManVariants = [];
+	
+	SnowDriftHeight = {};
+	
+	SnowFlakeVariantCheck = -1;
+	SnowDriftVariantCheck = -1;
+	SnowBallVariantCheck = -1;
+	SnowManVariantCheck = -1;
+	
+	//Latch is true when we need to send a snowflake variant as bind, and false when it needs to be bind-noevent
+	SnowFlakeVariantLatch = true;
 }
 
 function OnInitialize

@@ -2,13 +2,14 @@
 
 //Equivalent to YAYA ASEARCH (except it's just a yes or no, not a position finder)
 //there must be a better way... but i'm head empty......
+//TODO I'm not using this anymore, I think
 function InArray(key, array)
 {
 	for (local i = 0; i < array.length; i++)
 	{
-		if (key == array[i]) return 1;
+		if (key == array[i]) return true;
 	}
-	return 0;
+	return false;
 }
 
 function abs(num)

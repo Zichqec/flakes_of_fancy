@@ -54,6 +54,8 @@ function OnAosoraLoad
 	
 	//Latch is true when we need to send a snowflake variant as bind, and false when it needs to be bind-noevent
 	SnowFlakeVariantLatch = true;
+	SnowDriftStageCountLatch = true;
+	SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 }
 
 function OnInitialize
@@ -199,6 +201,7 @@ function OnShellChanged
 {
 	//return "\![embed,OnSendStats]";
 	ShellChangeStatsLatch = true;
+	SnowDriftHeightLatch = true;
 }
 
 function OnInstallComplete

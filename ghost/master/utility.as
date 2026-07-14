@@ -188,83 +188,52 @@ Reference3
 Reference4
     "script" if executed by a script, "user" if executed from the menu. [2.5.90~]
 */
-function OnDressupChanged
-{
-	//Setting these when Aosora loads instead, but leaving this here for reference
-	//SnowFlakeVariantCheck = -1;
-	//SnowDriftVariantCheck = -1;
-	//SnowBallVariantCheck = -1;
-	//SnowManVariantCheck = -1;
-	
-	//Snowflakes are special since we want to use bind-noevent for them when possible
-	if (SnowFlakeVariants.length == 0)
-	{
-		SnowFlakeVariantLatch = true;
-		if (Shiori.Reference[0] >= 100 && Shiori.Reference[0] < 200) SnowFlakeVariantCheck = Shiori.Reference[0];
-	}
-	else SnowFlakeVariantLatch = false;
-	
-	if (SnowDriftVariants.length == 0)
-	{
-		if (Shiori.Reference[0] >= 200 && Shiori.Reference[0] < 300) SnowDriftVariantCheck = Shiori.Reference[0];
-	}
-	if (SnowBallVariants.length == 0)
-	{
-		if (Shiori.Reference[0] >= 300 && Shiori.Reference[0] < 400) SnowBallVariantCheck = Shiori.Reference[0];
-	}
-	if (SnowManVariants.length == 0)
-	{
-		if (Shiori.Reference[0] >= 400 && Shiori.Reference[0] < 500) SnowManVariantCheck = Shiori.Reference[0];
-	}
-}
 
+/*
+
+OK SO i have changed it so that only snow *drifts* get dressups. HOWEVER. bearing in mind that snowmen might also........ um. you know, actually, i don't think i should support snowman dressups lol. that's a recipe for disaster.
+i think snowman variants should be able to handle it fine tbqh. like.......... don't complicate it. you do not want to copy these dressups to 100 characters, that is all, and also this poor loop cannot really handle it.
+
+SO THEN. requirements.
+We shouldn't assume that the characters come in order, assume they could be scrambled even if they are not.
+However, every character MUST have all the same number of drift buildup. I insist on it and will codify this.
+Therefore, we can latch onto the first character number that has the snow drift stage name, and scan the rest of the array for that. ... um. wait like can we literally search though, would that save me steps. hm.
+ANYWAY. search the rest of the array for that character number + snow drift stage, save all numbers it outputs (and probably sort them?)
+tada, have the list :sparkles:
+
+Then after that, just the usual checking for drift heights that I already have.
+We can set a latch for getting the stage numbers too.
+um...... this shoulllld occur on its own on bootup and any sort of reload + shell reload, so. should be fine. ... that does actually make OnDressupChanged not ideal for this though, come to think of it. So that was a bad step!
+
+*/
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
 function OnNotifyDressupInfo
 {
-	//Check if we need to gather any of the variants at all, skip all of this processing if not
-	//The lowest of these checks is 100, so I can get away with doing it like this instead of a bunch of OR checks
-	if (SnowFlakeVariantCheck + SnowDriftVariantCheck + SnowBallVariantCheck + SnowManVariantCheck > 0)
-	{
-		for (local i = 0; i < Shiori.Reference.length; i++)
-		{
-			local dressup = Shiori.Reference[i].Split((1).ToAscii());
-			
-			//Doing the checks up top means we only do 4 checks per loop instead of 8...
-			if (dressup[0] == SnowFlakeVariantCheck || dressup[0] == SnowDriftVariantCheck || dressup[0] == SnowBallVariantCheck || dressup[0] == SnowManVariantCheck)
-			{
-				//TODO i should uhm. make these names consistent and not have spaces... need to do that on the shell side
-				if (dressup[1] == "Snowflake variant") SnowFlakeVariants.Add(dressup[2]);
-				else if (dressup[1] == "Snow drift variant") SnowDriftVariants.Add(dressup[2]);
-				else if (dressup[1] == "Snow ball variant") SnowBallVariants.Add(dressup[2]);
-				else if (dressup[1] == "Snowman variant") SnowManVariants.Add(dressup[2]);
-			}
-		}
-		
-		SnowFlakeVariantCheck = -1;
-		SnowDriftVariantCheck = -1;
-		SnowBallVariantCheck = -1;
-		SnowManVariantCheck = -1;
-	}
-	
-	//Get snow drift height
-	//If this and the above both run when there's a lot, that's the closest this will get to the step count limit... but hopefully it'll be okay???
+	//Get snow drift height and max depth
+	SnowDriftHeight.Clear();
+	local stagecountscope = -1;
 	for (local i = 0; i < Shiori.Reference.length; i++)
 	{
 		local dressup = Shiori.Reference[i].Split((1).ToAscii());
 		
-		SnowDriftHeight = {};
-		
-		//I'm less concerned about the number of snowballs and snowmen, since those are made manually
-		//Therefore, the first check broadly cuts away snowflakes and nothing else, and if it passes that, then cut away non-drifts and any non-active dressups
-		if (dressup[0] >= 200)
+		if (dressup[1] == "Snow drift stage")
 		{
-			if (dressup[0] < 300 && dressup[4] == 1)
+			//If this dressup is on, save the character ID and stage number
+			if (dressup[4] == 1) SnowDriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
+			
+			//Get the list of possible snow drift heights as soon as applicable
+			//In an ideal world this should be the ONLY dressups...
+			if (SnowDriftStageCountLatch)
 			{
-				//If this is the stage dressup, save the character ID and stage number
-				if (dressup[1] == "Snow drift stage") SnowDriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
+				if (stagecountscope == -1) stagecountscope = dressup[0];
+				
+				//This means that you can only write the dressup names one way, but that's intentional and I will be codifying that naming scheme... it's a part of the stat share event, after all
+				//Will this cause an issue if the names get doubled for some reason...? I can't imagine why they would... it's a lot of extra steps to try and check for that, and this loop is feeling strain as it is
+				if (dressup[0] == stagecountscope) SnowDriftStageCount++;
 			}
 		}
 	}
+	if (stagecountscope != -1) SnowDriftStageCountLatch = false;
 }
 
 function OnDisplayChangeEx

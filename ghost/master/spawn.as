@@ -53,7 +53,6 @@ function OnSpawnSnowflake@ActiveCheck
 			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
 			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
 		}
-		return output;
 	}
 	return output;
 }

@@ -166,8 +166,7 @@ function OnIncreaseSnowdrift
 	
 	if (eligible.length > 0)
 	{
-		local rand = Random.GetIndex(0,eligible.length);
-		local scope = eligible[rand];
+		local scope = Random.Select(eligible);
 		local height = SnowDriftHeight["{scope}"];
 		
 		local output = "";

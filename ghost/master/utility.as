@@ -238,6 +238,7 @@ function OnNotifyDressupInfo
 	local output = "";
 	if (BalloonIsOpen()) output += "\C";
 	output += "\![embed,OnSendStats]"; //Send stats any time the depth changes
+	//TODO for some reason... sometimes this omits snow drifts from the list. ???????
 	return output;
 }
 

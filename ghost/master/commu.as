@@ -21,6 +21,8 @@ function OnSendStats
 		if (snowamounts[i].amount == Save.Data.SnowAmount) snowlevel = i;
 	}
 	
+	//TODO Sometimes......... it outputs a 0 even when there is NOTHING in the list. screams.
+	//It seems this happens when you add some drifts and then remove them again. I don't know what's wrong with it.
 	local driftheights = "";
 	local drifts = SnowDriftHeight.Keys();
 	for (local i = 0; i < drifts.length; i++)

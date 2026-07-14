@@ -13,6 +13,7 @@
 //TODO changing the snow amount in the menu needs to send the notify event lol
 //TODO it might be fun if clicking a snowflake made it disappear (but, if I group them together, this is perhaps not a good idea...)
 //TODO some of the chain dialogues are disappearing... weird??
+//TODO it would be nice if you could choose how many snowdrifts max (or indeed turn them entirely off). 0 10 25 50 75 100 ? Although I do feel like having 5 or so would also be nice... and I can fit that many! soooo mayyyybe?
 
 
 //———————————————————— Boot ————————————————————
@@ -67,6 +68,7 @@ function OnBoot
 //———————————————————— Talk control ————————————————————
 //IIRC the below calls this one, and this one does the actual call to randomtalk...
 //NOTE: chain talks don't come through this function............. or at least not if i prompt them
+//TODO currently all the dialogues are getting cut off by snowfall again
 function OnTimedTalk
 {
 	if (SnowmanScopes().length > 0)

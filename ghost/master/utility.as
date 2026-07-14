@@ -234,6 +234,11 @@ function OnNotifyDressupInfo
 		}
 	}
 	if (stagecountscope != -1) SnowDriftStageCountLatch = false;
+	
+	local output = "";
+	if (BalloonIsOpen()) output += "\C";
+	output += "\![embed,OnSendStats]"; //Send stats any time the depth changes
+	return output;
 }
 
 function OnDisplayChangeEx

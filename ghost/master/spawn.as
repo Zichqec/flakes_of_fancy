@@ -181,8 +181,7 @@ function OnIncreaseSnowdrift
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
 		
-		//TODO for some reason the final send stats when increasing the last drift to the last stage lags behind. Maybe the whole thing lags behind by one?
-		output += "\p[{scope}]\![bind,Snow drift stage,{height + 1},1]\![embed,OnSendStats]";
+		output += "\p[{scope}]\![bind,Snow drift stage,{height + 1},1]";
 		return output;
 	}
 }

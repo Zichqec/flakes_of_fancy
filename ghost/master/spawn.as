@@ -15,9 +15,9 @@ function OnSpawnSnowflake
 	return output;
 }
 
-//TODO it would probably help with memory if i cleaned up any and all flakes that are not in use anymore... I wouldn't need this check for the others, just the flakes
 function OnSpawnSnowflake@ActiveCheck
 {
+	local output = "";
 	local scopes = [];
 	for (local i = 0; i < Shiori.Reference.length; i++)
 	{
@@ -25,16 +25,18 @@ function OnSpawnSnowflake@ActiveCheck
 		//This will need to be adjusted later if I add lighter options
 		if (Shiori.Reference[i] == "")
 		{
-			scopes.Add(i + 100);
-			if (scopes.length >= Save.Data.SnowAmount) break;
+			if (scopes.length > Save.Data.SnowAmount)
+			{
+				if (Surfaces["{i + 100}"] != -1) output += "\p[{i + 100}]\s[-1]";
+			}
+			else scopes.Add(i + 100);
 		}
 	}
 	
 	if (scopes.length > 0)
 	{
-		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
+		if (InMainMenu) output = "\C\![__MAIN_MENU__]" + output;
+		else if (BalloonIsOpen()) output = "\C" + output;
 		
 		for (local i = 0; i < scopes.length; i++)
 		{
@@ -53,6 +55,7 @@ function OnSpawnSnowflake@ActiveCheck
 		}
 		return output;
 	}
+	return output;
 }
 
 //Sets a variable for use in a later function

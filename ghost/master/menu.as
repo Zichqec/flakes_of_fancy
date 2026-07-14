@@ -62,6 +62,7 @@ function OnChangeSnowRate
 	local time = Time.GetNowUnixEpoch();
 	LastFlakeTime = time;
 	LastDriftTime = time;
+	FlakeCleanupLatch = true;
 	return OnMainMenu() + "\![embed,OnSendStats]";
 }
 

@@ -39,11 +39,11 @@ function OnAosoraLoad
 	InMainMenu = false;
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = false;
-	
 	SnowFlakeVariants = [];
 	SnowDriftVariants = [];
 	SnowBallVariants = [];
 	SnowManVariants = [];
+	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	
 	SnowDriftHeight = {};
 	
@@ -315,9 +315,9 @@ function OnSecondChange
 	//This is janky and ideally I'd be able to replace it later... we'll see
 	if (Save.Data.TalkInterval > 0 && TalkTimer.RandomTalkElapsedSeconds >= TalkTimer.RandomTalkIntervalSeconds && cantalk) return;
 	
+	local currenttime = Time.GetNowUnixEpoch();
 	if (Save.Data.SnowAmount > 0)
 	{
-		local currenttime = Time.GetNowUnixEpoch();
 		
 		local C = "";
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
@@ -352,4 +352,36 @@ function OnSecondChange
 			return C + "\![raise,OnSpawnSnowflake]";
 		}
 	}
+	else
+	{
+		if (FlakeCleanupLatch)
+		{
+			//Once every 10 seconds because if something goes wrong I don't want it to overwhelm... and ideally this should capture all flakes on the first go
+			if (((currenttime - LastFlakeTime) % 10 == 0) && !BalloonIsOpen())
+			{
+				output += "\![it is the time]";
+				local cmd = "";
+				for (local i = 100; i < 200; i++)
+				{
+					cmd += ",currentghost.scope({i}).animation.num";
+				}
+				return "\![get,property,OnSnowflakeCleanup@ActiveCheck" + cmd + "]";
+			}
+		}
+	}
+}
+
+function OnSnowflakeCleanup@ActiveCheck
+{
+	FlakeCleanupLatch = false;
+	local output = "";
+	for (local i = 0; i < Shiori.Reference.length; i++)
+	{
+		if (Shiori.Reference[i] == "")
+		{
+			if (Surfaces["{i + 100}"] != -1) output += "\p[{i + 100}]\s[-1]";
+		}
+		else FlakeCleanupLatch = true; //If there's still an animation going, keep the latch set
+	}
+	return output;
 }

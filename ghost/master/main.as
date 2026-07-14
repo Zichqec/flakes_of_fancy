@@ -39,21 +39,10 @@ function OnAosoraLoad
 	InMainMenu = false;
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = false;
-	SnowFlakeVariants = [];
-	SnowDriftVariants = [];
-	SnowBallVariants = [];
-	SnowManVariants = [];
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	
 	SnowDriftHeight = {};
 	
-	SnowFlakeVariantCheck = -1;
-	SnowDriftVariantCheck = -1;
-	SnowBallVariantCheck = -1;
-	SnowManVariantCheck = -1;
-	
-	//Latch is true when we need to send a snowflake variant as bind, and false when it needs to be bind-noevent
-	SnowFlakeVariantLatch = true;
 	SnowDriftStageCountLatch = true;
 	SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 }

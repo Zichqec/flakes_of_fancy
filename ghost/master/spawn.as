@@ -40,16 +40,9 @@ function OnSpawnSnowflake@ActiveCheck
 		
 		for (local i = 0; i < scopes.length; i++)
 		{
-			//Select a random dressup
-			local rand = Random.GetIndex(0,SnowFlakeVariants.length);
-			local variant = SnowFlakeVariants[rand];
-		
 			local scope = scopes[i];
 			
-			local bind = "bind-noevent";
-			if (SnowFlakeVariantLatch) bind = "bind";
-		
-			output += "\p[{scope}]\![set,alpha,0]\s[1]\![{bind},Snowflake variant,{variant},1]";
+			output += "\p[{scope}]\![set,alpha,0]\s[1]";
 			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
 			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
 		}
@@ -143,15 +136,11 @@ function OnSpawnSnowdrift
 	
 	if (scope != -1)
 	{
-		//Choose a random dressup
-		local rand = Random.GetIndex(0,SnowDriftVariants.length);
-		local variant = SnowDriftVariants[rand];
-	
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
 		
-		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift variant,{variant},1]\![bind,Snow drift stage,0,1]";
+		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
 		return output;
@@ -216,15 +205,11 @@ function OnMakeSnowBall
 	
 	if (scope != -1)
 	{
-		//Choose a random dressup
-		local rand = Random.GetIndex(0,SnowBallVariants.length);
-		local variant = SnowBallVariants[rand];
-	
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
 		
-		output += "\p[{scope}]\![set,alpha,0]\s[3]\![bind,Snow ball variant,{variant},1]";
+		output += "\p[{scope}]\![set,alpha,0]\s[3]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 		output += "\![embed,OnSpawnSnowBall@ChoosePosition,{scope},{Shiori.Reference[0]}]";
 		return output;
@@ -259,15 +244,11 @@ function OnSpawnSnowman(p)
 		}
 	}
 	
-	//Select a random dressup
-	local rand = Random.GetIndex(0,SnowManVariants.length);
-	local variant = SnowManVariants[rand];
-	
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
 	
-	output += "\p[{scope}]\![set,alpha,0]\s[4]\![bind,Snowman variant,{variant},1]";
+	output += "\p[{scope}]\![set,alpha,0]\s[4]";
 	output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 	output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
 	output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";

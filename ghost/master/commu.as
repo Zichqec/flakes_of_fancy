@@ -26,7 +26,8 @@ function OnSendStats
 	for (local i = 0; i < drifts.length; i++)
 	{
 		local p = i + 200;
-		if (Surfaces.Contains("{p}") && Surfaces["{p}"] != -1)
+		//I still do not know why the surface can randomly get set to 10... making this check for 2 instead of -1 prevents that from being a problem, but I *should* try to track that down. What a pain...
+		if (Surfaces.Contains("{p}") && Surfaces["{p}"] == 2)
 		{
 			if (driftheights != "") driftheights += ",";
 			driftheights += SnowDriftHeight["{drifts[i]}"];

@@ -28,7 +28,7 @@ function OnSendStats
 		local p = i + 200;
 		if (Surfaces.Contains("{p}") && Surfaces["{p}"] != -1)
 		{
-			if (i > 0) driftheights += ",";
+			if (driftheights != "") driftheights += ",";
 			driftheights += SnowDriftHeight["{drifts[i]}"];
 		}
 	}

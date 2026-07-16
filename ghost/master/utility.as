@@ -210,6 +210,7 @@ um...... this shoulllld occur on its own on bootup and any sort of reload + shel
 function OnNotifyDressupInfo
 {
 	//Get snow drift height and max depth
+	//NOTE: It seems like this sends information for any surfaces that have been initialized, even if they are later cleared? I haven't 100% confirmed but that's what the outputs lead me to believe...
 	SnowDriftHeight.Clear();
 	local stagecountscope = -1;
 	for (local i = 0; i < Shiori.Reference.length; i++)
@@ -261,5 +262,36 @@ function OnDisplayChangeEx
 function OnSurfaceChange
 {
 	local ref = Shiori.Reference[2].Split(",");
+	LOG("             SURFACE CHANGE           ");
+	LOG("p{ref[0]} now using {ref[1]} | {Shiori.Reference[0]},{Shiori.Reference[1]},{Shiori.Reference[2]}");
 	Surfaces["{ref[0]}"] = ref[1].ToNumber();
+	SurfacesDebug["{ref[0]}"] = "{ref[0]}: {ref[1].ToNumber()}";
+}
+
+function LOG(log)
+{
+	Debug.WriteLine("{log}");
+}
+
+function ArrayDisplay(array)
+{
+	local output = "";
+	foreach (item in array)
+	{
+		if (output != "") output += ",";
+		output += "{item}";
+	}
+	return output;
+}
+
+function GetType(item)
+{
+	if (item.IsNull()) return "null";
+	else if (item.IsNan()) return "nan";
+	else if (item.IsString()) return "string";
+	else if (item.IsBoolean()) return "boolean";
+	else if (item.IsNumber()) return "number";
+	else if (item.InstanceOf(Map)) return "associative array";
+	else if (item.IsObject()) return "object";
+	return -1;
 }

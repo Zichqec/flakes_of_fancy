@@ -156,14 +156,14 @@ function OnIncreaseSnowdrift
 		//(Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
 		//Ok, so this check was DEFINITELY wrong from the start, but I never noticed because it was bumping into undefined behavior where if you set it to a dressup that doesn't exist it just won't change it. That's helpful, but it's not good to rely on undefined behavior, so I will change it.
 		//This could explain some of the oddness around drifts...
-		//Debug.WriteLine("Surfaces[`{i}`]: {Surfaces[`{i}`]}");
-		//Debug.WriteLine("SnowDriftHeight[`{i}`]: {SnowDriftHeight[`{i}`]}");
-		//Debug.WriteLine("SnowDriftStageCount - 1: {SnowDriftStageCount - 1}");
+		Debug.WriteLine("Surfaces[`{i}`]: {Surfaces[`{i}`]}");
+		Debug.WriteLine("SnowDriftHeight[`{i}`]: {SnowDriftHeight[`{i}`]}");
+		Debug.WriteLine("SnowDriftStageCount - 1: {SnowDriftStageCount - 1}");
 		//For some reason, at one point, p270 was set to 10 and I have no idea why.
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && SnowDriftHeight["{i}"] < SnowDriftStageCount - 1)
 		{
-			//Debug.WriteLine("Added {i}!!!");
+			Debug.WriteLine("Added {i}!!!");
 			eligible.Add(i);
 		}
 	}

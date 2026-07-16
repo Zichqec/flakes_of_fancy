@@ -30,6 +30,7 @@ function OnAosoraLoad
 	LastDriftTime = Time.GetNowUnixEpoch();
 	Monitor = [];
 	Surfaces = {};
+	SurfacesDebug = {};
 	stroke = 0;
 	TalkTimer.RandomTalkIntervalSeconds = Save.Data.TalkInterval;
 	TalkTimer.RandomTalk = OnTimedTalk;
@@ -53,6 +54,7 @@ function OnInitialize
 	if (Shiori.Reference[0] != "reload")
 	{
 		Surfaces.Clear();
+		SurfacesDebug.Clear();
 	}
 }
 

@@ -25,15 +25,28 @@ function OnSendStats
 	//It seems this happens when you add some drifts and then remove them again. I don't know what's wrong with it.
 	local driftheights = "";
 	local drifts = SnowDriftHeight.Keys();
+	LOG("====================================================================");
+	LOG("drifts type: {GetType(drifts)}");
+	LOG("drifts: {ArrayDisplay(drifts)}");
+	LOG("Surfaces: {ArrayDisplay(Surfaces)}");
+	LOG("SurfacesDebug: {ArrayDisplay(SurfacesDebug)}");
 	for (local i = 0; i < drifts.length; i++)
 	{
-		local p = i + 200;
+		local p = drifts[i];
 		//I still do not know why the surface can randomly get set to 10... making this check for 2 instead of -1 prevents that from being a problem, but I *should* try to track that down. What a pain...
-		if (Surfaces.Contains("{p}") && Surfaces["{p}"] == 2)
+		//It....... is an SSP bug. huh. TODO report that, there's absolutely no reason that the first time one of these characters is initialized it should be initialized as surface10, and even if there is reason for that, it should promptly update to what I actually set it to.
+		LOG("i: {i}");
+		LOG("p: {p}");
+		if (Surfaces.Contains("{drifts[i]}") && Surfaces["{drifts[i]}"] == 2)
 		{
+			LOG("Found {drifts[i]}, height is... " + SnowDriftHeight["{drifts[i]}"]);
 			if (driftheights != "") driftheights += ",";
 			driftheights += SnowDriftHeight["{drifts[i]}"];
 		}
+		LOG("driftheights: {driftheights}");
+		LOG("SnowDriftHeight: {ArrayDisplay(SnowDriftHeight)}");
+		LOG();
+		LOG();
 	}
 	
 	local shellname = CurrentShell.Replace('"','""');
@@ -46,7 +59,13 @@ function OnSendStats
 	output += `,{SnowmanScopes().length}`;
 	output += `,"{driftheights}"`;
 	output += "]";
+	LOG("driftheights: {driftheights}");
 	return output;
+}
+
+function OnMouseClick
+{
+	return "\![no-autopause]\p[{Shiori.Reference[3]}]{Shiori.Reference[3]} : " + Surfaces["{Shiori.Reference[3]}"];
 }
 
 //The above event is sent by more than the events listed below, but the ones listed here are exclusively used for the purposes of sending this event

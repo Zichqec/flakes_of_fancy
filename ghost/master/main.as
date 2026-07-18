@@ -18,7 +18,7 @@
 function OnAosoraDefaultSaveData
 {
 	Save.Data.SnowAmount = 1;
-	Save.Data.SnowDriftLimit = 25;
+	Save.Data.SnowDriftLimit = 10;
 	Save.Data.TalkInterval = 300;
 	Save.Data.ProgrammerArtUnlocked = false;
 }

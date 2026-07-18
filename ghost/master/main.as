@@ -202,6 +202,14 @@ function OnInstallComplete
 
 
 //———————————————————— Snow control ————————————————————
+//Remove/catch snowflakes
+//TODO would it be fun to count how many you've caught...?
+function OnMouseClick, OnMouseDragStart
+{
+	if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200) return "\p[{Shiori.Reference[3]}]\s[-1]";
+	else return "\![no-autopause]\p[{Shiori.Reference[3]}]{Shiori.Reference[3]} : " + Surfaces["{Shiori.Reference[3]}"]; //This is temporary for debugging
+}
+
 //Remove snow drifts, snowballs, snowmen
 function OnMouseDoubleClick
 {

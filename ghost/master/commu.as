@@ -64,11 +64,6 @@ function OnSendStats
 	return output;
 }
 
-function OnMouseClick
-{
-	return "\![no-autopause]\p[{Shiori.Reference[3]}]{Shiori.Reference[3]} : " + Surfaces["{Shiori.Reference[3]}"];
-}
-
 //The above event is sent by more than the events listed below, but the ones listed here are exclusively used for the purposes of sending this event
 
 //I don't know which i need to hit so i'm just gonna hit em all!!!!!!

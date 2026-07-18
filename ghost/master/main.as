@@ -3,15 +3,11 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//TODO i'm not sure if snow drifts are building up anymore...? it seems like they waited until I had 25, but I'm not quite sure...
-//TODO ↓ i could also try an embed method mid dialogue, but if i group them then it may remove the need for this...
-//TODO if i make the snowflakes be multiple per-character, then they can fall down even if the character is talking...
-//Here's a wild idea: handle it ALL shell side, by simply... oh hell lol, if people move the snowflakes it will be obvious what's happened lol
-//But if I were to spawn enough characters to cover the full screen, then... i could just control the amount by making each character poke the snowflake button at different rates based on a dressup or something? maybe that could solve it (though SSP still might not like this, shell stuff is heavy I think)
-//Of course, they wouldn't be randomly distributed that way without a lot of copy-pasting...
-//But I mean like... if they just snow down a few times, then move randomly and do it again... that's pretty good and keeps the random distributon more or less
-//TODO changing the snow amount in the menu needs to send the notify event lol
-//TODO it might be fun if clicking a snowflake made it disappear (but, if I group them together, this is perhaps not a good idea...)
+//TODO i'm not sure if snow drifts are building up anymore...? it seems like they waited until I had 25, but I'm not quite sure... -- this is almost solved but the stats event is broken and i want to fix it before i call this done
+
+//TODO try embed tags to make snow able to fall mid-dialogue?
+
+//TODO it might be fun if clicking a snowflake made it disappear
 //TODO some of the chain dialogues are disappearing... weird??
 //TODO it would be nice if you could choose how many snowdrifts max (or indeed turn them entirely off). 0 10 25 50 75 100 ? Although I do feel like having 5 or so would also be nice... and I can fit that many! soooo mayyyybe?
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...

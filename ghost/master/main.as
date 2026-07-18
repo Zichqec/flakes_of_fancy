@@ -14,6 +14,7 @@
 //TODO it might be fun if clicking a snowflake made it disappear (but, if I group them together, this is perhaps not a good idea...)
 //TODO some of the chain dialogues are disappearing... weird??
 //TODO it would be nice if you could choose how many snowdrifts max (or indeed turn them entirely off). 0 10 25 50 75 100 ? Although I do feel like having 5 or so would also be nice... and I can fit that many! soooo mayyyybe?
+//TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
 
 
 //———————————————————— Boot ————————————————————

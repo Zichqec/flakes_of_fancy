@@ -27,7 +27,7 @@ function OnSendStats
 	local drifts = SnowDriftHeight.Keys();
 	LOG("====================================================================");
 	LOG("drifts type: {GetType(drifts)}");
-	LOG("drifts: {ArrayDisplay(drifts)}");
+	LOG("drifts: {ArrayDisplay(drifts)}"); //By the time it gets here, it doesn't have the new drift
 	LOG("Surfaces: {ArrayDisplay(Surfaces)}");
 	LOG("SurfacesDebug: {ArrayDisplay(SurfacesDebug)}");
 	for (local i = 0; i < drifts.length; i++)

@@ -27,10 +27,10 @@ function OnMainMenu(state)
 		0,
 		5,
 		10,
+		15,
 		25,
+		35,
 		50,
-		75,
-		100,
 	];
 	
 	m += "Snowdrift limit:\n{ColorAnchorAsChoice}";

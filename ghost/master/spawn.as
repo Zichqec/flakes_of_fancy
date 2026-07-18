@@ -188,7 +188,6 @@ function OnIncreaseSnowdrift
 
 
 //———————————————————— Snowballs ————————————————————
-//TODO I haven't... tested what happens if you make more than 100 snowballs lol. I should probably add some sort of protection
 //TODO there was an odd bug here for a bit where i rolled up snowballs but they appeared in the wrong places... no idea why, investigate later?
 function OnMakeSnowBall
 {

@@ -208,10 +208,11 @@ function OnMouseClick, OnMouseDragStart
 	else return "\![no-autopause]\p[{Shiori.Reference[3]}]{Shiori.Reference[3]} : " + Surfaces["{Shiori.Reference[3]}"]; //This is temporary for debugging
 }
 
-//Remove snow drifts, snowballs, snowmen
+//Remove snowflakes, snowdrifts, snowballs, snowmen
 function OnMouseDoubleClick
 {
 	if (Shiori.Reference[3] == 0 && Shiori.Reference[5] == 0) return OnMainMenu("init");
+	else if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200) return "\p[{Shiori.Reference[3]}]\s[-1]";
 	else if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 500)
 	{
 		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();

@@ -23,6 +23,31 @@ function OnMainMenu(state)
 	}
 	m += "\n\n";
 	
+	local snowdriftlimit = [
+		0,
+		5,
+		10,
+		25,
+		50,
+		75,
+		100,
+	];
+	
+	m += "Snowdrift limit:\n{ColorAnchorAsChoice}";
+	
+	foreach (local limit in snowdriftlimit)
+	{
+		if (limit == Save.Data.SnowDriftLimit)
+		{
+			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeSnowdriftLimit,{limit}]{limit}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
+		}
+		else
+		{
+			m += "\_a[OnChangeSnowdriftLimit,{limit}]{limit}\_a  ";
+		}
+	}
+	m += "\n\n";
+	
 	local talkrates = [
 		{label: "Off", time: 0},
 		{label: "1m", time: 60},
@@ -64,6 +89,12 @@ function OnChangeSnowRate
 	LastDriftTime = time;
 	FlakeCleanupLatch = true;
 	return OnMainMenu() + "\![embed,OnSendStats]";
+}
+
+function OnChangeSnowdriftLimit
+{
+	Save.Data.SnowDriftLimit = Shiori.Reference[0].ToNumber();
+	return OnMainMenu;
 }
 
 function OnChangeTalkInterval

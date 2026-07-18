@@ -243,28 +243,31 @@ function OnSpawnSnowman(p)
 		}
 	}
 	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	
-	output += "\p[{scope}]\![set,alpha,0]\s[4]";
-	output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
-	output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
-	output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
-	if (SnowmanScopes().length >= 11 && !Save.Data.ProgrammerArtUnlocked)
+	if (scope != -1)
 	{
-		Save.Data.ProgrammerArtUnlocked = true;
-		output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
-		output += "\_s[";
-		foreach (local snowman in SnowmanScopes())
+		local output = "";
+		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
+		else if (BalloonIsOpen()) output += "\C";
+		
+		output += "\p[{scope}]\![set,alpha,0]\s[4]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
+		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
+		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
+		if (SnowmanScopes().length >= 11 && !Save.Data.ProgrammerArtUnlocked)
 		{
-			output += "{snowman},";
+			Save.Data.ProgrammerArtUnlocked = true;
+			output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
+			output += "\_s[";
+			foreach (local snowman in SnowmanScopes())
+			{
+				output += "{snowman},";
+			}
+			output += "{scope}]";
+			output += SnowDozenTalk();
+			output += "\_s";
 		}
-		output += "{scope}]";
-		output += SnowDozenTalk();
-		output += "\_s";
+		return output;
 	}
-	return output;
 }
 
 function OnSpawnSnowman@WidthCheck

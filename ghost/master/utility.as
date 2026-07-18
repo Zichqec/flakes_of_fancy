@@ -48,13 +48,13 @@ function Choices
 
 function Chain
 {
-	TalkLatch = true;
-	ResetBalloonTimeout(); //TODO test this -- not working... hm
+	ResetBalloonTimeout();
 	return "\p[{LastScope}]";
 }
 
 function ResetBalloonTimeout
 {
+	TalkEndTime = Time.GetNowUnixEpoch(); //I shouldn't have to put this here... but... maybe some of the dialogues are too short to trip the TalkLatch??????????? because my debug info shows the latch is DEFINITELY set, and then the dialogue where it's definitely set will get plowed over with no \C, and that's the only reason i can figure why that'd happen
 	TalkLatch = true;
 }
 

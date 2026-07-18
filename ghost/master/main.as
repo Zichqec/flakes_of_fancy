@@ -359,7 +359,6 @@ function OnSecondChange
 			//Once every 10 seconds because if something goes wrong I don't want it to overwhelm... and ideally this should capture all flakes on the first go
 			if (((currenttime - LastFlakeTime) % 10 == 0) && !BalloonIsOpen())
 			{
-				output += "\![it is the time]";
 				local cmd = "";
 				for (local i = 100; i < 200; i++)
 				{

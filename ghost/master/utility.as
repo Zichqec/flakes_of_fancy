@@ -206,6 +206,11 @@ We can set a latch for getting the stage numbers too.
 um...... this shoulllld occur on its own on bootup and any sort of reload + shell reload, so. should be fine. ... that does actually make OnDressupChanged not ideal for this though, come to think of it. So that was a bad step!
 
 */
+/*
+
+I think... there is something I still needed to get here. There was a case I'm not covering...
+
+*/
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
 function OnNotifyDressupInfo
 {
@@ -269,6 +274,7 @@ function OnSurfaceChange
 	SurfacesDebug["{ref[0]}"] = "{ref[0]}: {ref[1].ToNumber()}";
 }
 
+//This all is just me making a mess as i try to figure out what the hell's going on
 function LOG(log)
 {
 	Debug.WriteLine("{log}");

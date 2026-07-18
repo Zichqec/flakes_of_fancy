@@ -12,6 +12,7 @@ Reference4 - How deep each snow drift is. This is an array of integers, where 0 
 */
 
 //!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!
+//TODO this is now hitting the script step limit and i don't know why because i didn't change anything... literally the only thing I changed in here other than comments today was to add the InMainMenu check. And I changed the shells from dressups to alternativestart I guess, maybe that's done something???
 function OnSendStats
 {
 	local snowlevel = 0;
@@ -37,6 +38,7 @@ function OnSendStats
 		//It....... is an SSP bug. huh. TODO report that, there's absolutely no reason that the first time one of these characters is initialized it should be initialized as surface10, and even if there is reason for that, it should promptly update to what I actually set it to.
 		LOG("i: {i}");
 		LOG("p: {p}");
+		//This is now a duplicate check of what's over in the notifydressup event, but...
 		if (Surfaces.Contains("{drifts[i]}") && Surfaces["{drifts[i]}"] == 2)
 		{
 			LOG("Found {drifts[i]}, height is... " + SnowDriftHeight["{drifts[i]}"]);

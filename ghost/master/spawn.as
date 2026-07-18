@@ -154,9 +154,10 @@ function OnIncreaseSnowdrift
 		//(Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
 		//Ok, so this check was DEFINITELY wrong from the start, but I never noticed because it was bumping into undefined behavior where if you set it to a dressup that doesn't exist it just won't change it. That's helpful, but it's not good to rely on undefined behavior, so I will change it.
 		//This could explain some of the oddness around drifts...
-		Debug.WriteLine("Surfaces[`{i}`]: {Surfaces[`{i}`]}");
-		Debug.WriteLine("SnowDriftHeight[`{i}`]: {SnowDriftHeight[`{i}`]}");
-		Debug.WriteLine("SnowDriftStageCount - 1: {SnowDriftStageCount - 1}");
+		//Debug.WriteLine("Surfaces[`{i}`]: {Surfaces[`{i}`]}");
+		//Debug.WriteLine("SnowDriftHeight[`{i}`]: {SnowDriftHeight[`{i}`]}");
+		//Debug.WriteLine("SnowDriftStageCount - 1: {SnowDriftStageCount - 1}");
+		//Debug.WriteLine("drifts: {ArrayDisplay(SnowDriftHeight.Keys())}");
 		//For some reason, at one point, p270 was set to 10 and I have no idea why.
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && SnowDriftHeight["{i}"] < SnowDriftStageCount - 1)
@@ -172,9 +173,10 @@ function OnIncreaseSnowdrift
 		local height = SnowDriftHeight["{scope}"];
 		
 		//TODO for some reason, this puts out nan sometimes. but not always. why.
-		Debug.WriteLine("scope: {scope}");
-		Debug.WriteLine("height: {height}");
-		Debug.WriteLine("height + 1: {height + 1}");
+		//So if I reload the SHIORI but not the shell, then SnowDriftHeight is empty and doesn't get refilled....... hrm. And that's what causes the nan, for sure
+		//Debug.WriteLine("scope: {scope}");
+		//Debug.WriteLine("height: {height}");
+		//Debug.WriteLine("height + 1: {height + 1}");
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";

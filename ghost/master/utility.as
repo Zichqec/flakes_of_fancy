@@ -214,6 +214,7 @@ I think... there is something I still needed to get here. There was a case I'm n
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
 function OnNotifyDressupInfo
 {
+	Debug.WriteLine("------------ DRESSUPS ------------");
 	//Get snow drift height and max depth
 	//NOTE: It seems like this sends information for any surfaces that have been initialized, even if they are later cleared? I haven't 100% confirmed but that's what the outputs lead me to believe...
 	//TODO at one point I did something or other and it stopped registering that there were any possible drift heights at all... maybe to do with changing shells or reloading in some fashion? Will have to tighten that up
@@ -226,9 +227,15 @@ function OnNotifyDressupInfo
 		if (dressup[1] == "Snow drift stage")
 		{
 			//If this dressup is on, save the character ID and stage number
-			if (dressup[4] == 1) SnowDriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
+			Debug.WriteLine("Type of dressup[4]: {GetType(dressup[4])}");
+			Debug.WriteLine("dressup[4]: {dressup[4]}");
+			if (dressup[4] == "1" && Surfaces.Contains("{dressup[0]}") && Surfaces["{dressup[0]}"] == 2) //I would do .ToNumber but I think this is probably fewer steps...
+			{
+				Debug.WriteLine("Added {dressup[2]} to p{dressup[0]}");
+				SnowDriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
+			}
 			
-			//Get the list of possible snow drift heights as soon as applicable
+			//Get the list of possible snowdrift heights as soon as applicable
 			//In an ideal world this should be the ONLY dressups...
 			if (SnowDriftStageCountLatch)
 			{

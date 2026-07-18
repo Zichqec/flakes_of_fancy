@@ -336,7 +336,7 @@ function OnSecondChange
 			
 			local count = SnowdriftScopes().length;
 			local action = "new";
-			if (count >= Save.Data.SnowDriftLimit) action = "increase"; //TODO I swear that the increases aren't happening until it's totally full on drifts...
+			if (count >= Save.Data.SnowDriftLimit) action = "increase";
 			else if (count >= 5 && Random.GetIndex(0,3) == 0) action = "increase";
 			
 			if (action == "increase") return C + "\![raise,OnIncreaseSnowdrift]";

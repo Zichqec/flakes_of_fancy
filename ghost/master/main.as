@@ -67,7 +67,6 @@ function OnBoot
 //———————————————————— Talk control ————————————————————
 //IIRC the below calls this one, and this one does the actual call to randomtalk...
 //NOTE: chain talks don't come through this function............. or at least not if i prompt them
-//TODO currently all the dialogues are getting cut off by snowfall again
 function OnTimedTalk
 {
 	if (SnowmanScopes().length > 0)

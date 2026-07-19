@@ -3,8 +3,6 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//TODO try embed tags to make snow able to fall mid-dialogue?
-
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
 
 //TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
@@ -164,17 +162,6 @@ function OnTranslate
 	
 	InMainMenu = false;
 	if (talkstr.Contains("\![__MAIN_MENU__]")) InMainMenu = true;
-	
-	//If it contains a p 400 and does NOT contain an alpha tag, this must be a dialogue (if it had an alpha tag it would be a snowman spawn)
-	if (talkstr.StartsWith("\p[4") && !talkstr.Contains("\![set,alpha,"))
-	{
-		//OnKeyPress
-		//OnSecondChange (including chains)
-		
-		//There don't seem to be capture groups, so this gets sticky fast... maybe another approach is better
-		//It's technically possible by doing the Matches and iterating through the linear array, grabbing the body text, and then I can work with it knowing that it'll be exactly 3 characters long... but that's a bit fragile, and also, uhhhhh I'm worried about the step limit, so
-		//talkstr = unit.std.Regex.Replace(talkstr,"(\w)\s(\w)","");
-	}
 	
 	return talkstr;
 }

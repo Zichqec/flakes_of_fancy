@@ -7,8 +7,6 @@
 
 //TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
 
-//TODO I need to fix reloading making some of the information vanish and stuff therefore going weird
-
 //TODO Need to fix snowdrifts spawning partially offscreen -- Going to submit something on the BTS for this
 
 //TODO need to see if snowballs and snowmen are still sometimes spawning in the wrong spots, and if so, try to fix that

@@ -107,6 +107,23 @@ function SnowdriftScopes
 	return scopes;
 }
 
+//Current depths since OnNotifyDressupInfo and OnSurfaceChange can't do it alone
+function SnowdriftDepths
+{
+	local depths = [];
+	for (local i = 200; i < 300; i++)
+	{
+		//If the surface is visible, include it. If it has a noted depth, note it as that. Otherwise, note it as 0, it was probably missed because the bind command didn't cause an actual update.
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
+		{
+			if (Save.Data.SnowDriftHeight.Contains("{i}") && Save.Data.SnowDriftHeight["{i}"] != -1) depths.Add(Save.Data.SnowDriftHeight["{i}"]);
+			else depths.Add(0);
+		}
+		else depths.Add(-1);
+	}
+	return depths;
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo
@@ -198,6 +215,28 @@ um...... this shoulllld occur on its own on bootup and any sort of reload + shel
 I think... there is something I still needed to get here. There was a case I'm not covering...
 
 */
+
+/*
+
+Ok so it turns out we cannot rely on OnNotifyDressupInfo for everything.
+
+The problem is that it does not fire if the bind command is run but nothing actually changes. Also, sometimes, it seems to occur AFTER the OnSurfaceChange that we're using to track the current snowdrifts.
+
+So... here's the new plan. again. lol
+
+Save an array of known snowdrift heights in OnNotifyDressupInfo
+Save an array of known surfaces in OnSurfaceChange
+
+If OnSurfaceChange includes a surface but it is not present in OnNotifyDressupInfo's array, assume that the stage is 0 (because it should be)
+um...................... somehow we're going to have to deal with reloading... but I think the fact I made this save data should make it okay?
+
+um... also I still need to tease out and make sure that OnSurfaceChange happens at appropriate times and OnSendStats ALWAYS happens after. If it does not, then I need to ensure it gets delayed in some fashion. I can't do it through OnNotifyDressupInfo, but perhaps by timerraise or a latch or something... timerraise is probably not a bad idea honestly (I can make it repeatedly hit the timer until it is in the clear to send it, and then clear itself)
+
+I'm also considering whether I should make the arrays be linear instead of associative. Hrm. It depends if I need the data in order, I guess, and if there are sorting functions... although I guess I don't need to sort if I've got a loop?
+
+*/
+//This DOES NOT FIRE if the bind command is run but nothing actually changes
+//This is used to A) find out the maximum depth of the snowdrifts, and B) try to find out what current depth each drift is (but it does this imperfectly)
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
 function OnNotifyDressupInfo
 {
@@ -213,12 +252,10 @@ function OnNotifyDressupInfo
 		
 		if (dressup[1] == "Snow drift stage")
 		{
-			//If this dressup is on, save the character ID and stage number
-			Debug.WriteLine("Type of dressup[4]: {GetType(dressup[4])}");
-			Debug.WriteLine("dressup[4]: {dressup[4]}");
-			if (dressup[4] == "1" && Surfaces.Contains("{dressup[0]}") && Surfaces["{dressup[0]}"] == 2) //I would do .ToNumber but I think this is probably fewer steps...
+			//If this dressup is on, save the character ID and stage number - we do not care if this character is in use because this event can't reliably tell
+			if (dressup[4] == "1") //I would do .ToNumber but I think this is probably fewer steps...
 			{
-				Debug.WriteLine("Added {dressup[2]} to p{dressup[0]}");
+				//Debug.WriteLine("Added {dressup[2]} to p{dressup[0]}");
 				Save.Data.SnowDriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
 			}
 			
@@ -236,6 +273,7 @@ function OnNotifyDressupInfo
 	}
 	if (stagecountscope != -1) SnowDriftStageCountLatch = false;
 	
+	//TODO this might get snipped?
 	local output = "";
 	if (BalloonIsOpen()) output += "\C";
 	output += "\![embed,OnSendStats]"; //Send stats any time the depth changes
@@ -262,8 +300,8 @@ function OnDisplayChangeEx
 function OnSurfaceChange
 {
 	local ref = Shiori.Reference[2].Split(",");
-	LOG("             SURFACE CHANGE           ");
-	LOG("p{ref[0]} now using {ref[1]} | {Shiori.Reference[0]},{Shiori.Reference[1]},{Shiori.Reference[2]}");
+	// LOG("             SURFACE CHANGE           ");
+	// LOG("p{ref[0]} now using {ref[1]} | {Shiori.Reference[0]},{Shiori.Reference[1]},{Shiori.Reference[2]}");
 	Surfaces["{ref[0]}"] = ref[1].ToNumber();
 	SurfacesDebug["{ref[0]}"] = "{ref[0]}: {ref[1].ToNumber()}";
 }

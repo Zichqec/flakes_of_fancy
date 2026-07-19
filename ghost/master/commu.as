@@ -25,28 +25,25 @@ function OnSendStats
 	//TODO Sometimes......... it outputs a 0 even when there is NOTHING in the list. screams.
 	//It seems this happens when you add some drifts and then remove them again. I don't know what's wrong with it.
 	local driftheights = "";
-	local drifts = Save.Data.SnowDriftHeight.Keys();
+	local drifts = SnowdriftDepths();
 	LOG("====================================================================");
 	LOG("drifts type: {GetType(drifts)}");
-	LOG("drifts: {ArrayDisplay(drifts)}"); //By the time it gets here, it doesn't have the new drift
+	//LOG("drifts: {ArrayDisplay(drifts)}"); //By the time it gets here, it doesn't have the new drift
 	LOG("Surfaces: {ArrayDisplay(Surfaces)}");
 	LOG("SurfacesDebug: {ArrayDisplay(SurfacesDebug)}");
 	for (local i = 0; i < drifts.length; i++)
 	{
 		local p = drifts[i];
-		//I still do not know why the surface can randomly get set to 10... making this check for 2 instead of -1 prevents that from being a problem, but I *should* try to track that down. What a pain...
-		//It....... is an SSP bug. huh. TODO report that, there's absolutely no reason that the first time one of these characters is initialized it should be initialized as surface10, and even if there is reason for that, it should promptly update to what I actually set it to.
 		LOG("i: {i}");
 		LOG("p: {p}");
-		//This is now a duplicate check of what's over in the notifydressup event, but...
-		if (Surfaces.Contains("{drifts[i]}") && Surfaces["{drifts[i]}"] == 2)
+		
+		if (drifts[i] != -1)
 		{
-			LOG("Found {drifts[i]}, height is... " + Save.Data.SnowDriftHeight["{drifts[i]}"]);
+			LOG("Found {i}, height is... " + drifts[i]);
 			if (driftheights != "") driftheights += ",";
-			driftheights += Save.Data.SnowDriftHeight["{drifts[i]}"];
+			driftheights += drifts[i];
 		}
 		LOG("driftheights: {driftheights}");
-		LOG("Save.Data.SnowDriftHeight: {ArrayDisplay(Save.Data.SnowDriftHeight)}");
 		LOG();
 		LOG();
 	}

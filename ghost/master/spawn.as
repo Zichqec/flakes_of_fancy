@@ -109,7 +109,7 @@ function OnSpawnSnowdrift
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
-		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
+		output += "\![raise,OnSpawnSnowdrift@ChoosePosition,{scope},2]"; //Making this raise instead of embed seeeeems like it could help with OnSurfaceChange selecting the wrong surface...?
 		return output;
 	}
 }
@@ -149,7 +149,7 @@ function OnIncreaseSnowdrift
 		//Debug.WriteLine("drifts: {ArrayDisplay(Save.Data.SnowDriftHeight.Keys())}");
 		//For some reason, at one point, p270 was set to 10 and I have no idea why.
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && Save.Data.SnowDriftHeight["{i}"] < SnowDriftStageCount - 1)
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && SnowdriftDepths()[i - 200] < SnowDriftStageCount - 1)
 		{
 			Debug.WriteLine("Added {i}!!!");
 			eligible.Add(i);
@@ -159,17 +159,14 @@ function OnIncreaseSnowdrift
 	if (eligible.length > 0)
 	{
 		local scope = Random.Select(eligible);
-		local height = Save.Data.SnowDriftHeight["{scope}"];
+		local height = SnowdriftDepths()[scope - 200];
 		
 		//TODO for some reason, this puts out nan sometimes. but not always. why.
 		//So if I reload the SHIORI but not the shell, then SnowDriftHeight is empty and doesn't get refilled....... hrm. And that's what causes the nan, for sure
-		//Debug.WriteLine("scope: {scope}");
-		//Debug.WriteLine("height: {height}");
-		//Debug.WriteLine("height + 1: {height + 1}");
+		//I think there is some weirdness here where if you reload the SHIORI it loses the max stage count and therefore can attempt to add stages that do not exist. Which is the same as the above really
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
-		
 		output += "\p[{scope}]\![bind,Snow drift stage,{height + 1},1]";
 		return output;
 	}

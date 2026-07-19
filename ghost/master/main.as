@@ -16,6 +16,8 @@
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 
+//TODO set up something to clear all p500+ characters
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {
@@ -26,7 +28,8 @@ function OnAosoraDefaultSaveData
 	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
 	Save.Data.SnowflakesCaught = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
-	Save.Data.AllowedDisplays = "All displays";
+	Save.Data.AllowedDisplays = "All";
+	Save.Data.SakuraDisplay = 0; //This should be overwritten right away I think? But check that TODO
 }
 
 function OnAosoraLoad

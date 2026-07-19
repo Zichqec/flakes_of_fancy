@@ -74,30 +74,8 @@ function OnMainMenu(state)
 	m += "\n\n";
 	
 	//Not implemented yet other than the menu clicky
-	if (Monitor.length > 1) //Multi-display environments
-	{
-		local alloweddisplays = [
-			"All displays",
-			"Custom",
-			"Follow menu heap",
-		];
-		
-		m += "Snow generation on:\n";
-		
-		foreach (local display, i in alloweddisplays)
-		{
-			if (display == Save.Data.AllowedDisplays)
-			{
-				m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
-			}
-			else
-			{
-				m += "\_a[OnChangeAllowedDisplays,{display}]{display}\_a  ";
-			}
-			if (CurrentBalloon == "Thaw" && (i + 1) % 2 == 0) m += "\c[char,2]\n";
-		}
-		m += "\n\n";
-	}
+	//Multi-display environments
+	if (Monitor.length > 1) m += "\![*]\_a[OnDisplaySettings]Display selection\_a\n\n";
 	
 	
 	local talkrates = [
@@ -155,13 +133,6 @@ function OnChangeSnowDriftRateModifier
 	return OnMainMenu;
 }
 
-
-function OnChangeAllowedDisplays
-{
-	Save.Data.AllowedDisplays = Shiori.Reference[0];
-	return OnMainMenu;
-}
-
 function OnChangeTalkInterval
 {
 	Save.Data.TalkInterval = Shiori.Reference[0];
@@ -174,4 +145,67 @@ function OnChangeTalkInterval
 function OnCloseMainMenu
 {
 	return "\0\b[-1]";
+}
+
+//TODO what remains to be done is to create an array to track which displays are turned on when set to custom and which are not. That needs to be saved somewhere and i need to think about it a bit to be sure i'm doing it right.
+//Also, I need to set up these display indicator characters to clear when not needed, and make the snow actually obey the settings
+function OnDisplaySettings
+{
+	local m = "";
+	m += "\C\![lock,balloonrepaint]\c";
+	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "{ColorAnchorAsChoice}";
+	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
+	
+	for (local i = 0; i < Monitor.length; i++)
+	{
+		local monitor = Monitor[i];
+		local X = monitor.left + (monitor.width / 2).Floor();
+		local Y = monitor.top + (monitor.height / 2).Floor();
+		
+		m += "\p[{i + 500}]\c\![set,alpha,0]\![set,alignmenttodesktop,free]\s[10]\![move,--base=primaryscreen,--x={X},--y={Y}]";
+		m += "\f[align,center]";
+		m += "\f[height,+4]Display {i}\f[height,-4]\n";
+		if (Save.Data.AllowedDisplays == "All") m += "(In use)";
+		else if (Save.Data.AllowedDisplays == "Dynamic" && Save.Data.SakuraDisplay == i) m += "(In use)";
+		//else if (Save.Data.AllowedDisplays == "Custom") //add more to this check later
+		else m += "(Not in use)";
+	}
+	
+	local alloweddisplays = [
+		"All",
+		"Dynamic",
+		"Custom",
+	];
+	
+	m += "\0";
+	m += "Use displays:\n";
+	
+	foreach (local display, i in alloweddisplays)
+	{
+		if (display == Save.Data.AllowedDisplays)
+		{
+			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
+		}
+		else
+		{
+			m += "\_a[OnChangeAllowedDisplays,{display}]{display}\_a  ";
+		}
+		if (CurrentBalloon == "Thaw" && (i + 1) % 2 == 0) m += "\c[char,2]\n";
+		if (display == "Custom") m += "\_a[OnSetCustomDisplays](config)\_a";
+	}
+	
+	m += "\![unlock,balloonrepaint]";
+	return m;
+}
+
+function OnSetCustomDisplays
+{
+	
+}
+
+function OnChangeAllowedDisplays
+{
+	Save.Data.AllowedDisplays = Shiori.Reference[0];
+	return OnDisplaySettings;
 }

@@ -211,10 +211,29 @@ function OnDisplayChangeEx
 	{
 		local info = Shiori.Reference[i].Split(",");
 		local left = info[0].ToNumber();
+		local top = info[1].ToNumber();
 		local right = info[2].ToNumber();
+		local bottom = info[3].ToNumber(); //I'm not messing with the taskbar, I don't need it in this case so it's not worth it
 		
 		local width = abs(abs(right) - abs(left));
-		Monitor.Add({left: left, right: right, width: width});
+		local height = abs(abs(bottom) - abs(top));
+		Monitor.Add({left: left, top: top, right: right, bottom: bottom, width: width, height: height});
+	}
+}
+
+function OnDisplayHandover
+{
+	if (Shiori.Reference[1] == 0)
+	{
+		for (local i = 0; i < Monitor.length; i++)
+		{
+			local coords = Shiori.Reference[3].Split(",");
+			local monitor = Monitor[i];
+			if ("{coords[0]},{coords[1]},{coords[2]},{coords[3]}" == "{monitor.left},{monitor.top},{monitor.right},{monitor.bottom}")
+			{
+				Save.Data.SakuraDisplay = i.ToNumber();
+			}
+		}
 	}
 }
 

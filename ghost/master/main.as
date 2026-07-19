@@ -149,6 +149,8 @@ function OnTranslate
 		talkstr = talkstr.Replace("! ","!\w8\w8 ");
 		talkstr = talkstr.Replace(": ",":\w8\w8 ");
 		talkstr = talkstr.Replace("; ",";\w8\w8 ");
+		
+		//These make autopause work with Aosora's linebreak setup, without it being awkward
 		talkstr = talkstr.Replace(",\n",",\w4\n");
 		talkstr = talkstr.Replace(".\n",".\w8\w8\n");
 		talkstr = talkstr.Replace(":\n",":\w8\w8\n");

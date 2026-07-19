@@ -13,6 +13,8 @@
 
 //TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
 
+//TODO do we want you to be able to adjust how quickly drifts form? I wouldn't mind such a setting, I think...
+
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData

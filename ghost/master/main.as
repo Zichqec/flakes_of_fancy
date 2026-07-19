@@ -15,6 +15,8 @@
 
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
 
+//TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {
@@ -24,6 +26,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.TalkInterval = 300;
 	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
+	Save.Data.SnowflakesCaught = 0;
 }
 
 function OnAosoraLoad
@@ -204,18 +207,24 @@ function OnInstallComplete
 
 //———————————————————— Snow control ————————————————————
 //Remove/catch snowflakes
-//TODO would it be fun to count how many you've caught...?
 function OnMouseClick, OnMouseDragStart
 {
-	if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200) return "\p[{Shiori.Reference[3]}]\s[-1]";
-	//else return "\![no-autopause]\p[{Shiori.Reference[3]}]{Shiori.Reference[3]} : " + Surfaces["{Shiori.Reference[3]}"]; //This is temporary for debugging
+	if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200)
+	{
+		Save.Data.SnowflakesCaught++;
+		return "\p[{Shiori.Reference[3]}]\s[-1]";
+	}
 }
 
 //Remove snowflakes, snowdrifts, snowballs, snowmen
 function OnMouseDoubleClick
 {
 	if (Shiori.Reference[3] == 0 && Shiori.Reference[5] == 0) return OnMainMenu("init");
-	else if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200) return "\p[{Shiori.Reference[3]}]\s[-1]"; //Catch snowflakes
+	else if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200)
+	{
+		Save.Data.SnowflakesCaught++;
+		return "\p[{Shiori.Reference[3]}]\s[-1]";
+	}
 	else if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 500)
 	{
 		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();

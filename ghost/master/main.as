@@ -6,6 +6,7 @@
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
 
 //TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
+//I would like a custom option where you can select which displays are in the list of allowable displays, and while you're in that submenu it pops up some balloons attached to invisible characters or something, which just show the number of the display they're on, so you can choose accordingly (maybe with little on/off labels too). Maybe even allow those to be directly clicked if you prefer?
 
 //TODO Need to fix snowdrifts spawning partially offscreen -- Going to submit something on the BTS for this
 

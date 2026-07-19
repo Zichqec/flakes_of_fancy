@@ -25,6 +25,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
 	Save.Data.SnowflakesCaught = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
+	Save.Data.AllowedDisplays = "All displays";
 }
 
 function OnAosoraLoad

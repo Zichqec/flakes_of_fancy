@@ -72,6 +72,32 @@ function OnMainMenu(state)
 	}
 	m += "\n\n";
 	
+	//Not implemented yet other than the menu clicky
+	if (Monitor.length > 1) //Multi-display environments
+	{
+		local alloweddisplays = [
+			"All displays",
+			"Custom",
+			"Follow menu heap",
+		];
+		
+		m += "Snow generation on:\n{ColorAnchorAsChoice}";
+		
+		foreach (local display, i in alloweddisplays)
+		{
+			if (display == Save.Data.AllowedDisplays)
+			{
+				m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
+			}
+			else
+			{
+				m += "\_a[OnChangeAllowedDisplays,{display}]{display}\_a  ";
+			}
+			if (CurrentBalloon == "Thaw" && (i + 1) % 2 == 0) m += "\c[char,2]\n";
+		}
+		m += "\n\n";
+	}
+	
 	
 	local talkrates = [
 		{label: "Off", time: 0},
@@ -125,6 +151,13 @@ function OnChangeSnowdriftLimit
 function OnChangeSnowDriftRateModifier
 {
 	Save.Data.SnowDriftRateModifier = Shiori.Reference[0].ToNumber();
+	return OnMainMenu;
+}
+
+
+function OnChangeAllowedDisplays
+{
+	Save.Data.AllowedDisplays = Shiori.Reference[0];
 	return OnMainMenu;
 }
 

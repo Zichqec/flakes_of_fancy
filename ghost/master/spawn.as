@@ -137,6 +137,7 @@ function OnSpawnSnowdrift@ChoosePosition
 function OnIncreaseSnowdrift
 {
 	local eligible = [];
+	local depths = SnowdriftDepths();
 	for (local i = 200; i < 300; i++)
 	{
 		//TODO I don't know why it checks SnowDriftHeight.length here, I think I was intending to check if it's reached the maximum height? But that's not what this check would do. Will need to adjust the dressup info gathering code to get this set properly...
@@ -149,7 +150,7 @@ function OnIncreaseSnowdrift
 		//Debug.WriteLine("drifts: {ArrayDisplay(Save.Data.SnowDriftHeight.Keys())}");
 		//For some reason, at one point, p270 was set to 10 and I have no idea why.
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && SnowdriftDepths()[i - 200] < SnowDriftStageCount - 1)
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < SnowDriftStageCount - 1)
 		{
 			Debug.WriteLine("Added {i}!!!");
 			eligible.Add(i);
@@ -159,7 +160,7 @@ function OnIncreaseSnowdrift
 	if (eligible.length > 0)
 	{
 		local scope = Random.Select(eligible);
-		local height = SnowdriftDepths()[scope - 200];
+		local height = depths[scope - 200];
 		
 		//TODO for some reason, this puts out nan sometimes. but not always. why.
 		//So if I reload the SHIORI but not the shell, then SnowDriftHeight is empty and doesn't get refilled....... hrm. And that's what causes the nan, for sure

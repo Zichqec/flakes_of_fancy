@@ -10,7 +10,7 @@ function OnMainMenu(state)
 	
 	m += "Snow amount:\n{ColorAnchorAsChoice}";
 	
-	foreach (local snow in snowamounts)
+	foreach (local snow, i in snowamounts)
 	{
 		if (snow.amount == Save.Data.SnowAmount)
 		{
@@ -20,6 +20,7 @@ function OnMainMenu(state)
 		{
 			m += "\_a[OnChangeSnowRate,{snow.amount}]{snow.label}\_a  ";
 		}
+		if (CurrentBalloon == "Thaw" && (i + 1) % 3 == 0) m += "\c[char,2]\n";
 	}
 	m += "\n\n";
 	

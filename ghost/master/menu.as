@@ -3,7 +3,7 @@ function OnMainMenu(state)
 	local m = "";
 	if (BalloonIsOpen() && state != "init") m += "\C\![lock,balloonrepaint]\c";
 	
-	m += "\0\b[2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
 	
 	local snowamounts = SnowAmounts();
@@ -22,6 +22,7 @@ function OnMainMenu(state)
 		}
 	}
 	m += "\n\n";
+	
 	
 	local snowdriftlimit = [
 		0,
@@ -47,6 +48,29 @@ function OnMainMenu(state)
 		}
 	}
 	m += "\n\n";
+	
+	
+	local snowdriftratemodifier = [
+		{label: "Slow", rate: 1.5},
+		{label: "Normal", rate: 1},
+		{label: "Fast", rate: 0.5},
+	];
+	
+	m += "Snowdrift accumulation modifier:\n{ColorAnchorAsChoice}";
+	
+	foreach (local modifier in snowdriftratemodifier)
+	{
+		if (modifier.rate == Save.Data.SnowDriftRateModifier)
+		{
+			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeSnowDriftRateModifier,{modifier.rate}]{modifier.label}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
+		}
+		else
+		{
+			m += "\_a[OnChangeSnowDriftRateModifier,{modifier.rate}]{modifier.label}\_a  ";
+		}
+	}
+	m += "\n\n";
+	
 	
 	local talkrates = [
 		{label: "Off", time: 0},
@@ -92,6 +116,12 @@ function OnChangeSnowRate
 }
 
 function OnChangeSnowdriftLimit
+{
+	Save.Data.SnowDriftLimit = Shiori.Reference[0].ToNumber();
+	return OnMainMenu;
+}
+
+function SnowDriftRateModifier
 {
 	Save.Data.SnowDriftLimit = Shiori.Reference[0].ToNumber();
 	return OnMainMenu;

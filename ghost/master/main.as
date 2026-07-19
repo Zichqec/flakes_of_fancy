@@ -7,8 +7,6 @@
 
 //TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
 
-//TODO do we want you to be able to adjust how quickly drifts form? I wouldn't mind such a setting, I think...
-
 //TODO I still want to try to add some snowflake amounts that are less than 1 per second. 1 every other second, 1 every 3 seconds...
 
 //TODO I need to fix reloading making some of the information vanish and stuff therefore going weird
@@ -24,6 +22,7 @@ function OnAosoraDefaultSaveData
 {
 	Save.Data.SnowAmount = 1;
 	Save.Data.SnowDriftLimit = 10;
+	Save.Data.SnowDriftRateModifier = 1;
 	Save.Data.TalkInterval = 300;
 	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
@@ -336,8 +335,10 @@ function OnSecondChange
 		else if (BalloonIsOpen() && currenttime - TalkEndTime < 15) C = "\C";
 		
 		//Snow drifts
+		//TODO this should work but probably needs rebalancing lol
 		local basetime = 300; //Going with 5 minutes if you have it set to the slowest snow speed
-		if (currenttime - LastDriftTime >= (basetime / Save.Data.SnowAmount).Floor() && cantalk)
+		local drifttime = basetime * Save.Data.SnowDriftLimit;
+		if (currenttime - LastDriftTime >= (drifttime / Save.Data.SnowAmount).Floor() && cantalk)
 		{
 			LastDriftTime = Time.GetNowUnixEpoch();
 			

@@ -3,11 +3,7 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//TODO i'm not sure if snow drifts are building up anymore...? it seems like they waited until I had 25, but I'm not quite sure... -- this is almost solved but the stats event is broken and i want to fix it before i call this done
-
 //TODO try embed tags to make snow able to fall mid-dialogue?
-
-//TODO some of the chain dialogues are disappearing... weird??
 
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
 

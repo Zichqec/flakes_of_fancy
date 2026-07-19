@@ -122,9 +122,9 @@ function OnChangeSnowdriftLimit
 	return OnMainMenu;
 }
 
-function SnowDriftRateModifier
+function OnChangeSnowDriftRateModifier
 {
-	Save.Data.SnowDriftLimit = Shiori.Reference[0].ToNumber();
+	Save.Data.SnowDriftRateModifier = Shiori.Reference[0].ToNumber();
 	return OnMainMenu;
 }
 

@@ -66,6 +66,7 @@ function OnSpawning@WidthCheck
 	local rect = Shiori.Reference[0].Split(",");
 	//Right - left
 	NonFlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
+	Debug.WriteLine("Width determined: {NonFlakeWidth}");
 }
 
 function OnSpawnSnowflake@ChoosePosition
@@ -109,7 +110,8 @@ function OnSpawnSnowdrift
 		else if (BalloonIsOpen()) output += "\C";
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
-		output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
+		//output += "\_w[50]"; //This is apparently the solution I used in Left Unattended to deal with the widths being wrong when initializing a new item........ this feels messy. I now know that this happens because when you use an alpha command (or move command, etc) with no surface set, it initializes the surface as 10, which makes sense. The problem is that it then apparently does not update fast enough when I choose a surface after that. I'm unsure if there's anything to be done for this problem...? Although if I could check the width of specific surfaces instead of the current surface, that'd be sick... hm! TODO
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
 		return output;
 	}
@@ -124,8 +126,15 @@ function OnSpawnSnowdrift@ChoosePosition
 	//Select a monitor and a location on that monitor to spawn at
 	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
 	local leftbound = monitor.left;
-	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
+	local position = Random.GetIndex(0,monitor.width - NonFlakeWidth);
 	local X = leftbound + position;
+	Debug.WriteLine("-------");
+	Debug.WriteLine("NonFlakeWidth: {NonFlakeWidth}");
+	Debug.WriteLine("monitor.width: {monitor.width}");
+	Debug.WriteLine("position: {position}");
+	Debug.WriteLine("leftbound: {leftbound}");
+	Debug.WriteLine("X: {X}");
+	Debug.WriteLine("");
 	
 	
 	local output = "";

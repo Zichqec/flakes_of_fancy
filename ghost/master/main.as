@@ -336,7 +336,6 @@ function OnSecondChange
 	{
 		local C = "";
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
-		//TODO ugh... this is gonna be weird when flakes don't fall every second. But maybe it's okay...?
 		if (InMainMenu) C = "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen() && currenttime - TalkEndTime < 15) C = "\C";
 		

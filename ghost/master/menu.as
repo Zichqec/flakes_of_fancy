@@ -5,10 +5,11 @@ function OnMainMenu(state)
 	
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
+	m += "{ColorAnchorAsChoice}";
 	
 	local snowamounts = SnowAmounts();
 	
-	m += "Snow amount:\n{ColorAnchorAsChoice}";
+	m += "Snow amount:\n";
 	
 	foreach (local snow, i in snowamounts)
 	{
@@ -35,7 +36,7 @@ function OnMainMenu(state)
 		50,
 	];
 	
-	m += "Snowdrift limit:\n{ColorAnchorAsChoice}";
+	m += "Snowdrift limit:\n";
 	
 	foreach (local limit in snowdriftlimit)
 	{
@@ -57,7 +58,7 @@ function OnMainMenu(state)
 		{label: "Fast", rate: 0.5},
 	];
 	
-	m += "Snowdrift accumulation modifier:\n{ColorAnchorAsChoice}";
+	m += "Snowdrift accumulation modifier:\n";
 	
 	foreach (local modifier in snowdriftratemodifier)
 	{
@@ -81,7 +82,7 @@ function OnMainMenu(state)
 			"Follow menu heap",
 		];
 		
-		m += "Snow generation on:\n{ColorAnchorAsChoice}";
+		m += "Snow generation on:\n";
 		
 		foreach (local display, i in alloweddisplays)
 		{
@@ -110,7 +111,7 @@ function OnMainMenu(state)
 	
 	if (SnowmanScopes().length > 0)
 	{
-		m += "Talk rate:\n{ColorAnchorAsChoice}";
+		m += "Talk rate:\n";
 		
 		foreach (local rate in talkrates)
 		{

@@ -88,37 +88,6 @@ function OnSpawnSnowflake@ChoosePosition
 
 
 //———————————————————— Snow drifts ————————————————————
-function OnSnowDriftPos
-{
-	local rect = Shiori.Reference[0].Split(",");
-	local left = rect[0].ToNumber();
-	local right = rect[2].ToNumber();
-	local width = abs(right - left);
-	local center = right - (width /  2).Floor();
-	
-	SnowDriftPos = {left: left, right: right, center: center, width: width};
-}
-
-//split this so i can embed stats thing
-function OnSpawnSnowdrift@ChoosePosition
-{
-	local scope = Shiori.Reference[0];
-	local surface = Shiori.Reference[1];
-	
-	//Select a monitor and a location on that monitor to spawn at
-	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
-	local leftbound = monitor.left;
-	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
-	local X = leftbound + position;
-	
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{scope}]\![move,--X={X},--base=primaryscreen]\s[{surface}]\![set,alpha,100,500]\![embed,OnSendStats]";
-	return output;
-}
-
 function OnSpawnSnowdrift
 {
 	local scope = -1;
@@ -143,6 +112,26 @@ function OnSpawnSnowdrift
 		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
 		return output;
 	}
+}
+
+//split this so i can embed stats thing
+function OnSpawnSnowdrift@ChoosePosition
+{
+	local scope = Shiori.Reference[0];
+	local surface = Shiori.Reference[1];
+	
+	//Select a monitor and a location on that monitor to spawn at
+	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
+	local leftbound = monitor.left;
+	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
+	local X = leftbound + position;
+	
+	
+	local output = "";
+	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
+	else if (BalloonIsOpen()) output += "\C";
+	output += "\p[{scope}]\s[{surface}]\![move,--X={X},--base=primaryscreen]\![set,alpha,100,500]\![embed,OnSendStats]";
+	return output;
 }
 
 function OnIncreaseSnowdrift
@@ -186,6 +175,17 @@ function OnIncreaseSnowdrift
 	}
 }
 
+//This one is for making snowballs
+function OnSnowDriftPos
+{
+	local rect = Shiori.Reference[0].Split(",");
+	local left = rect[0].ToNumber();
+	local right = rect[2].ToNumber();
+	local width = abs(right - left);
+	local center = right - (width /  2).Floor();
+	
+	SnowDriftPos = {left: left, right: right, center: center, width: width};
+}
 
 //———————————————————— Snowballs ————————————————————
 //TODO there was an odd bug here for a bit where i rolled up snowballs but they appeared in the wrong places... no idea why, investigate later?

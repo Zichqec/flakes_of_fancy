@@ -26,7 +26,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.TalkInterval = 300;
 	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
-	Save.Data.SnowflakesCaught = 0;
+	Save.Data.SnowflakesCaught = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 }
 
 function OnAosoraLoad
@@ -48,7 +48,6 @@ function OnAosoraLoad
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	
 	SnowDriftStageCountLatch = true;
-	SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 }
 
 function OnInitialize
@@ -192,11 +191,16 @@ function OnWindowStateRestore //, OnShellChanged
 	return snowflakes + "\1\s[-1]\0\s[0]";
 }
 
+function OnShellChanging
+{
+	Save.Data.SnowDriftStageCount = 0; //This will be empty for a bit if you change shells and OnNotifyDressupInfo doesn't immediately kick in after... but that's better than it sending incorrect info I think. Note that this event happens before OnNotifyDressupInfo, and OnShellChanged happens after
+	SnowDriftStageCountLatch = true;
+}
+
 function OnShellChanged
 {
 	//return "\![embed,OnSendStats]";
 	ShellChangeStatsLatch = true;
-	SnowDriftHeightLatch = true;
 }
 
 function OnInstallComplete

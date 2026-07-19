@@ -151,7 +151,7 @@ function OnIncreaseSnowdrift
 	for (local i = 200; i < 300; i++)
 	{
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < SnowDriftStageCount - 1)
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < Save.Data.SnowDriftStageCount - 1)
 		{
 			eligible.Add(i);
 		}
@@ -162,9 +162,6 @@ function OnIncreaseSnowdrift
 		local scope = Random.Select(eligible);
 		local height = depths[scope - 200];
 		
-		//TODO for some reason, this puts out nan sometimes. but not always. why.
-		//So if I reload the SHIORI but not the shell, then SnowDriftHeight is empty and doesn't get refilled....... hrm. And that's what causes the nan, for sure
-		//I think there is some weirdness here where if you reload the SHIORI it loses the max stage count and therefore can attempt to add stages that do not exist. Which is the same as the above really
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";

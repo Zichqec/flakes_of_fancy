@@ -180,11 +180,15 @@ function OnNotifyDressupInfo
 			//In an ideal world this should be the ONLY dressups...
 			if (SnowDriftStageCountLatch)
 			{
-				if (stagecountscope == -1) stagecountscope = dressup[0];
+				if (stagecountscope == -1)
+				{
+					stagecountscope = dressup[0];
+					Save.Data.SnowDriftStageCount = 0;
+				}
 				
 				//This means that you can only write the dressup names one way, but that's intentional and I will be codifying that naming scheme... it's a part of the stat share event, after all
 				//Will this cause an issue if the names get doubled for some reason...? I can't imagine why they would... it's a lot of extra steps to try and check for that, and this loop is feeling strain as it is
-				if (dressup[0] == stagecountscope) SnowDriftStageCount++;
+				if (dressup[0] == stagecountscope) Save.Data.SnowDriftStageCount++;
 			}
 		}
 	}

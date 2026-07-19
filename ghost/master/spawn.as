@@ -144,11 +144,10 @@ function OnIncreaseSnowdrift
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < SnowDriftStageCount - 1)
 		{
-			Debug.WriteLine("Added {i}!!!");
 			eligible.Add(i);
 		}
 	}
-	Debug.WriteLine("eligible.length: {eligible.length}");
+	
 	if (eligible.length > 0)
 	{
 		local scope = Random.Select(eligible);

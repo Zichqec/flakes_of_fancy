@@ -25,7 +25,7 @@ function OnSendStats
 	//TODO Sometimes......... it outputs a 0 even when there is NOTHING in the list. screams.
 	//It seems this happens when you add some drifts and then remove them again. I don't know what's wrong with it.
 	local driftheights = "";
-	local drifts = SnowDriftHeight.Keys();
+	local drifts = Save.Data.SnowDriftHeight.Keys();
 	LOG("====================================================================");
 	LOG("drifts type: {GetType(drifts)}");
 	LOG("drifts: {ArrayDisplay(drifts)}"); //By the time it gets here, it doesn't have the new drift
@@ -41,12 +41,12 @@ function OnSendStats
 		//This is now a duplicate check of what's over in the notifydressup event, but...
 		if (Surfaces.Contains("{drifts[i]}") && Surfaces["{drifts[i]}"] == 2)
 		{
-			LOG("Found {drifts[i]}, height is... " + SnowDriftHeight["{drifts[i]}"]);
+			LOG("Found {drifts[i]}, height is... " + Save.Data.SnowDriftHeight["{drifts[i]}"]);
 			if (driftheights != "") driftheights += ",";
-			driftheights += SnowDriftHeight["{drifts[i]}"];
+			driftheights += Save.Data.SnowDriftHeight["{drifts[i]}"];
 		}
 		LOG("driftheights: {driftheights}");
-		LOG("SnowDriftHeight: {ArrayDisplay(SnowDriftHeight)}");
+		LOG("Save.Data.SnowDriftHeight: {ArrayDisplay(Save.Data.SnowDriftHeight)}");
 		LOG();
 		LOG();
 	}

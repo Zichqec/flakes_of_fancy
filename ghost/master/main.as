@@ -21,6 +21,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowDriftLimit = 10;
 	Save.Data.TalkInterval = 300;
 	Save.Data.ProgrammerArtUnlocked = false;
+	Save.Data.SnowDriftHeight = {};
 }
 
 function OnAosoraLoad
@@ -42,8 +43,6 @@ function OnAosoraLoad
 	CheckShellLockLatch = false;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	
-	SnowDriftHeight = {};
-	
 	SnowDriftStageCountLatch = true;
 	SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 }
@@ -54,6 +53,7 @@ function OnInitialize
 	{
 		Surfaces.Clear();
 		SurfacesDebug.Clear();
+		Save.Data.SnowDriftHeight.Clear(); //This wouldn't be Save.Data, except that if you reload SHIORI and not the shell, it gets emptied and causes nans... it's literally only being saved for my convenience here
 	}
 }
 

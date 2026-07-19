@@ -34,10 +34,11 @@ function SnowAmounts
 {
 	return [
 		{label: "None", amount: 0},
-		{label: "Light", amount: 1},
-		{label: "Medium", amount: 3},
-		{label: "Heavy", amount: 5},
-		{label: "Blizzard", amount: 7},
+		//{label: "Sparse", amount: 0.34},
+		{label: "Light", amount: 0.5},
+		{label: "Medium", amount: 1},
+		{label: "Heavy", amount: 3},
+		{label: "Blizzard", amount: 5},
 	];
 }
 

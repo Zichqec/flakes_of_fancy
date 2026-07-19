@@ -7,8 +7,6 @@
 
 //TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
 
-//TODO I still want to try to add some snowflake amounts that are less than 1 per second. 1 every other second, 1 every 3 seconds...
-
 //TODO I need to fix reloading making some of the information vanish and stuff therefore going weird
 
 //TODO Need to fix snowdrifts spawning partially offscreen -- Going to submit something on the BTS for this
@@ -327,7 +325,6 @@ function OnSecondChange
 	local currenttime = Time.GetNowUnixEpoch();
 	if (Save.Data.SnowAmount > 0)
 	{
-		
 		local C = "";
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
 		//TODO ugh... this is gonna be weird when flakes don't fall every second. But maybe it's okay...?
@@ -354,8 +351,9 @@ function OnSecondChange
 		}
 		
 		//Snowflakes
-		//currenttime - LastFlakeTime >= Save.Data.SnowRate && 
-		else if (cantalk)
+		//(currenttime - LastFlakeTime >= Save.Data.SnowAmount && cantalk) //This is backwards for what I want, this only works if we want multiple seconds between all flakes
+		//Time difference x amount of snowflake. If amount of snowflake is less than 1, then it will take multiple seconds to add up to 1, in theory
+		else if (((currenttime - LastFlakeTime) + 1) * Save.Data.SnowAmount > 1 && cantalk)
 		{
 			LastFlakeTime = Time.GetNowUnixEpoch();
 			

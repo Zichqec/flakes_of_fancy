@@ -108,8 +108,8 @@ function OnSpawnSnowdrift
 		else if (BalloonIsOpen()) output += "\C";
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
-		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
-		output += "\![raise,OnSpawnSnowdrift@ChoosePosition,{scope},2]"; //Making this raise instead of embed seeeeems like it could help with OnSurfaceChange selecting the wrong surface...?
+		output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
+		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
 		return output;
 	}
 }

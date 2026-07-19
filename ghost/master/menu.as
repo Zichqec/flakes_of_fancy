@@ -4,8 +4,8 @@ function OnMainMenu(state)
 	if (BalloonIsOpen() && state != "init") m += "\C\![lock,balloonrepaint]\c";
 	
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
-	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
 	m += "{ColorAnchorAsChoice}";
+	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
 	
 	local snowamounts = SnowAmounts();
 	

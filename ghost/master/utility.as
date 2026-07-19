@@ -131,91 +131,6 @@ function OnNotifyShellInfo
 	CurrentShell = Shiori.Reference[0];
 }
 
-
-/*
-
-This... is tougher than expected to optimize.
-Dressups seem to only be notified if the character they are for is actually visible (makes sense I guess...)
-So...
-we know the following are true:
-- Items will always appear from the smallest number first (flakes start at 100, drifts start at 200, etc) and go upward from there
-- All items SHOULD have the same dressups. I will list that as a requirement in the shell documentation.
-Therefore, the first item should have all the necessary dressups and no others need to be checked.
-
-That means we can just check if we have got the list of variants, and if not, see if the variants appear in this go around
-Honestly, the modulo 100 operation is a great way to do this quickly, still... no need to check all the in-between numbers
-
-We DO NOT NEED to get the current variant, therefore all of the snowflake spawns can be switched to bind-noevent... except that we do need that first one.
-I could just add a check if it spawns scope 100...? I don't love it but it shouldn't be that cumbersome I think...
-Either that or I add a check for the length of snowflake variants. Which... I also don't love.
-
-The only thing that absolutely needs to run checks every time is the snowdrifts. Those need to track their height each time they change, so we need to know what height they are all at, so it makes sense to grab every time.
-I'm probably not fussed about the snowballs and snowmen because you make those yourself, so they're no big deal.
-
-I sort of wonder if OnDressupChanged would be better for tracking drift height. Breaking this into two events would alleviate the script step concerns....... but, it would be easy to lose track of the current state. That's why I prefer this one.
-
-Hmmm...
-if any of the variants lists are empty
-	If character % 100 is 0...
-		check if it's a variant dressup
-			check if this dressup has been captured, if not then add it (do we need to do that initial check? one wonders... I feel safer with it, but)
-
-No need to run that loop at all if the variant lists are all full, right? That saves a lot of steps.
-Hey wait... OnDressupChange occurs before this event. Could I just make that one check if a character % 100 was changed and set a latch...??????? And also check if a drift was changed and set a latch. Oh dang. That would help a ton to move the logic into that event.
-I mean, if Aosora had a *loop limit* rather than a *script step limit* I wouldn't bother, but I'm working with what I've got...
-
-But yeah like, if what I need to know is whether one of those characters is present in this list, then why parse the whole list to check when I could just check one thing directly, right...? Makes sense...
-The drifts are pretty optimized as is, but it couldn't hurt to check them that way as well? Mmmm... eh.
-
-Would that get around me wanting to run bind-noevent? Mmm....... not especially. Although, I mean... well. Like. Eh. With the case of the snowflakes I just don't want it sending all those SHIORI events. That's a lot of effort even if I do not process them.
-
-Is it less cumbersome if I set a latch... I do not know. I wish I knew. I mean a bool has to be somewhat lighter to check than getting the array length, right...??? Maybe I should do it anyway...
-
-I could actually skip the character % 100 check if I'm doing this 2 step method...?
-
-That would ease up things on the snow spawn side... just check the bool, if it says it needs the event then send the event
-It should always be on 100 regardless, but
-
-Ok ok ok lets do this then
-
-*/
-//Occurs BEFORE OnNotifyDressupInfo (thank god lol)
-/*
-Reference0
-    The character ID of the dressup target.
-Reference1
-    The part name.
-Reference2
-    1 when valid, 0 when invalid.
-Reference3
-    The part's category name.
-Reference4
-    "script" if executed by a script, "user" if executed from the menu. [2.5.90~]
-*/
-
-/*
-
-OK SO i have changed it so that only snow *drifts* get dressups. HOWEVER. bearing in mind that snowmen might also........ um. you know, actually, i don't think i should support snowman dressups lol. that's a recipe for disaster.
-i think snowman variants should be able to handle it fine tbqh. like.......... don't complicate it. you do not want to copy these dressups to 100 characters, that is all, and also this poor loop cannot really handle it.
-
-SO THEN. requirements.
-We shouldn't assume that the characters come in order, assume they could be scrambled even if they are not.
-However, every character MUST have all the same number of drift buildup. I insist on it and will codify this.
-Therefore, we can latch onto the first character number that has the snow drift stage name, and scan the rest of the array for that. ... um. wait like can we literally search though, would that save me steps. hm.
-ANYWAY. search the rest of the array for that character number + snow drift stage, save all numbers it outputs (and probably sort them?)
-tada, have the list :sparkles:
-
-Then after that, just the usual checking for drift heights that I already have.
-We can set a latch for getting the stage numbers too.
-um...... this shoulllld occur on its own on bootup and any sort of reload + shell reload, so. should be fine. ... that does actually make OnDressupChanged not ideal for this though, come to think of it. So that was a bad step!
-
-*/
-/*
-
-I think... there is something I still needed to get here. There was a case I'm not covering...
-
-*/
-
 /*
 
 Ok so it turns out we cannot rely on OnNotifyDressupInfo for everything.
@@ -235,6 +150,7 @@ um... also I still need to tease out and make sure that OnSurfaceChange happens 
 I'm also considering whether I should make the arrays be linear instead of associative. Hrm. It depends if I need the data in order, I guess, and if there are sorting functions... although I guess I don't need to sort if I've got a loop?
 
 */
+
 //This DOES NOT FIRE if the bind command is run but nothing actually changes
 //This is used to A) find out the maximum depth of the snowdrifts, and B) try to find out what current depth each drift is (but it does this imperfectly)
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
@@ -300,37 +216,6 @@ function OnDisplayChangeEx
 function OnSurfaceChange
 {
 	local ref = Shiori.Reference[2].Split(",");
-	// LOG("             SURFACE CHANGE           ");
-	// LOG("p{ref[0]} now using {ref[1]} | {Shiori.Reference[0]},{Shiori.Reference[1]},{Shiori.Reference[2]}");
 	Surfaces["{ref[0]}"] = ref[1].ToNumber();
 	SurfacesDebug["{ref[0]}"] = "{ref[0]}: {ref[1].ToNumber()}";
-}
-
-//This all is just me making a mess as i try to figure out what the hell's going on
-function LOG(log)
-{
-	Debug.WriteLine("{log}");
-}
-
-function ArrayDisplay(array)
-{
-	local output = "";
-	foreach (item in array)
-	{
-		if (output != "") output += ",";
-		output += "{item}";
-	}
-	return output;
-}
-
-function GetType(item)
-{
-	if (item.IsNull()) return "null";
-	else if (item.IsNan()) return "nan";
-	else if (item.IsString()) return "string";
-	else if (item.IsBoolean()) return "boolean";
-	else if (item.IsNumber()) return "number";
-	else if (item.InstanceOf(Map)) return "associative array";
-	else if (item.IsObject()) return "object";
-	return -1;
 }

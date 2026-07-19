@@ -226,7 +226,7 @@ function OnMouseClick, OnMouseDragStart
 function OnMouseDoubleClick
 {
 	if (Shiori.Reference[3] == 0 && Shiori.Reference[5] == 0) return OnMainMenu("init");
-	else if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200) return "\p[{Shiori.Reference[3]}]\s[-1]";
+	else if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200) return "\p[{Shiori.Reference[3]}]\s[-1]"; //Catch snowflakes
 	else if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 500)
 	{
 		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();
@@ -234,6 +234,7 @@ function OnMouseDoubleClick
 		Surfaces["{Shiori.Reference[3]}"] = -1; //I do not like that I have to set this here, but OnSurfaceChange sometimes isn't quite fast enough, and this guarantees the result, while using timerraise instead of embed does not... the purpose here is because otherwise the stats event lags behind by 1
 		//Who would have thought, relying on OnSurfaceChange was a bad idea! hmmmmmm
 		//This might be a temp solution, given I also elsewhere report that when making a snowman it didn't update the count properly...
+		return "\p[{Shiori.Reference[3]}]\s[-1]\![embed,OnSendStats]";
 	}
 }
 

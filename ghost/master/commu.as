@@ -12,7 +12,6 @@ Reference4 - How deep each snow drift is. This is an array of integers, where 0 
 */
 
 //!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!
-//TODO this is now hitting the script step limit and i don't know why because i didn't change anything... literally the only thing I changed in here other than comments today was to add the InMainMenu check. And I changed the shells from dressups to alternativestart I guess, maybe that's done something???
 function OnSendStats
 {
 	local snowlevel = 0;
@@ -22,30 +21,17 @@ function OnSendStats
 		if (snowamounts[i].amount == Save.Data.SnowAmount) snowlevel = i;
 	}
 	
-	//TODO Sometimes......... it outputs a 0 even when there is NOTHING in the list. screams.
-	//It seems this happens when you add some drifts and then remove them again. I don't know what's wrong with it.
 	local driftheights = "";
 	local drifts = SnowdriftDepths();
-	LOG("====================================================================");
-	LOG("drifts type: {GetType(drifts)}");
-	//LOG("drifts: {ArrayDisplay(drifts)}"); //By the time it gets here, it doesn't have the new drift
-	LOG("Surfaces: {ArrayDisplay(Surfaces)}");
-	LOG("SurfacesDebug: {ArrayDisplay(SurfacesDebug)}");
 	for (local i = 0; i < drifts.length; i++)
 	{
 		local p = drifts[i];
-		LOG("i: {i}");
-		LOG("p: {p}");
 		
 		if (drifts[i] != -1)
 		{
-			LOG("Found {i}, height is... " + drifts[i]);
 			if (driftheights != "") driftheights += ",";
 			driftheights += drifts[i];
 		}
-		LOG("driftheights: {driftheights}");
-		LOG();
-		LOG();
 	}
 	
 	local shellname = CurrentShell.Replace('"','""');
@@ -59,7 +45,6 @@ function OnSendStats
 	output += `,{SnowmanScopes().length}`;
 	output += `,"{driftheights}"`;
 	output += "]";
-	LOG("driftheights: {driftheights}");
 	return output;
 }
 

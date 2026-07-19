@@ -15,6 +15,15 @@
 
 //TODO do we want you to be able to adjust how quickly drifts form? I wouldn't mind such a setting, I think...
 
+//TODO I still want to try to add some snowflake amounts that are less than 1 per second. 1 every other second, 1 every 3 seconds...
+
+//TODO I need to fix reloading making some of the information vanish and stuff therefore going weird
+
+//TODO Need to fix snowdrifts spawning partially offscreen
+
+//TODO need to see if snowballs and snowmen are still sometimes spawning in the wrong spots, and if so, try to fix that
+
+//TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
@@ -32,7 +41,6 @@ function OnAosoraLoad
 	LastDriftTime = Time.GetNowUnixEpoch();
 	Monitor = [];
 	Surfaces = {};
-	SurfacesDebug = {};
 	stroke = 0;
 	TalkTimer.RandomTalkIntervalSeconds = Save.Data.TalkInterval;
 	TalkTimer.RandomTalk = OnTimedTalk;
@@ -54,7 +62,6 @@ function OnInitialize
 	if (Shiori.Reference[0] != "reload")
 	{
 		Surfaces.Clear();
-		SurfacesDebug.Clear();
 		Save.Data.SnowDriftHeight.Clear(); //This wouldn't be Save.Data, except that if you reload SHIORI and not the shell, it gets emptied and causes nans... it's literally only being saved for my convenience here
 	}
 }

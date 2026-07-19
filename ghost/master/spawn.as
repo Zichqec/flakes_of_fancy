@@ -88,6 +88,7 @@ function OnSpawnSnowflake@ChoosePosition
 
 
 //———————————————————— Snow drifts ————————————————————
+//TODO snowdrifts are still spawning partially offscreen
 function OnSpawnSnowdrift
 {
 	local scope = -1;

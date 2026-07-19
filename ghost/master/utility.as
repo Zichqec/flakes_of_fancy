@@ -54,7 +54,8 @@ function Chain
 
 function ResetBalloonTimeout
 {
-	TalkEndTime = Time.GetNowUnixEpoch(); //I shouldn't have to put this here... but... maybe some of the dialogues are too short to trip the TalkLatch??????????? because my debug info shows the latch is DEFINITELY set, and then the dialogue where it's definitely set will get plowed over with no \C, and that's the only reason i can figure why that'd happen
+	//I shouldn't have to put this here... but... maybe some of the dialogues are too short to trip the TalkLatch??????????? because my debug info shows the latch is DEFINITELY set, and then the dialogue where it's definitely set will get plowed over with no \C, and that's the only reason i can figure why that'd happen
+	TalkEndTime = Time.GetNowUnixEpoch();
 	TalkLatch = true;
 }
 
@@ -156,7 +157,6 @@ I'm also considering whether I should make the arrays be linear instead of assoc
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
 function OnNotifyDressupInfo
 {
-	Debug.WriteLine("------------ DRESSUPS ------------");
 	//Get snow drift height and max depth
 	//NOTE: It seems like this sends information for any surfaces that have been initialized, even if they are later cleared? I haven't 100% confirmed but that's what the outputs lead me to believe...
 	//TODO at one point I did something or other and it stopped registering that there were any possible drift heights at all... maybe to do with changing shells or reloading in some fashion? Will have to tighten that up
@@ -217,5 +217,4 @@ function OnSurfaceChange
 {
 	local ref = Shiori.Reference[2].Split(",");
 	Surfaces["{ref[0]}"] = ref[1].ToNumber();
-	SurfacesDebug["{ref[0]}"] = "{ref[0]}: {ref[1].ToNumber()}";
 }

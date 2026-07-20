@@ -286,6 +286,8 @@ function OnDisplayHandover
 				Save.Data.SakuraDisplay = i.ToNumber();
 			}
 		}
+		
+		if (InDisplayMenu) return OnDisplaySettings;
 	}
 }
 

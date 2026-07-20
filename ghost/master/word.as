@@ -158,6 +158,17 @@ function vegetable
 	]);
 }
 
+function thingsthatarecold
+{
+	return Random.Select([
+		"ME!",
+		"0",
+		"1",
+		"2",
+		"3",
+	]);
+}
+
 function howlresponse(type)
 {
 	local list;

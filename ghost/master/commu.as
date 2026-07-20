@@ -76,16 +76,20 @@ function OnThingsThatAreCold
 {
 	local needlepokes = Shiori.Reference[0].ToNumber();
 	local refusals = Shiori.Reference[1].ToNumber();
-	local scopes = SnowmanScopes();
-	local bullet = "\f[name,calibri]•\f[name,default]";
+	local allscopes = SnowmanScopes();
 	
-	local thingsthatarecold = [
-		"ME!",
-		"0",
-		"1",
-		"2",
-		"3",
-	];
+	//Randomize the order of the scopes, select no more than 12
+	local scopes = [];
+	for (local i = 0; i < 12; i++)
+	{
+		local rand = Random.GetIndex(0,allscopes.length);
+		scopes.Add(allscopes[rand]);
+		allscopes.Remove(rand);
+		
+		if (allscopes.length <= 0) break;
+	}
+	
+	local bullet = "\f[name,calibri]•\f[name,default]";
 	
 	local script = "";
 	foreach (scope in scopes)
@@ -101,13 +105,7 @@ function OnThingsThatAreCold
 			script += "YOU!";
 			refusals--;
 		}
-		else
-		{
-			local rand = Random.GetIndex(0,thingsthatarecold.length);
-			script += thingsthatarecold[rand];
-			thingsthatarecold.Remove(rand);
-			if (thingsthatarecold.length == 0) break;
-		}
+		else script += "{thingsthatarecold}";
 	}
 	return script;
 }
@@ -115,7 +113,19 @@ function OnThingsThatAreCold
 //TODO idk if this needs to be end or just like this... hm
 function OnLoboHowl
 {
-	local scopes = SnowmanScopes();
+	local allscopes = SnowmanScopes();
+	
+	//Randomize the order of the scopes, select no more than 12
+	local scopes = [];
+	for (local i = 0; i < 12; i++)
+	{
+		local rand = Random.GetIndex(0,allscopes.length);
+		scopes.Add(allscopes[rand]);
+		allscopes.Remove(rand);
+		
+		if (allscopes.length <= 0) break;
+	}
+	
 	local output = "";
 	
 	foreach (scope in scopes)

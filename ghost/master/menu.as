@@ -160,8 +160,9 @@ function OnDisplaySettings
 	m += "\C\![lock,balloonrepaint]\c";
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
-	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
+	m += "\![__MAIN_MENU__]";
 	
+	local monitorlist = "";
 	for (local i = 0; i < Monitor.length; i++)
 	{
 		local monitor = Monitor[i];
@@ -173,8 +174,19 @@ function OnDisplaySettings
 		m += "\f[height,+4]Display {i}\f[height,-4]\n";
 		if (Save.Data.AllowedDisplays == "All") m += "(In use)";
 		else if (Save.Data.AllowedDisplays == "Dynamic" && Save.Data.SakuraDisplay == i) m += "(In use)";
-		//else if (Save.Data.AllowedDisplays == "Custom") //add more to this check later
+		else if (Save.Data.AllowedDisplays == "Custom")
+		{
+			if (Save.Data.CustomDisplays[i] == 1 ) m += "(In use)";
+			else m += "(Not in use)";
+			
+			m += "\n\n{ColorAnchorAsChoice}";
+			m += "\![*]\_a[OnToggleCustomDisplay,{i}]Toggle\_a";
+		}
 		else m += "(Not in use)";
+		
+		//This is for the later display in the sakura menu. Why set all of this twice?
+		if (Save.Data.CustomDisplays[i] == 1) monitorlist += "\![*]{UnColorAnchorAsChoice}\f[underline,1]\_a[OnToggleCustomDisplay,{i}]Display {i}\_a\f[underline,0]{ColorAnchorAsChoice}\n";
+		else monitorlist += "\![*]\_a[OnToggleCustomDisplay,{i}]Display {i}\_a\n";
 	}
 	
 	local alloweddisplays = [
@@ -186,31 +198,46 @@ function OnDisplaySettings
 	m += "\0\f[align,center]";
 	m += "{line} Display config {line}\n\n";
 	m += "\f[align,left]";
+	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a\n\n";
 	
-	foreach (local display, i in alloweddisplays)
+	foreach (local display in alloweddisplays)
 	{
 		if (display == Save.Data.AllowedDisplays)
 		{
-			m += "\![*]{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}";
+			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
 		}
 		else
 		{
-			m += "\![*]\_a[OnChangeAllowedDisplays,{display}]{display}\_a";
+			m += "\_a[OnChangeAllowedDisplays,{display}]{display}\_a  ";
 		}
-		if (display == "Dynamic") m += "\n\f[color,disable](Active display changes to whichever one this menu object is on.)\f[color,default]";
-		m += "\n\n";
 	}
 	
 	m += "\n\n";
-	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
+	
+	if (Save.Data.AllowedDisplays == "Dynamic")
+	{
+		m += "(Active display changes to whichever one this menu object is on.)\n\n";
+	}
+	else if (Save.Data.AllowedDisplays == "Custom")
+	{
+		m += monitorlist;
+	}
+	
 	
 	m += "\![unlock,balloonrepaint]";
 	return m;
 }
 
-function OnSetCustomDisplays
+function OnToggleCustomDisplay
 {
+	local i = Shiori.Reference[0].ToNumber();
 	
+	if (Save.Data.CustomDisplays[i] == 1) Save.Data.CustomDisplays[i] = 0;
+	else Save.Data.CustomDisplays[i] = 1;
+	
+	CustomDisplayValidCheck();
+	
+	return OnDisplaySettings;
 }
 
 function OnStats

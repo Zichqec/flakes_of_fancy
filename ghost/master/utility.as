@@ -139,6 +139,22 @@ function SnowdriftDepths
 	return depths;
 }
 
+//Prevent there ever being a situation where no displays are marked as in use (although it should still fall back to 0 in that case)
+function CustomDisplayValidCheck
+{
+	local found = 0;
+	for (local i = 0; i < Save.Data.CustomDisplays.length; i++)
+	{
+		if (Save.Data.CustomDisplays[i] == 1)
+		{
+			found = 1;
+			break;
+		}
+	}
+	
+	if (found == 0) Save.Data.CustomDisplays[0] = 1;
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo
@@ -241,7 +257,12 @@ function OnDisplayChangeEx
 		local width = abs(abs(right) - abs(left));
 		local height = abs(abs(bottom) - abs(top));
 		Monitor.Add({left: left, top: top, right: right, bottom: bottom, width: width, height: height});
+		
+		//Add displays to the array if they've not been initialized yet
+		//Note the potential for an off-by-one here
+		if (Save.Data.CustomDisplays.length <= i) Save.Data.CustomDisplays.Add(1);
 	}
+	CustomDisplayValidCheck();
 }
 
 function OnDisplayHandover

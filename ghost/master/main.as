@@ -29,6 +29,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowDriftHeight = {};
 	Save.Data.SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 	Save.Data.AllowedDisplays = "All";
+	Save.Data.CustomDisplays = [1];
 	Save.Data.SakuraDisplay = 0; //This should be overwritten right away I think? But check that TODO
 	Save.Data.SnowflakesFallen = 0;
 	Save.Data.SnowflakesCaught = 0;
@@ -59,6 +60,7 @@ function OnAosoraLoad
 	DisplayIndicatorCleanupLatch = true; //As above, so below...
 	
 	SnowDriftStageCountLatch = true;
+	CustomDisplayValidCheck();
 }
 
 function OnInitialize

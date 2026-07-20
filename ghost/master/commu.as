@@ -71,7 +71,6 @@ function OnClose
 
 //This is received from KEEP FROZEN and is just for funsies
 //TODO when the stats event is done I want KEEP FROZEN to respond to it
-//TODO this and the LOBO response get cut off by snowflakes, not super sure why but it might be because they don't get the little bandaid patch that randomtalk does in OnSecondChange? hmm
 function OnThingsThatAreCold
 {
 	local needlepokes = Shiori.Reference[0].ToNumber();
@@ -89,25 +88,29 @@ function OnThingsThatAreCold
 		if (allscopes.length <= 0) break;
 	}
 	
-	local bullet = "\f[name,calibri]•\f[name,default]";
-	
-	local script = "";
-	foreach (scope in scopes)
+	if (scopes.length > 0)
 	{
-		script += "\w8\p[{scope}]{bullet} ";
-		if (needlepokes >= 1)
+		ResetBalloonTimeout();
+		local bullet = "\f[name,calibri]•\f[name,default]";
+		
+		local script = "";
+		foreach (scope in scopes)
 		{
-			script += "POKING SOMEONE!";
-			needlepokes--;
+			script += "\w8\p[{scope}]{bullet} ";
+			if (needlepokes >= 1)
+			{
+				script += "POKING SOMEONE!";
+				needlepokes--;
+			}
+			else if (refusals >= 1)
+			{
+				script += "YOU!";
+				refusals--;
+			}
+			else script += "{thingsthatarecold}";
 		}
-		else if (refusals >= 1)
-		{
-			script += "YOU!";
-			refusals--;
-		}
-		else script += "{thingsthatarecold}";
+		return script;
 	}
-	return script;
 }
 
 //TODO idk if this needs to be end or just like this... hm
@@ -126,12 +129,16 @@ function OnLoboHowl
 		if (allscopes.length <= 0) break;
 	}
 	
-	local output = "";
-	
-	foreach (scope in scopes)
+	if (scopes.length > 0)
 	{
-		output += "\w8\p[{scope}]{howlresponse(Shiori.Reference[0])}";
+		ResetBalloonTimeout();
+		local output = "";
+		
+		foreach (scope in scopes)
+		{
+			output += "\w8\p[{scope}]{howlresponse(Shiori.Reference[0])}";
+		}
+		
+		return output;
 	}
-	
-	return output;
 }

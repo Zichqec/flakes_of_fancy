@@ -2,7 +2,15 @@ function OnMainMenu(state)
 {
 	local m = "";
 	if (BalloonIsOpen() && state != "init") m += "\C\![lock,balloonrepaint]\c";
-	//TODO the display menu has its balloons persist... but I don't want to make them flicker either, hmm
+	
+	//Cleanup characters from display menu (this is also done in OnSecondChange to be certain)
+	if (InDisplayMenu)
+	{
+		foreach (p in Surfaces.Keys())
+		{
+			if (p >= 500) m += "\p[{p}]\b[-1]\s[-1]";
+		}
+	}
 	
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";

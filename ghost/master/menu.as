@@ -180,22 +180,27 @@ function OnDisplaySettings
 		"Custom",
 	];
 	
-	m += "\0";
-	m += "Use displays:\n";
+	m += "\0\f[align,center]";
+	m += "{line} Display config {line}\n\n";
+	m += "\f[align,left]";
 	
 	foreach (local display, i in alloweddisplays)
 	{
 		if (display == Save.Data.AllowedDisplays)
 		{
-			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
+			m += "\![*]{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeAllowedDisplays,{display}]{display}\_a\f[underline,0]{ColorAnchorAsChoice}";
 		}
 		else
 		{
-			m += "\_a[OnChangeAllowedDisplays,{display}]{display}\_a  ";
+			m += "\![*]\_a[OnChangeAllowedDisplays,{display}]{display}\_a";
 		}
-		if (CurrentBalloon == "Thaw" && (i + 1) % 2 == 0) m += "\c[char,2]\n";
-		if (display == "Custom") m += "\_a[OnSetCustomDisplays](config)\_a";
+		if (display == "Dynamic") m += "\n\f[color,disable](Active display changes to whichever one this menu object is on.)\f[color,default]";
+		m += "\n\n";
 	}
+	
+	m += "\n\n";
+	
+	m += "\![*]\_a[OnMainMenu]Back\_a";
 	
 	m += "\![unlock,balloonrepaint]";
 	return m;

@@ -30,6 +30,19 @@ function UnColorAnchorAsChoice
 	return "\f[anchor.font.color,default]\f[anchor.visited.font.color,default]";
 }
 
+function line(amount)
+{
+	if (amount.IsNull() || amount.ToNumber() <= 0) amount = 3;
+	
+	local output = "";
+	
+	output += "\f[strike,1]";
+	for (local i = 0; i < amount; i++) output += " ";
+	output += "\f[strike,default]";
+	
+	return output;
+}
+
 function SnowAmounts
 {
 	return [

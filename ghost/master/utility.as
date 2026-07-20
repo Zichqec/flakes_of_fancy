@@ -163,6 +163,19 @@ function KeepBalloonOpen
 	else if (BalloonIsOpen()) return "\C";
 }
 
+function ChooseDisplay
+{
+	local custommonitors = [];
+	for (local i = 0; i < Save.Data.CustomDisplays.length; i++)
+	{
+		if (Save.Data.CustomDisplays[i] == 1) custommonitors.Add(Monitor[i]);
+	}
+	
+	if (Save.Data.AllowedDisplays == "Dynamic") return Monitor[Save.Data.SakuraDisplay];
+	else if (Save.Data.AllowedDisplays == "Custom") return Random.Select(custommonitors);
+	else return Random.Select(Monitor);
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo

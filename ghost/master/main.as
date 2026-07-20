@@ -5,9 +5,6 @@
 
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
 
-//TODO i would like to have it so that you can choose to constrain spawning to just one monitor or to allow it on all. Possibly some other options, but at least those two.
-//I would like a custom option where you can select which displays are in the list of allowable displays, and while you're in that submenu it pops up some balloons attached to invisible characters or something, which just show the number of the display they're on, so you can choose accordingly (maybe with little on/off labels too). Maybe even allow those to be directly clicked if you prefer?
-
 //TODO Need to fix snowdrifts spawning partially offscreen -- Going to submit something on the BTS for this
 
 //TODO need to see if snowballs and snowmen are still sometimes spawning in the wrong spots, and if so, try to fix that
@@ -17,6 +14,8 @@
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose
+
+//TODO it seems like, since my updates today to the display settings, it takes a few seconds for flakes to start falling when toggled on...
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData

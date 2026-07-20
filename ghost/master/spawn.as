@@ -75,7 +75,7 @@ function OnSpawnSnowflake@ChoosePosition
 	local surface = Shiori.Reference[1];
 	
 	//Select a monitor and a location on that monitor to spawn at
-	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
+	local monitor = ChooseDisplay();
 	local leftbound = monitor.left;
 	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
 	local X = leftbound + position;
@@ -125,7 +125,7 @@ function OnSpawnSnowdrift@ChoosePosition
 	local surface = Shiori.Reference[1];
 	
 	//Select a monitor and a location on that monitor to spawn at
-	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
+	local monitor = ChooseDisplay();
 	local leftbound = monitor.left;
 	local position = Random.GetIndex(0,monitor.width - NonFlakeWidth);
 	local X = leftbound + position;

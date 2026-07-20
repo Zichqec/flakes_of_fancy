@@ -170,7 +170,7 @@ function OnDisplaySettings
 		local Y = monitor.top + (monitor.height / 2).Floor();
 		
 		m += "\p[{i + 500}]\c\![set,alpha,0]\![set,alignmenttodesktop,free]\s[10]\![move,--base=primaryscreen,--x={X},--y={Y}]";
-		m += "\f[align,center]";
+		m += "\f[align,center]\n";
 		m += "\f[height,+4]Display {i}\f[height,-4]\n";
 		if (Save.Data.AllowedDisplays == "All") m += "(In use)";
 		else if (Save.Data.AllowedDisplays == "Dynamic" && Save.Data.SakuraDisplay == i) m += "(In use)";
@@ -179,7 +179,7 @@ function OnDisplaySettings
 			if (Save.Data.CustomDisplays[i] == 1 ) m += "(In use)";
 			else m += "(Not in use)";
 			
-			m += "\n\n{ColorAnchorAsChoice}";
+			m += "\n{ColorAnchorAsChoice}";
 			m += "\![*]\_a[OnToggleCustomDisplay,{i}]Toggle\_a";
 		}
 		else m += "(Not in use)";

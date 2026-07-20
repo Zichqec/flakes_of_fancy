@@ -151,6 +151,8 @@ function OnCloseMainMenu
 //Also, I need to set up these display indicator characters to clear when not needed, and make the snow actually obey the settings
 function OnDisplaySettings
 {
+	DisplayIndicatorCleanupLatch = true;
+	
 	local m = "";
 	m += "\C\![lock,balloonrepaint]\c";
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";

@@ -16,8 +16,6 @@
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 
-//TODO set up something to clear all p500+ characters
-
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {
@@ -49,6 +47,7 @@ function OnAosoraLoad
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = false;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
+	DisplayIndicatorCleanupLatch = true; //As above, so below...
 	
 	SnowDriftStageCountLatch = true;
 }
@@ -388,6 +387,21 @@ function OnSecondChange
 					cmd += ",currentghost.scope({i}).animation.num";
 				}
 				return "\![get,property,OnSnowflakeCleanup@ActiveCheck" + cmd + "]";
+			}
+		}
+		
+		//Clean up all p500+ characters. These characters are used in the display settings menu, and should be cleaned up after as soon as possible.
+		if (DisplayIndicatorCleanupLatch)
+		{
+			if (!BalloonIsOpen())
+			{
+				DisplayIndicatorCleanupLatch = false;
+				local output = "";
+				foreach (p in Surfaces.Keys())
+				{
+					if (p >= 500) output += "\p[{p}]\s[-1]";
+				}
+				return output;
 			}
 		}
 	}

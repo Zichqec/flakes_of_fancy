@@ -157,3 +157,66 @@ function vegetable
 		"building material",
 	]);
 }
+
+function howlresponse(type)
+{
+	local list;
+	if (type == "pain")
+	{
+		list = [
+			"",
+		];
+	}
+	else if (type == "sad")
+	{
+		list = [
+			"",
+		];
+	}
+	else if (type == "hopeful")
+	{
+		list = [
+			"THE SUN IS COMING OUT, IT'S A NEW DAY!",
+			"SPRING IS COMING!",
+			"THE WEATHER IS GETTING WARMER!"
+			"A THAW IS COMING SOON!",
+			"WINTER WON'T LAST FOREVER!",
+			"THE CLOUDS ARE CLEARING UP!",
+		];
+	}
+	else if (type == "strange")
+	{
+		list = [
+			"",
+		];
+	}
+	else if (type == "vulgar")
+	{
+		list = [
+			"%$#*&%$*!!",
+			"#$(*$#%!!",
+			"*!&@#$!!",
+			"*%$^&@$*@#!$!!",
+			"$*&%($*%@!!",
+			"%$*&( $*^!!",
+			"$*%&^@!#$!!",
+			"*&%($*%&%($#@$!!",
+			"@#!@&^$!!",
+		];
+	}
+	else if (type == "normal")
+	{
+		list = [
+			"AWOOOOOO!",
+			"AWOOWOOWOOOOO!",
+			"AWOOOOOOOOOO!",
+			"BARK BARK BARK!",
+			"BAWOOOOO!",
+			"AWOOOO!",
+			"BAWOOOOOOOO!",
+			"AWOOOOOOO!",
+			"AWOOOOOOOOOO!",
+		];
+	}
+	return Random.Select(list);
+}

@@ -67,3 +67,61 @@ function OnClose
 {
 	return "\![embed,OnSendStats]";
 }
+
+
+//This is received from KEEP FROZEN and is just for funsies
+//TODO when the stats event is done I want KEEP FROZEN to respond to it
+//TODO this and the LOBO response get cut off by snowflakes, not super sure why but it might be because they don't get the little bandaid patch that randomtalk does in OnSecondChange? hmm
+function OnThingsThatAreCold
+{
+	local needlepokes = Shiori.Reference[0].ToNumber();
+	local refusals = Shiori.Reference[1].ToNumber();
+	local scopes = SnowmanScopes();
+	local bullet = "\f[name,calibri]•\f[name,default]";
+	
+	local thingsthatarecold = [
+		"ME!",
+		"0",
+		"1",
+		"2",
+		"3",
+	];
+	
+	local script = "";
+	foreach (scope in scopes)
+	{
+		script += "\w8\p[{scope}]{bullet} ";
+		if (needlepokes >= 1)
+		{
+			script += "POKING SOMEONE!";
+			needlepokes--;
+		}
+		else if (refusals >= 1)
+		{
+			script += "YOU!";
+			refusals--;
+		}
+		else
+		{
+			local rand = Random.GetIndex(0,thingsthatarecold.length);
+			script += thingsthatarecold[rand];
+			thingsthatarecold.Remove(rand);
+			if (thingsthatarecold.length == 0) break;
+		}
+	}
+	return script;
+}
+
+//TODO idk if this needs to be end or just like this... hm
+function OnLoboHowl
+{
+	local scopes = SnowmanScopes();
+	local output = "";
+	
+	foreach (scope in scopes)
+	{
+		output += "\w8\p[{scope}]{howlresponse(Shiori.Reference[0])}";
+	}
+	
+	return output;
+}

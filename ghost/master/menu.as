@@ -230,7 +230,8 @@ function OnStats
 	
 	local snowflakemillions = (Save.Data.SnowflakesFallen / 1000000).Floor();
 	local snowflakedecimal = ((Save.Data.SnowflakesFallen % 1000000) / 10000).Floor();
-	m += "Millions of snowflakes fallen: {h}{snowflakemillions}.{snowflakedecimal}{d}\n";
+	if (snowflakedecimal < 10) snowflakedecimal = "0{snowflakedecimal}";
+	m += "Snowflakes (millions): {h}{snowflakemillions}.{snowflakedecimal}{d}\n";
 	if (Save.Data.SnowflakesCaught > 0) m += "Snowflakes caught: {h}{Save.Data.SnowflakesCaught}{d}\n";
 	m += "Accumulated drifts: {h}{Save.Data.SnowdriftsFormed + Save.Data.SnowdriftsIncreased}{d}\n"; //hmmm... TODO, unsure how I want to present this really
 	m += "\_l[@1em]Individual: {h}{Save.Data.SnowdriftsFormed}{d}\n";

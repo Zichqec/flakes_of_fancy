@@ -2,6 +2,7 @@ function OnMainMenu(state)
 {
 	local m = "";
 	if (BalloonIsOpen() && state != "init") m += "\C\![lock,balloonrepaint]\c";
+	//TODO the display menu has its balloons persist... but I don't want to make them flicker either, hmm
 	
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
@@ -76,6 +77,8 @@ function OnMainMenu(state)
 	//Not implemented yet other than the menu clicky
 	//Multi-display environments
 	if (Monitor.length > 1) m += "\![*]\_a[OnDisplaySettings]Display selection\_a\n\n";
+	
+	m += "\![*]\_a[OnStats]Stats\_a\n\n";
 	
 	
 	local talkrates = [
@@ -199,8 +202,7 @@ function OnDisplaySettings
 	}
 	
 	m += "\n\n";
-	
-	m += "\![*]\_a[OnMainMenu]Back\_a";
+	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
 	
 	m += "\![unlock,balloonrepaint]";
 	return m;
@@ -209,6 +211,42 @@ function OnDisplaySettings
 function OnSetCustomDisplays
 {
 	
+}
+
+function OnStats
+{
+	local h = "\f[color,default.anchor]";
+	local d = "\f[color,default]";
+	
+	local m = "";
+	m += "\C\![lock,balloonrepaint]\c";
+	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "{ColorAnchorAsChoice}";
+	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
+	
+	m += "\0\f[align,center]";
+	m += "{line} Stats {line}\n";
+	m += "\f[align,left]";
+	
+	local snowflakemillions = (Save.Data.SnowflakesFallen / 1000000).Floor();
+	local snowflakedecimal = ((Save.Data.SnowflakesFallen % 1000000) / 10000).Floor();
+	m += "Millions of snowflakes fallen: {h}{snowflakemillions}.{snowflakedecimal}{d}\n";
+	if (Save.Data.SnowflakesCaught > 0) m += "Snowflakes caught: {h}{Save.Data.SnowflakesCaught}{d}\n";
+	m += "Accumulated drifts: {h}{Save.Data.SnowdriftsFormed + Save.Data.SnowdriftsIncreased}{d}\n"; //hmmm... TODO, unsure how I want to present this really
+	m += "\_l[@1em]Individual: {h}{Save.Data.SnowdriftsFormed}{d}\n";
+	m += "\_l[@1em]Increases: {h}{Save.Data.SnowdriftsIncreased}{d}\n";
+	m += "Snowballs made: {h}{Save.Data.SnowballsMade}{d}\n";
+	if (Save.Data.MostConcurrentSnowmen > 0)
+	{
+		m += "Snowmen made: {h}{Save.Data.SnowmenMade}{d}\n";
+		m += "Most concurrent snowmen: {h}{Save.Data.MostConcurrentSnowmen}{d}\n";
+	}
+	
+	m += "\n\n";
+	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
+	
+	m += "\![unlock,balloonrepaint]";
+	return m;
 }
 
 function OnChangeAllowedDisplays

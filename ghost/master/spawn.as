@@ -80,6 +80,8 @@ function OnSpawnSnowflake@ChoosePosition
 	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
 	local X = leftbound + position;
 	
+	Save.Data.SnowflakesFallen++;
+	
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 	else if (BalloonIsOpen()) output += "\C";
@@ -136,6 +138,7 @@ function OnSpawnSnowdrift@ChoosePosition
 	Debug.WriteLine("X: {X}");
 	Debug.WriteLine("");
 	
+	Save.Data.SnowdriftsFormed++;
 	
 	local output = "";
 	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
@@ -161,6 +164,8 @@ function OnIncreaseSnowdrift
 	{
 		local scope = Random.Select(eligible);
 		local height = depths[scope - 200];
+		
+		//The stat change for increasing snowdrifts is over in OnDressupChanged
 		
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
@@ -198,6 +203,8 @@ function OnMakeSnowBall
 	
 	if (scope != -1)
 	{
+		Save.Data.SnowballsMade++;
+		
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
@@ -239,6 +246,11 @@ function OnSpawnSnowman(p)
 	
 	if (scope != -1)
 	{
+		Save.Data.SnowmenMade++;
+		//The new scope isn't set until after this event, so adding 1 here gets the accurate count
+		local snowmancount = SnowmanScopes().length + 1;
+		if (snowmancount > Save.Data.MostConcurrentSnowmen) Save.Data.MostConcurrentSnowmen = snowmancount;
+		
 		local output = "";
 		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
 		else if (BalloonIsOpen()) output += "\C";
@@ -247,7 +259,7 @@ function OnSpawnSnowman(p)
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
 		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
-		if (SnowmanScopes().length >= 11 && !Save.Data.ProgrammerArtUnlocked)
+		if (snowmancount >= 12 && !Save.Data.ProgrammerArtUnlocked) //TODO I haven't tested this since I added the local variable
 		{
 			Save.Data.ProgrammerArtUnlocked = true;
 			output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";

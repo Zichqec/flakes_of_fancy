@@ -215,6 +215,16 @@ function OnNotifyDressupInfo
 	return output;
 }
 
+function OnDressupChanged
+{
+	//This runs twice when changing between two dressups, one to remove the first dressup (as notify) and one to add the new one (as get)
+	//By checking if the part name is greater than 0 and the piece is valid, we can know for sure it's the increase we're looking for
+	if (Shiori.Reference[3] == "Snow drift stage")
+	{
+		if (Shiori.Reference[2] == "1" && Shiori.Reference[1].ToNumber() > 0) Save.Data.SnowdriftsIncreased++;
+	}
+}
+
 function OnDisplayChangeEx
 {
 	Monitor.Clear();

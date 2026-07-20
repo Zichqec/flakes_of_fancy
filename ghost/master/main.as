@@ -25,9 +25,16 @@ function OnAosoraDefaultSaveData
 	Save.Data.TalkInterval = 300;
 	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
-	Save.Data.SnowflakesCaught = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
+	Save.Data.SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 	Save.Data.AllowedDisplays = "All";
 	Save.Data.SakuraDisplay = 0; //This should be overwritten right away I think? But check that TODO
+	Save.Data.SnowflakesFallen = 0;
+	Save.Data.SnowflakesCaught = 0;
+	Save.Data.SnowdriftsFormed = 0;
+	Save.Data.SnowdriftsIncreased = 0;
+	Save.Data.SnowballsMade = 0;
+	Save.Data.SnowmenMade = 0;
+	Save.Data.MostConcurrentSnowmen = 0;
 }
 
 function OnAosoraLoad

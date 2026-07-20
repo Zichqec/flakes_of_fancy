@@ -348,7 +348,7 @@ function OnSecondChange
 		//Snow drifts
 		//TODO this should work but probably needs rebalancing lol
 		local basetime = 300; //Going with 5 minutes if you have it set to the slowest snow speed
-		local drifttime = basetime * Save.Data.SnowDriftLimit;
+		local drifttime = basetime * Save.Data.SnowDriftRateModifier;
 		if (currenttime - LastDriftTime >= (drifttime / Save.Data.SnowAmount).Floor() && cantalk)
 		{
 			LastDriftTime = Time.GetNowUnixEpoch();

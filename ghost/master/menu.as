@@ -160,7 +160,7 @@ function OnDisplaySettings
 	m += "\C\![lock,balloonrepaint]\c";
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
-	m += "\![__MAIN_MENU__]";
+	m += "\![__DISPLAY_MENU__]";
 	
 	local monitorlist = "";
 	for (local i = 0; i < Monitor.length; i++)

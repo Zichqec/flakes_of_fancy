@@ -54,6 +54,7 @@ function OnAosoraLoad
 	TalkEndTime = Time.GetNowUnixEpoch();
 	TalkLatch = false;
 	InMainMenu = false;
+	InDisplayMenu = false;
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = false;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
@@ -174,6 +175,9 @@ function OnTranslate
 	
 	InMainMenu = false;
 	if (talkstr.Contains("\![__MAIN_MENU__]")) InMainMenu = true;
+	
+	InDisplayMenu = false;
+	if (talkstr.Contains("\![__DISPLAY_MENU__]")) InDisplayMenu = true;
 	
 	return talkstr;
 }
@@ -351,10 +355,12 @@ function OnSecondChange
 	local currenttime = Time.GetNowUnixEpoch();
 	if (Save.Data.SnowAmount > 0)
 	{
-		local C = "";
+		local output = "";
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
-		if (InMainMenu) C = "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen() && currenttime - TalkEndTime < 15) C = "\C";
+		//TODO I would like to make this one consistent with the rest but I couldn't figure out how, so leaving it for now...
+		if (InMainMenu) output = "\C\![__MAIN_MENU__]";
+		else if (InDisplayMenu) output = "\C\![__DISPLAY_MENU__]";
+		else if (BalloonIsOpen() && currenttime - TalkEndTime < 15) output = "\C";
 		
 		//Snow drifts
 		//TODO this should work but probably needs rebalancing lol
@@ -371,8 +377,8 @@ function OnSecondChange
 			if (count >= Save.Data.SnowDriftLimit) action = "increase";
 			else if (count >= 5 && Random.GetIndex(0,3) == 0) action = "increase";
 			
-			if (action == "increase") return C + "\![raise,OnIncreaseSnowdrift]";
-			else return C + "\![raise,OnSpawnSnowdrift]";
+			if (action == "increase") return output + "\![raise,OnIncreaseSnowdrift]";
+			else return output + "\![raise,OnSpawnSnowdrift]";
 		}
 		
 		//Snowflakes
@@ -382,7 +388,7 @@ function OnSecondChange
 		{
 			LastFlakeTime = Time.GetNowUnixEpoch();
 			
-			return C + "\![raise,OnSpawnSnowflake]";
+			return output + "\![raise,OnSpawnSnowflake]";
 		}
 	}
 	else

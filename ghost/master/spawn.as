@@ -8,8 +8,7 @@ function OnSpawnSnowflake
 	}
 	
 	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
+	output += KeepBalloonOpen();
 	
 	output += "\![get,property,OnSpawnSnowflake@ActiveCheck" + cmd + "]";
 	return output;
@@ -17,7 +16,7 @@ function OnSpawnSnowflake
 
 function OnSpawnSnowflake@ActiveCheck
 {
-	local output = "";
+	local remove = "";
 	local scopes = [];
 	for (local i = 0; i < Shiori.Reference.length; i++)
 	{
@@ -27,16 +26,17 @@ function OnSpawnSnowflake@ActiveCheck
 		{
 			if (scopes.length > Save.Data.SnowAmount)
 			{
-				if (Surfaces["{i + 100}"] != -1) output += "\p[{i + 100}]\s[-1]";
+				if (Surfaces["{i + 100}"] != -1) remove += "\p[{i + 100}]\s[-1]";
 			}
 			else scopes.Add(i + 100);
 		}
 	}
 	
+	local output = "";
 	if (scopes.length > 0)
 	{
-		if (InMainMenu) output = "\C\![__MAIN_MENU__]" + output;
-		else if (BalloonIsOpen()) output = "\C" + output;
+		output += KeepBalloonOpen();
+		output += remove;
 		
 		for (local i = 0; i < scopes.length; i++)
 		{
@@ -83,8 +83,8 @@ function OnSpawnSnowflake@ChoosePosition
 	Save.Data.SnowflakesFallen++;
 	
 	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
+	output += KeepBalloonOpen();
+	
 	output += "\p[{scope}]\![move,--X={X},--base=primaryscreen]\s[{surface}]\![set,alpha,100]";
 	return output;
 }
@@ -108,8 +108,7 @@ function OnSpawnSnowdrift
 	if (scope != -1)
 	{
 		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
+		output += KeepBalloonOpen();
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
 		//output += "\_w[50]"; //This is apparently the solution I used in Left Unattended to deal with the widths being wrong when initializing a new item........ this feels messy. I now know that this happens because when you use an alpha command (or move command, etc) with no surface set, it initializes the surface as 10, which makes sense. The problem is that it then apparently does not update fast enough when I choose a surface after that. I'm unsure if there's anything to be done for this problem...? Although if I could check the width of specific surfaces instead of the current surface, that'd be sick... hm! TODO
@@ -141,8 +140,8 @@ function OnSpawnSnowdrift@ChoosePosition
 	Save.Data.SnowdriftsFormed++;
 	
 	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
+	output += KeepBalloonOpen();
+	
 	output += "\p[{scope}]\s[{surface}]\![move,--X={X},--base=primaryscreen]\![set,alpha,100,500]\![embed,OnSendStats]";
 	return output;
 }
@@ -168,8 +167,8 @@ function OnIncreaseSnowdrift
 		//The stat change for increasing snowdrifts is over in OnDressupChanged
 		
 		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
+		output += KeepBalloonOpen();
+		
 		output += "\p[{scope}]\![bind,Snow drift stage,{height + 1},1]";
 		return output;
 	}
@@ -206,8 +205,7 @@ function OnMakeSnowBall
 		Save.Data.SnowballsMade++;
 		
 		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
+		output += KeepBalloonOpen();
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[3]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
@@ -224,8 +222,8 @@ function OnSpawnSnowBall@ChoosePosition
 	local X = SnowDriftPos.center - (NonFlakeWidth / 2).Floor();
 	
 	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
+	output += KeepBalloonOpen();
+	
 	output += "\p[{snowdriftscope}]\s[-1]\p[{snowballscope}]\![set,alignmenttodesktop,bottom]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![set,alignmenttodesktop,free]\![embed,OnSendStats]";
 	return output;
 }
@@ -252,8 +250,7 @@ function OnSpawnSnowman(p)
 		if (snowmancount > Save.Data.MostConcurrentSnowmen) Save.Data.MostConcurrentSnowmen = snowmancount;
 		
 		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
+		output += KeepBalloonOpen();
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[4]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
@@ -300,8 +297,8 @@ function OnSpawnSnowman@Move
 	local X = AllTogetherCenter - (NonFlakeWidth / 2).Floor();
 	
 	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
+	output += KeepBalloonOpen();
+	
 	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]\![embed,OnSendStats]"; // + "{AllTogetherCenter}, {NonFlakeWidth} / 2 = {(NonFlakeWidth / 2).Floor()}, together {X}";
 	return output;
 }

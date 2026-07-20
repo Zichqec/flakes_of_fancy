@@ -155,6 +155,14 @@ function CustomDisplayValidCheck
 	if (found == 0) Save.Data.CustomDisplays[0] = 1;
 }
 
+//I feel like this is a questionable solution, but...
+function KeepBalloonOpen
+{
+	if (InMainMenu) return "\C\![__MAIN_MENU__]";
+	else if (InDisplayMenu) return "\C\![__DISPLAY_MENU__]";
+	else if (BalloonIsOpen()) return "\C";
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo

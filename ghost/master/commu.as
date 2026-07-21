@@ -81,11 +81,11 @@ function OnThingsThatAreCold
 	local scopes = [];
 	for (local i = 0; i < 12; i++)
 	{
+		if (allscopes.length <= 0) break;
+		
 		local rand = Random.GetIndex(0,allscopes.length);
 		scopes.Add(allscopes[rand]);
 		allscopes.Remove(rand);
-		
-		if (allscopes.length <= 0) break;
 	}
 	
 	if (scopes.length > 0)
@@ -122,11 +122,11 @@ function OnLoboHowl
 	local scopes = [];
 	for (local i = 0; i < 12; i++)
 	{
+		if (allscopes.length <= 0) break;
+		
 		local rand = Random.GetIndex(0,allscopes.length);
 		scopes.Add(allscopes[rand]);
 		allscopes.Remove(rand);
-		
-		if (allscopes.length <= 0) break;
 	}
 	
 	if (scopes.length > 0)

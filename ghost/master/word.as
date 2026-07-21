@@ -230,6 +230,7 @@ function howlresponse(type)
 			"MY EXISTENCE IS TEMPORARY!",
 			"I WOULD OFFER A HUG BUT I CAN'T MOOOOOVE!",
 			"I'LL NEVER OWN A HOUUUUUUUSE!",
+			"TO BE MADE OF SNOW IS TO BE MADE OF FROZEN TEARS!",
 		];
 	}
 	else if (type == "hopeful")
@@ -250,6 +251,11 @@ function howlresponse(type)
 			"IF AT FIRST YOU DON'T SUCCEED, PICK A BETTER {vegetable().ToUpper()}!",
 			"I'M GOING TO START WRITING RESTAURANT REVIEWS!",
 			"CARDBOARD IS PART OF A HEALTHY DIET!",
+			"YOUR BODY IS MADE OF LIKE A MILLION BILLION HEXAGONS!";
+			"I'M GOING TO BE AN ASTRONAUT!",
+			"HAVE A GLITTERY DAY!",
+			"IT'S A SPA DAY!",
+			"I WISH I HAD MORE FINGERS!",
 		];
 	}
 	else if (type == "vulgar")

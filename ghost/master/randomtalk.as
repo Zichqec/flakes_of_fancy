@@ -276,6 +276,21 @@ talk RandomTalk(p)
 	\b[0]Where does the snowman end and the snowdrifts begin?
 }
 
+talk RandomTalk(p)
+{
+	\b[0]Where does the snowskin end and the snowsoul begin?
+}
+
+talk RandomTalk(p)
+{
+	\b[0]Where does snow snow when snow snows?
+}
+
+talk RandomTalk(p)
+{
+	\b[0]What if I have {afork} in my head? HOW WOULD I EVER KNOW??
+}
+
 talk SnowDozenTalk
 {
 	TODO

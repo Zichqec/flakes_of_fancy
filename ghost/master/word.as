@@ -192,11 +192,22 @@ function vegetable
 function thingsthatarecold
 {
 	return Random.Select([
-		"ME!",
-		"0",
-		"1",
-		"2",
-		"3",
+		"Me",
+		"Snow",
+		"Ice",
+		"Frost",
+		"My knees",
+		"My head",
+		"My insides",
+		"My fingers",
+		"My toes",
+		"Frozen fruit",
+		"Snowflakes",
+		"Making a snowman and then leaving it outside while you go inside and drink hot chocolate",
+		"Abandoning your snow children to the winter storm", //??????
+		"The ocean",
+		"Unused firewood",
+		"Worms",
 	]);
 }
 
@@ -206,13 +217,19 @@ function howlresponse(type)
 	if (type == "pain")
 	{
 		list = [
-			"",
+			"I'M JUST A SNOWMAAAAAN!",
+			"WINTER IS FLEETING, THE SUN IS ETERNAL!",
+			"I HAVE FROSTBITE!",
+			"I HAVE HYPOTHERMIA AND NOBODY IS HELPING!",
+			"IT'S SO BRIGHT OUT BUT MY EYES CAN'T CLOSE!",
 		];
 	}
 	else if (type == "sad")
 	{
 		list = [
-			"",
+			"MY EXISTENCE IS TEMPORARY!",
+			"I WOULD OFFER A HUG BUT I CAN'T MOOOOOVE!",
+			"I'LL NEVER OWN A HOUUUUUUUSE!",
 		];
 	}
 	else if (type == "hopeful")
@@ -229,7 +246,10 @@ function howlresponse(type)
 	else if (type == "strange")
 	{
 		list = [
-			"",
+			"I HOPE YOU GET BETTER!",
+			"IF AT FIRST YOU DON'T SUCCEED, PICK A BETTER {vegetable().ToUpper()}!",
+			"I'M GOING TO START WRITING RESTAURANT REVIEWS!",
+			"CARDBOARD IS PART OF A HEALTHY DIET!",
 		];
 	}
 	else if (type == "vulgar")

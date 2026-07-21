@@ -1,34 +1,3 @@
-function afork
-{
-	return Random.Select([
-		"a fork",
-		"a rock",
-		"a lightbulb",
-		"a straw",
-		"a squirrel",
-		"an evil acorn waiting for me to lower my guard before it erupts into an enormous tree in seconds",
-		"an icicle",
-		"a knife",
-		"a snowball",
-		"a candle",
-		"cotton",
-		"candy",
-		"sand",
-		"a hotdog",
-		"an egg",
-		"a worm",
-		"a fish",
-		"a snowglobe",
-		"a pinecone",
-		"a bunch of tiny snowbricks",
-		"a snail",
-		"bones",
-		"a crisp $20",
-		"a twig",
-		"a colony of snow-ants",
-	]);
-}
-
 function asnowburger
 {
 	return Random.Select([

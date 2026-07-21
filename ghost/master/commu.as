@@ -73,8 +73,9 @@ function OnClose
 //TODO when the stats event is done I want KEEP FROZEN to respond to it
 function OnThingsThatAreCold
 {
-	local needlepokes = Shiori.Reference[0].ToNumber();
-	local refusals = Shiori.Reference[1].ToNumber();
+	local meltphase = Shiori.Reference[0].ToNumber();
+	local needlepokes = Shiori.Reference[1].ToNumber();
+	local refusals = Shiori.Reference[2].ToNumber();
 	local allscopes = SnowmanScopes();
 	
 	//Randomize the order of the scopes, select no more than 12
@@ -93,23 +94,27 @@ function OnThingsThatAreCold
 		ResetBalloonTimeout();
 		local bullet = "\f[name,calibri]•\f[name,default]";
 		
-		local script = "";
+		local output = "";
 		foreach (scope in scopes)
 		{
-			script += "\w8\p[{scope}]{bullet} ";
+			local temp = "";
+			output += "\p[{scope}]{bullet} ";
 			if (needlepokes >= 1)
 			{
-				script += "POKING SOMEONE!";
+				temp = "Poking someone";
 				needlepokes--;
 			}
 			else if (refusals >= 1)
 			{
-				script += "YOU!";
+				temp = "You";
 				refusals--;
 			}
-			else script += "{thingsthatarecold}";
+			else temp = "{thingsthatarecold}";
+			if (meltphase == 0) temp = temp.ToUpper();
+			if (meltphase < 2) temp += "!";
+			output += "{temp}\w8";
 		}
-		return script;
+		return output;
 	}
 }
 
@@ -136,8 +141,9 @@ function OnLoboHowl
 		
 		foreach (scope in scopes)
 		{
-			output += "\w8\p[{scope}]{howlresponse(Shiori.Reference[0])}";
+			output += "\p[{scope}]{howlresponse(Shiori.Reference[0])}";
 		}
+		output += "\w8";
 		
 		return output;
 	}

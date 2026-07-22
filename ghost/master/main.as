@@ -63,7 +63,7 @@ function OnAosoraLoad
 	InMainMenu = false;
 	InDisplayMenu = false;
 	ShellChangeStatsLatch = false;
-	CheckShellLockLatch = false;
+	CheckShellLockLatch = true;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	DisplayIndicatorCleanupLatch = true; //As above, so below...
 	
@@ -229,7 +229,7 @@ function OnShellChanged
 
 function OnInstallComplete
 {
-	if (!Save.Data.ProgrammerArtUnlocked) CheckShellLockLatch = true;
+	CheckShellLockLatch = true;
 }
 
 
@@ -348,8 +348,8 @@ function OnSecondChange
 	
 	if (CheckShellLockLatch)
 	{
-		CheckShellLockLatch = false;
-		return "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+		//TODO won't this interrupt the menu sometimes...? hm. or the install dialogue, it might interrupt that...
+		return "\![raise,OnLockShell]";
 	}
 	
 	if (TalkLatch && !cantalk) TalkEndTime = Time.GetNowUnixEpoch();
@@ -429,6 +429,12 @@ function OnSecondChange
 			}
 		}
 	}
+}
+
+function OnLockShell
+{
+	CheckShellLockLatch = false;
+	if (!Save.Data.ProgrammerArtUnlocked) return "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
 }
 
 function OnSnowflakeCleanup@ActiveCheck

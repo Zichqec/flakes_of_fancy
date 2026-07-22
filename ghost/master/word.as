@@ -203,7 +203,7 @@ function thingsthatarecold
 		"My toes",
 		"Frozen fruit",
 		"Snowflakes",
-		"Making a snowman and then leaving it outside while you go inside and drink hot chocolate",
+		"Making a snowman and then leaving it outside while you go in and drink hot chocolate",
 		"Abandoning your snow children to the winter storm", //??????
 		"The ocean",
 		"Unused firewood",
@@ -251,11 +251,18 @@ function howlresponse(type)
 			"IF AT FIRST YOU DON'T SUCCEED, PICK A BETTER {vegetable().ToUpper()}!",
 			"I'M GOING TO START WRITING RESTAURANT REVIEWS!",
 			"CARDBOARD IS PART OF A HEALTHY DIET!",
-			"YOUR BODY IS MADE OF LIKE A MILLION BILLION HEXAGONS!";
+			"YOUR BODY IS MADE OF LIKE A MILLION BILLION HEXAGONS!",
 			"I'M GOING TO BE AN ASTRONAUT!",
 			"HAVE A GLITTERY DAY!",
 			"IT'S A SPA DAY!",
 			"I WISH I HAD MORE FINGERS!",
+			"NUMBERS AREN'T REAL! THEY CAN'T HURT YOU!",
+			"BEWARE THE WERESNOWMAN!", //i am aware of the irony...
+			"SWIM PRACTICE WAS GREAT!",
+			"HOW DO I MAKE MY VOICE BIG LIKE YOURS!",
+			"GET OUT THE BOOMBOX AND LET'S SING!",
+			"THAT CLOUD LOOKS LIKE {cloudlookslike().ToUpper()}!",
+			"WHO ELSE IS HUNGRY FOR {asnowburger().ToUpper()}!",
 		];
 	}
 	else if (type == "vulgar")
@@ -287,4 +294,24 @@ function howlresponse(type)
 		];
 	}
 	return Random.Select(list);
+}
+
+function cloudlookslike
+{
+	return Random.Select([
+		"a snowball",
+		"an ice cream cone",
+		"me",
+		"you",
+		"a cloud",
+		"it's full of snowmen-to-be",
+		"a giant snowflake",
+		"it's angry",
+		"a fake",
+		"a cake",
+		"a carrot",
+		"it's full of fuzzy-wuzzies and definitely not rain that would bring my existence to an agonizing end",
+		"it's going to abandon us to face our fate in the sun",
+		"it's hiding something",
+	]);
 }

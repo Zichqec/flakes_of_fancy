@@ -86,7 +86,9 @@ function OnMainMenu(state)
 	//Multi-display environments
 	if (Monitor.length > 1) m += "\![*]\_a[OnDisplaySettings]Display selection\_a\n\n";
 	
-	m += "\![*]\_a[OnStats]Stats\_a\n\n";
+	m += "\![*]\_a[OnStats]Stats\_a\n";
+	m += "\![*]\_a[OnClearMenu]Clear snow\_a\n";
+	m += "\n";
 	
 	
 	local talkrates = [
@@ -248,6 +250,12 @@ function OnToggleCustomDisplay
 	return OnDisplaySettings;
 }
 
+function OnChangeAllowedDisplays
+{
+	Save.Data.AllowedDisplays = Shiori.Reference[0];
+	return OnDisplaySettings;
+}
+
 function OnStats
 {
 	local h = "\f[color,default.anchor]";
@@ -257,7 +265,7 @@ function OnStats
 	m += "\C\![lock,balloonrepaint]\c";
 	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
-	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
+	m += "\![__MAIN_MENU__]";
 	
 	m += "\0\f[align,center]";
 	m += "{line} Stats {line}\n";
@@ -285,8 +293,64 @@ function OnStats
 	return m;
 }
 
-function OnChangeAllowedDisplays
+//TODO i should probably test this when there are hundreds of objects on screen because it was KIND OF SORT OF crashing SSP... but i think in normal use that's unlikely, as you will have 50 or fewer drifts, and probably way fewer of everything else unless you are very dedicated
+//Still, testing would be good, because if you've filled up the screen then that's what this function is made for......... maybe I could break it into stages if needed? hm
+//I could, perhaps, get rid of the "all" option... that would curb the worst of it. or get rid of all if it's more than 100 characters at once...? hmm
+function OnClearMenu
 {
-	Save.Data.AllowedDisplays = Shiori.Reference[0];
-	return OnDisplaySettings;
+	local m = "";
+	m += "\C\![lock,balloonrepaint]\c";
+	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "{ColorAnchorAsChoice}";
+	m += "\![__MAIN_MENU__]";
+	
+	m += "\0\f[align,center]";
+	m += "{line} Clear snow {line}\n";
+	m += "(Commands are run immediately)\n\n";
+	m += "\f[align,left]";
+	
+	local snowdrifts = SnowdriftScopes().length;
+	local snowballs = SnowballScopes().length;
+	local snowmen = SnowmanScopes().length;
+	
+	//TODO i might be well advised to remove the numbers off here since otherwise i'll have to do a ton of checks to keep them up to date...
+	m += "\![*]\_a[OnClearObjects,snowdrifts]Snowdrifts ({snowdrifts})\_a\n\n";
+	m += "\![*]\_a[OnClearObjects,snowballs]Snowballs ({snowballs})\_a\n\n";
+	m += "\![*]\_a[OnClearObjects,snowmen]Snowmen ({snowmen})\_a\n\n";
+	m += "\![*]\_a[OnClearObjects,all]All ({snowdrifts + snowballs + snowmen})\_a\n\n";
+	
+	
+	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
+	
+	m += "\![unlock,balloonrepaint]";
+	return m;
+}
+
+function OnClearObjects
+{
+	local selection = Shiori.Reference[0];
+	
+	local start = 200;
+	local end = 499;
+	
+	if (selection == "snowdrifts")
+	{
+		end = 299;
+	}
+	else if (selection == "snowballs")
+	{
+		start = 300;
+		end = 399;
+	}
+	else if (selection == "snowmen")
+	{
+		start = 400;
+	}
+	
+	local output = "";
+	for (local i = start; i < end + 1; i++)
+	{
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1) output += "\p[{i}]\s[-1]";
+	}
+	return "\C" + output + "\![timerraise,50,1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up
 }

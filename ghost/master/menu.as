@@ -119,8 +119,6 @@ function OnMainMenu(state)
 	}
 	m += "\![*]\_a[OnCloseMainMenu]Done\_a";
 	
-	m += "\![unlock,balloonrepaint]";
-	
 	return m;
 }
 
@@ -233,8 +231,6 @@ function OnDisplaySettings
 		m += monitorlist;
 	}
 	
-	
-	m += "\![unlock,balloonrepaint]";
 	return m;
 }
 
@@ -289,7 +285,6 @@ function OnStats
 	m += "\n\n";
 	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
 	
-	m += "\![unlock,balloonrepaint]";
 	return m;
 }
 
@@ -322,7 +317,6 @@ function OnClearMenu
 	
 	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
 	
-	m += "\![unlock,balloonrepaint]";
 	return m;
 }
 

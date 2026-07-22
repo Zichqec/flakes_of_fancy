@@ -21,6 +21,10 @@
 
 //TODO snowmen talking interrupts the menu? or at least the stats menu
 
+//TODO i wonder if it would make sense to change the programmerart check to just check if the max concurrent snowman is less than 12, and if so, lock it when possible... because I can still get around it via some sort of reloading, it seems
+
+//TODO Ye Olde Soul Spell has a weird flicker when opening the menu? To orange specifically...
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {

@@ -285,7 +285,6 @@ function OnMouseLeaveAll
 //Make snowballs into snowmen
 function OnOverlap
 {
-	//return "\0\b[4]\_q" + Shiori.Reference[0] + "\n" + Shiori.Reference[1];
 	local reference = Shiori.Reference[0].Split((1).ToAscii());
 	local overlaps = []; //Temporary list of all the overlapping scopes
 	local scopes = []; //Final scopes to remove

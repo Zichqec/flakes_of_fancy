@@ -182,6 +182,12 @@ function ProgrammerArtUnlocked
 	else return false;
 }
 
+function b4
+{
+	if (CurrentBalloon == "Thaw" || CurrentBalloon == "Ye Olde Soul Spell") return "\b[4]";
+	else return "\b[2]";
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo

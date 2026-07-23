@@ -12,7 +12,7 @@ function OnMainMenu(state)
 		}
 	}
 	
-	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
 	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
 	
@@ -166,7 +166,7 @@ function OnDisplaySettings
 	
 	local m = "";
 	m += "\C\![lock,balloonrepaint]\c";
-	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
 	m += "\![__DISPLAY_MENU__]";
 	
@@ -259,7 +259,7 @@ function OnStats
 	
 	local m = "";
 	m += "\C\![lock,balloonrepaint]\c";
-	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
 	m += "\![__MAIN_MENU__]";
 	
@@ -295,7 +295,7 @@ function OnClearMenu
 {
 	local m = "";
 	m += "\C\![lock,balloonrepaint]\c";
-	m += "\0\b[4,--fallback=2]\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
+	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
 	m += "\![__MAIN_MENU__]";
 	

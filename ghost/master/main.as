@@ -15,7 +15,7 @@
 
 //TODO snowmen talking interrupts the menu? or at least the stats menu
 
-//TODO Ye Olde Soul Spell has a weird flicker when opening the menu? To orange specifically...
+//TODO for some reason the menu takes a moment to load up the first time...? even though clicking buttons makes changes instantly. And this script takes no time at all in other ghosts...
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData

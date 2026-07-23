@@ -256,6 +256,7 @@ function OnStats
 {
 	local h = "\f[color,default.anchor]";
 	local d = "\f[color,default]";
+	local space = "\_l[@1em]";
 	
 	local m = "";
 	m += "\C\![lock,balloonrepaint]\c";
@@ -270,16 +271,26 @@ function OnStats
 	local snowflakemillions = (Save.Data.SnowflakesFallen / 1000000).Floor();
 	local snowflakedecimal = ((Save.Data.SnowflakesFallen % 1000000) / 10000).Floor();
 	if (snowflakedecimal < 10) snowflakedecimal = "0{snowflakedecimal}";
-	m += "Snowflakes fallen: {h}{snowflakemillions}.{snowflakedecimal}{d} million\n";
-	if (Save.Data.SnowflakesCaught > 0) m += "Snowflakes caught: {h}{Save.Data.SnowflakesCaught}{d}\n";
-	m += "Accumulated drifts: {h}{Save.Data.SnowdriftsFormed + Save.Data.SnowdriftsIncreased}{d}\n"; //hmmm... TODO, unsure how I want to present this really
-	m += "\_l[@1em]Individual: {h}{Save.Data.SnowdriftsFormed}{d}\n";
-	m += "\_l[@1em]Increases: {h}{Save.Data.SnowdriftsIncreased}{d}\n";
-	m += "Snowballs made: {h}{Save.Data.SnowballsMade}{d}\n";
+	
+	m += "\f[bold,1]Snowflakes\f[bold,default]\n";
+	m += "{space}{h}{snowflakemillions}.{snowflakedecimal}{d} million fallen\n";
+	if (Save.Data.SnowflakesCaught > 0) m += "{space}{h}{Save.Data.SnowflakesCaught}{d} caught\n";
+	m += "\n[half]";
+	
+	m += "\f[bold,1]Snowdrifts\f[bold,default]\n";
+	m += "{space}{h}{Save.Data.SnowdriftsFormed}{d} gathered\n";
+	m += "{space}{h}{Save.Data.SnowdriftsIncreased}{d} increased\n";
+	m += "\n[half]";
+	
+	m += "\f[bold,1]Snowballs\f[bold,default]\n";
+	m += "{space}{h}{Save.Data.SnowballsMade}{d} rolled\n";
+	m += "\n[half]";
+	
 	if (Save.Data.MostConcurrentSnowmen > 0)
 	{
-		m += "Snowmen made: {h}{Save.Data.SnowmenMade}{d}\n";
-		m += "Most concurrent snowmen: {h}{Save.Data.MostConcurrentSnowmen}{d}\n";
+		m += "\f[bold,1]Snowmen\f[bold,default]\n";
+		m += "{space}{h}{Save.Data.SnowmenMade}{d} born\n";
+		m += "{space}{h}{Save.Data.MostConcurrentSnowmen}{d} max record\n";
 	}
 	
 	m += "\n\n";

@@ -15,8 +15,6 @@
 
 //TODO snowmen talking interrupts the menu? or at least the stats menu
 
-//TODO i wonder if it would make sense to change the programmerart check to just check if the max concurrent snowman is less than 12, and if so, lock it when possible... because I can still get around it via some sort of reloading, it seems
-
 //TODO Ye Olde Soul Spell has a weird flicker when opening the menu? To orange specifically...
 
 //———————————————————— Boot ————————————————————
@@ -26,7 +24,6 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowDriftLimit = 10;
 	Save.Data.SnowDriftRateModifier = 1;
 	Save.Data.TalkInterval = 300;
-	Save.Data.ProgrammerArtUnlocked = false;
 	Save.Data.SnowDriftHeight = {};
 	Save.Data.SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 	Save.Data.AllowedDisplays = "All";
@@ -77,7 +74,7 @@ function OnInitialize
 function OnBoot
 {
 	local output = "";
-	if (!Save.Data.ProgrammerArtUnlocked) output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+	if (!ProgrammerArtUnlocked()) output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
 	output += "\1\s[-1]\0\s[0]\![embed,OnSendStats]";
 	return output;
 }
@@ -428,7 +425,7 @@ function OnSecondChange
 function OnLockShell
 {
 	CheckShellLockLatch = false;
-	if (!Save.Data.ProgrammerArtUnlocked) return "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+	if (!ProgrammerArtUnlocked()) return "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
 }
 
 function OnSnowflakeCleanup@ActiveCheck

@@ -248,9 +248,8 @@ function OnSpawnSnowman(p)
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
 		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
-		if (snowmancount >= 12 && !Save.Data.ProgrammerArtUnlocked) //TODO I haven't tested this since I added the local variable
+		if (snowmancount >= 12 && !ProgrammerArtUnlocked()) //TODO I haven't tested this since I added the local variable
 		{
-			Save.Data.ProgrammerArtUnlocked = true;
 			output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
 			output += "\_s[";
 			foreach (local snowman in SnowmanScopes())

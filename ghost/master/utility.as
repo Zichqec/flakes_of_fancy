@@ -176,6 +176,12 @@ function ChooseDisplay
 	else return Random.Select(Monitor);
 }
 
+function ProgrammerArtUnlocked
+{
+	if (Save.Data.MostConcurrentSnowmen >= 12) return true;
+	else return false;
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo

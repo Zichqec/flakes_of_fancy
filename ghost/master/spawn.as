@@ -43,7 +43,7 @@ function OnSpawnSnowflake@ActiveCheck
 			local scope = scopes[i];
 			
 			output += "\p[{scope}]\![set,alpha,0]\s[1]";
-			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
+			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).surface(1).rect]";
 			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
 		}
 	}

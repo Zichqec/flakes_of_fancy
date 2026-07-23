@@ -5,10 +5,6 @@
 
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
 
-//TODO Need to fix snowdrifts spawning partially offscreen -- Going to submit something on the BTS for this
-
-//TODO need to see if snowballs and snowmen are still sometimes spawning in the wrong spots, and if so, try to fix that
-
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?

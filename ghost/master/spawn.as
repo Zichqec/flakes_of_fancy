@@ -111,8 +111,7 @@ function OnSpawnSnowdrift
 		output += KeepBalloonOpen();
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
-		//output += "\_w[50]"; //This is apparently the solution I used in Left Unattended to deal with the widths being wrong when initializing a new item........ this feels messy. I now know that this happens because when you use an alpha command (or move command, etc) with no surface set, it initializes the surface as 10, which makes sense. The problem is that it then apparently does not update fast enough when I choose a surface after that. I'm unsure if there's anything to be done for this problem...? Although if I could check the width of specific surfaces instead of the current surface, that'd be sick... hm! TODO
-		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(2).rect]";
 		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
 		return output;
 	}
@@ -129,13 +128,6 @@ function OnSpawnSnowdrift@ChoosePosition
 	local leftbound = monitor.left;
 	local position = Random.GetIndex(0,monitor.width - NonFlakeWidth);
 	local X = leftbound + position;
-	Debug.WriteLine("-------");
-	Debug.WriteLine("NonFlakeWidth: {NonFlakeWidth}");
-	Debug.WriteLine("monitor.width: {monitor.width}");
-	Debug.WriteLine("position: {position}");
-	Debug.WriteLine("leftbound: {leftbound}");
-	Debug.WriteLine("X: {X}");
-	Debug.WriteLine("");
 	
 	Save.Data.SnowdriftsFormed++;
 	
@@ -208,7 +200,7 @@ function OnMakeSnowBall
 		output += KeepBalloonOpen();
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[3]";
-		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(3).rect]";
 		output += "\![embed,OnSpawnSnowBall@ChoosePosition,{scope},{Shiori.Reference[0]}]";
 		return output;
 	}
@@ -253,7 +245,7 @@ function OnSpawnSnowman(p)
 		output += KeepBalloonOpen();
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[4]";
-		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
 		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
 		if (snowmancount >= 12 && !Save.Data.ProgrammerArtUnlocked) //TODO I haven't tested this since I added the local variable

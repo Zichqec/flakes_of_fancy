@@ -15,8 +15,6 @@
 
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose
 
-//TODO it seems like, since my updates today to the display settings, it takes a few seconds for flakes to start falling when toggled on...
-
 //TODO cleanup button that cleans all items up off the screen (maybe a little submenu that lets you choose to clean up drifts, snowballs, snowmen, or all...)
 
 //TODO snowmen talking interrupts the menu? or at least the stats menu

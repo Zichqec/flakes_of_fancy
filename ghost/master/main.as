@@ -85,20 +85,38 @@ function OnBoot
 //NOTE: chain talks don't come through this function............. or at least not if i prompt them
 function OnTimedTalk
 {
-	if (SnowmanScopes().length > 0)
+	local scopes = SnowmanScopes();
+	if (scopes.length > 0)
 	{
 		TalkEndTime = Time.GetNowUnixEpoch(); //Set this here too to prevent possible leakage if dialogues happen at just the wrong time...
 		TalkLatch = true;
-		local scopes = SnowmanScopes();
-		local rand = Random.GetIndex(0,scopes.length);
-		local scope = scopes[rand];
+		local scope = Random.Select(scopes);
 		
-		//If a scope has been sent by the mouse click event
-		if (TalkScope != -1) scope = TalkScope;
-		LastScope = scope;
-		
-		local dialogue = Reflection.Get("RandomTalk")(scope);
-		dialogue = dialogue.Replace("\0","\p[{scope}]");
+		local dialogue = "";
+		if (Hivemind())
+		{
+			TalkScope = -1; //I think??
+			LastScope = -1;
+			
+			dialogue = Reflection.Get("HivemindTalk")();
+			local hivescopes = "";
+			for (local i = 0; i < scopes.length; i++)
+			{
+				if (hivescopes != "") hivescopes += ",";
+				hivescopes += scopes[i];
+			}
+			
+			dialogue = dialogue.Replace("\0","\_s[{hivescopes}]");
+		}
+		else
+		{
+			//If a scope has been sent by the mouse click event
+			if (TalkScope != -1) scope = TalkScope;
+			LastScope = scope;
+			
+			dialogue = Reflection.Get("RandomTalk")(scope);
+			dialogue = dialogue.Replace("\0","\p[{scope}]");
+		}
 		
 		LastTalk = dialogue;
 		return LastTalk;

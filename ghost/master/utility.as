@@ -188,6 +188,14 @@ function b4
 	else return "\b[2]";
 }
 
+//I'm a little unsure if the numbers here are right. Probably they're fine???
+function Hivemind
+{
+	local snowmen = SnowmanScopes().length;
+	if (snowmen >= 12 && Random.GetIndex(0,12) <= snowmen - 12) return true;
+	else return false;
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo

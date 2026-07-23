@@ -302,6 +302,11 @@ talk RandomTalk(p)
 	If you talk to me about something that isn't on that list, I will scream.
 }
 
+talk HivemindTalk
+{
+	AAAAAAAAAAAAAAAA
+}
+
 talk SnowDozenTalk
 {
 	TODO

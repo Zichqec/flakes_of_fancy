@@ -66,7 +66,6 @@ function OnSpawning@WidthCheck
 	local rect = Shiori.Reference[0].Split(",");
 	//Right - left
 	NonFlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
-	Debug.WriteLine("Width determined: {NonFlakeWidth}");
 }
 
 function OnSpawnSnowflake@ChoosePosition

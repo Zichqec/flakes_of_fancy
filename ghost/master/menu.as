@@ -8,7 +8,7 @@ function OnMainMenu(state)
 	{
 		foreach (p in Surfaces.Keys())
 		{
-			if (p >= 500) m += "\p[{p}]\b[-1]\s[-1]";
+			if (p >= 500) m += "\p[{p}]\c\b[-1]\s[-1]";
 		}
 	}
 	

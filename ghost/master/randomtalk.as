@@ -291,6 +291,17 @@ talk RandomTalk(p)
 	\b[0]What if I have {afork} in my head? HOW WOULD I EVER KNOW??
 }
 
+talk RandomTalk(p)
+{
+	\b[2]Here's a list of things snowmen like to talk about:
+	
+	\![*] {cats}
+	\![*] {cats}
+	\![*] {cats}
+	
+	If you talk to me about something that isn't on that list, I will scream.
+}
+
 talk SnowDozenTalk
 {
 	TODO

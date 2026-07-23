@@ -57,6 +57,30 @@ function carrots
 	]);
 }
 
+function cats
+{
+	return Random.Select([
+		"cats",
+		"snow",
+		"sticks",
+		"clouds",
+		"worms",
+		"ice cubes",
+		"self-defense classes",
+		"the loneliest whale in the world not actually being that lonely because it turns out all the other whales can hear it just fine",
+		"soup",
+		"the difference between rabbits and hares",
+		"where does hair come from",
+		"if that bush over there gets shaken really hard, would anything come out of it",
+		"grass",
+		"legless lizards",
+		"how the mitochondria is the powerhouse of the cell ",
+		"charcuterie boards",
+		"pine trees",
+		"hotdogs",
+	]);
+}
+
 function fingersandtoes
 {
 	return Random.Select([

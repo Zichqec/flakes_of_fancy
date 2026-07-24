@@ -188,5 +188,20 @@ function OnLoboHowl
 		}
 	}
 }
+
+function OnNeedlePoke
+{
+	local scope = Shiori.Reference[0];
+	if (scope >= 400 && scope < 500)
+	{
+		local output = "";
+		if (BeingPoked) output += "\C";
+		output += "\![__NEEDLE_POKE__]\p[{scope}]My snowflakes!\![embed,OnIncrementPokeCounter]";
+		return output;
 	}
+}
+
+function OnIncrementPokeCounter
+{
+	Save.Data.NeedlePokes++;
 }

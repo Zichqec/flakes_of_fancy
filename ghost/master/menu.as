@@ -291,9 +291,11 @@ function OnStats
 		m += "\f[bold,1]Snowmen\f[bold,default]\n";
 		m += "{space}{h}{Save.Data.SnowmenMade}{d} born\n";
 		m += "{space}{h}{Save.Data.MostConcurrentSnowmen}{d} max record\n";
+		m += "{space}{h}{Save.Data.NeedlePokes}{d} poked\n";
 	}
+	m += "\n[half]";
 	
-	m += "\n\n";
+	m += "\n";
 	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
 	
 	return m;

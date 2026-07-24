@@ -38,6 +38,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowballsMade = 0;
 	Save.Data.SnowmenMade = 0;
 	Save.Data.MostConcurrentSnowmen = 0;
+	Save.Data.NeedlePokes = 0;
 }
 
 function OnAosoraLoad
@@ -55,6 +56,7 @@ function OnAosoraLoad
 	TalkLatch = false;
 	InMainMenu = false;
 	InDisplayMenu = false;
+	BeingPoked = false;
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = true;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
@@ -196,6 +198,9 @@ function OnTranslate
 	
 	InDisplayMenu = false;
 	if (talkstr.Contains("\![__DISPLAY_MENU__]")) InDisplayMenu = true;
+	
+	BeingPoked = false;
+	if (talkstr.Contains("\![__NEEDLE_POKE__]")) BeingPoked = true;
 	
 	return talkstr;
 }

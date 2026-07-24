@@ -4,10 +4,12 @@
 //look at hydrate... so clean...
 
 //TODO it might be fun to see if we could find some royalty free sfx to have as something optional...
+//https://mynoise.net/NoiseMachines/winterSoundscapeGenerator.php?l=27340000000000310024&a=1&am=s&title=Winter%20Walk
 
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
+//TODO should there be a commu event for stats too?
 
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose
 

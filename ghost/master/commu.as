@@ -189,19 +189,18 @@ function OnLoboHowl
 	}
 }
 
-function OnNeedlePoke
+function OnNeedlePokeEx
 {
-	local scope = Shiori.Reference[0];
-	if (scope >= 400 && scope < 500)
+	local scopes = Shiori.Reference[0].Split(",");
+	
+	local output = "";
+	foreach (scope in scopes)
 	{
-		local output = "";
-		if (BeingPoked) output += "\C";
-		output += "\![__NEEDLE_POKE__]\p[{scope}]My snowflakes!\![embed,OnIncrementPokeCounter]";
-		return output;
+		if (scope >= 400 && scope < 500)
+		{
+			Save.Data.NeedlePokes++;
+			output += "\p[{scope}]{NeedlePoked}";
+		}
 	}
-}
-
-function OnIncrementPokeCounter
-{
-	Save.Data.NeedlePokes++;
+	if (output != "") return output;
 }

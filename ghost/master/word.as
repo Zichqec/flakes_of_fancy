@@ -339,3 +339,13 @@ function cloudlookslike
 		"it's hiding something",
 	]);
 }
+
+function NeedlePoked
+{
+	return Random.Select([
+		"Ow!",
+		"Owie!",
+		"My snowflakes!",
+		"Aah!",
+	]);
+}

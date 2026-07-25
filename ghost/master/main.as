@@ -89,7 +89,7 @@ function OnBoot
 {
 	local output = "";
 	if (!ProgrammerArtUnlocked()) output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
-	output += "\1\s[-1]\0\s[0]\![embed,OnSendStats]";
+	output += "\1\s[-1]\0\s[0]\p[200]\![set,alpha,0]\s[2]\s[-1]\![set,alpha,100]\![reload,shell]"; //Doing it by reloading the shell is janky... but it IS working........
 	return output;
 }
 

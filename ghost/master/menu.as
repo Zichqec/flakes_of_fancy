@@ -291,7 +291,7 @@ function OnStats
 		m += "\f[bold,1]Snowmen\f[bold,default]\n";
 		m += "{space}{h}{Save.Data.SnowmenMade}{d} born\n";
 		m += "{space}{h}{Save.Data.MostConcurrentSnowmen}{d} max record\n";
-		m += "{space}{h}{Save.Data.NeedlePokes}{d} poked\n";
+		if (Save.Data.NeedlePokes > 0) m += "{space}{h}{Save.Data.NeedlePokes}{d} poked\n";
 	}
 	m += "\n[half]";
 	

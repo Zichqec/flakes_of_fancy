@@ -6,7 +6,7 @@ function OnMainMenu(state)
 	//Cleanup characters from display menu (this is also done in OnSecondChange to be certain)
 	if (InDisplayMenu)
 	{
-		foreach (p in Surfaces.Keys())
+		foreach (local p in Surfaces.Keys())
 		{
 			if (p >= 500) m += "\p[{p}]\c\b[-1]\s[-1]";
 		}

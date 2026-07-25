@@ -139,7 +139,7 @@ function OnLoboHowl
 		{
 			local output = "";
 			
-			foreach (scope in scopes)
+			foreach (local scope in scopes)
 			{
 				output += "\p[{scope}]{howlresponse(Shiori.Reference[0])}";
 			}
@@ -154,7 +154,7 @@ function OnNeedlePokeEx
 	local scopes = Shiori.Reference[0].Split(",");
 	
 	local output = "";
-	foreach (scope in scopes)
+	foreach (local scope in scopes)
 	{
 		if (scope >= 400 && scope < 500)
 		{

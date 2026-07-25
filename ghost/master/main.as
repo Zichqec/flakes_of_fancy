@@ -316,7 +316,7 @@ function OnOverlap
 	//Avoids a runtime error...
 	if (Shiori.Reference[0].length == 0) return;
 	
-	foreach (ref in reference)
+	foreach (local ref in reference)
 	{
 		local snowball = ref.Split("-");
 		snowball[0] = snowball[0].ToNumber();
@@ -326,7 +326,7 @@ function OnOverlap
 		if ((snowball[0] >= 300 && snowball[0] < 400) && (snowball[1] >= 300 && snowball[1] < 400))
 		{
 			//All we have to do is find an existing overlap, and if this matches at least one of the numbers, then we have a chain of 3 (because we already filtered out any non-snowballs)
-			foreach (overlap in overlaps)
+			foreach (local overlap in overlaps)
 			{
 				local pair = overlap.Split("-");
 				local found;
@@ -435,7 +435,7 @@ function OnSecondChange
 			{
 				DisplayIndicatorCleanupLatch = false;
 				local output = "";
-				foreach (p in Surfaces.Keys())
+				foreach (local p in Surfaces.Keys())
 				{
 					if (p >= 500) output += "\p[{p}]\s[-1]";
 				}

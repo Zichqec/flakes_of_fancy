@@ -11,11 +11,14 @@ Reference3 - How many snowmen are present.
 Reference4 - How deep each snow drift is. This is an array of integers, where 0 is the smallest size snow drift. Only snow drifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snow drifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snow drift variants within the same shell *should* have the same maximum depth.
 
 Save.Data.SnowflakesCaught -- Put this somewhere?
+I would like for it to send the max snowdrift depth... but how can I guarantee it? Hmm
 */
 
 //!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!
 function OnSendStats
 {
+	ShellChangeStatsLatch = false;
+	
 	local snowlevel = 0;
 	local snowamounts = SnowAmounts();
 	for (local i = 0; i < snowamounts.length; i++)

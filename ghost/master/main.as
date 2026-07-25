@@ -356,7 +356,6 @@ function OnSecondChange
 	//TalkLatch is a latch that makes it get the TalkEndTime *one* time after a dialogue ends (without this latch it just constantly updates)
 	if (ShellChangeStatsLatch)
 	{
-		ShellChangeStatsLatch = false;
 		return "\![embed,OnSendStats]";
 	}
 	

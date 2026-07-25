@@ -11,12 +11,16 @@
 //TODO should there be a commu event for stats too?
 
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose
+//This... I want to see if I can clean up the commu events at all
 
 //TODO cleanup button that cleans all items up off the screen (maybe a little submenu that lets you choose to clean up drifts, snowballs, snowmen, or all...)
+//This needs stress testing
 
 //TODO snowmen talking interrupts the menu? or at least the stats menu
+//This probably can't be fixed
 
 //TODO for some reason the menu takes a moment to load up the first time...? even though clicking buttons makes changes instantly. And this script takes no time at all in other ghosts...
+//This isn't happening on the laptop...?
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData

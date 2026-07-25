@@ -147,42 +147,24 @@ function OnThingsThatAreCold
 
 function OnLoboHowl
 {
-	local allscopes = SnowmanScopes();
+	local scopes = Pick12Snowmen();
 	
-	if (Hivemind())
+	if (scopes.length > 0)
 	{
-		local scopes = "";
-		for (local i = 0; i < allscopes.length; i++)
-		{
-			if (scopes != "") scopes += ",";
-			scopes += allscopes[i];
-		}
+		ResetBalloonTimeout();
 		
-		return "\_s[{scopes}]{howlresponse(Shiori.Reference[0])}\_s";
-	}
-	else
-	{
-		//Randomize the order of the scopes, select no more than 12
-		local scopes = [];
-		for (local i = 0; i < 12; i++)
+		if (Hivemind())
 		{
-			if (allscopes.length <= 0) break;
-			
-			local rand = Random.GetIndex(0,allscopes.length);
-			scopes.Add(allscopes[rand]);
-			allscopes.Remove(rand);
+			return "\_s[{PickAllSnowmen}]{howlresponse(Shiori.Reference[0])}\_s";
 		}
-		
-		if (scopes.length > 0)
+		else
 		{
-			ResetBalloonTimeout();
 			local output = "";
 			
 			foreach (scope in scopes)
 			{
 				output += "\p[{scope}]{howlresponse(Shiori.Reference[0])}";
 			}
-			output += "\w8";
 			
 			return output;
 		}

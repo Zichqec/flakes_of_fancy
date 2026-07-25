@@ -73,6 +73,36 @@ function ResetBalloonTimeout
 	TalkLatch = true;
 }
 
+//Randomize the order of the scopes, select no more than 12
+//Used for commu stuff
+function Pick12Snowmen
+{
+	local allscopes = SnowmanScopes();
+	local scopes = [];
+	for (local i = 0; i < 12; i++)
+	{
+		if (allscopes.length <= 0) break;
+		
+		local rand = Random.GetIndex(0,allscopes.length);
+		scopes.Add(allscopes[rand]);
+		allscopes.Remove(rand);
+	}
+	return scopes;
+}
+
+//For \_s[] tags...
+function PickAllSnowmen
+{
+	local allscopes = SnowmanScopes();
+	local scopes = "";
+	for (local i = 0; i < allscopes.length; i++)
+	{
+		if (scopes != "") scopes += ",";
+		scopes += allscopes[i];
+	}
+	return scopes;
+}
+
 
 //———————————————————— Helper shortcuts (variable output, for checks) ————————————————————
 //Don't forget the ()!!!!!!

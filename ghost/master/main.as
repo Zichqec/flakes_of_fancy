@@ -26,6 +26,10 @@
 //TODO for some reason the menu takes a moment to load up the first time...? even though clicking buttons makes changes instantly. And this script takes no time at all in other ghosts...
 //This isn't happening on the laptop...?
 
+//TODO change all "snow drift" to "snowdrift" including in the shells
+
+//TODO sanitize all my sakurascript that needs it...
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {
@@ -355,16 +359,10 @@ function OnSecondChange
 	if (Shiori.Reference[3] == 0) cantalk = false;
 	
 	//TalkLatch is a latch that makes it get the TalkEndTime *one* time after a dialogue ends (without this latch it just constantly updates)
-	if (ShellChangeStatsLatch)
-	{
-		return "\![embed,OnSendStats]";
-	}
+	if (ShellChangeStatsLatch) return "\![embed,OnSendStats]";
 	
-	if (CheckShellLockLatch)
-	{
-		//TODO won't this interrupt the menu sometimes...? hm. or the install dialogue, it might interrupt that...
-		return "\![raise,OnLockShell]";
-	}
+	//TODO won't this interrupt the menu sometimes...? hm. or the install dialogue, it might interrupt that...
+	if (CheckShellLockLatch) return "\![raise,OnLockShell]";
 	
 	if (TalkLatch && !cantalk) TalkEndTime = Time.GetNowUnixEpoch();
 	else TalkLatch = false;

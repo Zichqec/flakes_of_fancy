@@ -78,67 +78,45 @@ function OnThingsThatAreCold
 	local refusals = Shiori.Reference[2].ToNumber();
 	local allscopes = SnowmanScopes();
 	
-	if (Hivemind())
+	local scopes = Pick12Snowmen();
+	
+	if (scopes.length > 0)
 	{
-		local scopes = "";
-		for (local i = 0; i < allscopes.length; i++)
-		{
-			if (scopes != "") scopes += ",";
-			scopes += allscopes[i];
-		}
+		ResetBalloonTimeout();
+		local bullet = "\f[name,calibri]•\f[name,default]";
 		
-		local temp = "";
-		if (needlepokes >= 1)
+		local responses = [];
+		foreach (local scope in scopes)
 		{
-			temp = "Poking someone";
-		}
-		else if (refusals >= 1)
-		{
-			temp = "You";
-		}
-		else temp = "{thingsthatarecold}";
-		if (meltphase == 0) temp = temp.ToUpper();
-		if (meltphase < 2) temp += "!";
-		
-		return "\_s[{scopes}]{bullet} {temp}\_s";
-	}
-	else
-	{
-		//Randomize the order of the scopes, select no more than 12
-		local scopes = [];
-		for (local i = 0; i < 12; i++)
-		{
-			if (allscopes.length <= 0) break;
-			
-			local rand = Random.GetIndex(0,allscopes.length);
-			scopes.Add(allscopes[rand]);
-			allscopes.Remove(rand);
-		}
-		
-		if (scopes.length > 0)
-		{
-			ResetBalloonTimeout();
-			local bullet = "\f[name,calibri]•\f[name,default]";
-			
-			local output = "";
-			foreach (scope in scopes)
+			local temp = "";
+			if (needlepokes >= 1)
 			{
-				local temp = "";
-				output += "\p[{scope}]{bullet} ";
-				if (needlepokes >= 1)
-				{
-					temp = "Poking someone";
-					needlepokes--;
-				}
-				else if (refusals >= 1)
-				{
-					temp = "You";
-					refusals--;
-				}
-				else temp = "{thingsthatarecold}";
-				if (meltphase == 0) temp = temp.ToUpper();
-				if (meltphase < 2) temp += "!";
-				output += "{temp}\w8";
+				needlepokes--;
+				temp = "Poking someone";
+			}
+			else if (refusals >= 1)
+			{
+				refusals--;
+				temp = "You";
+			}
+			else temp = "{thingsthatarecold}";
+			
+			if (meltphase == 0) temp = temp.ToUpper();
+			if (meltphase < 2) temp += "!";
+			
+			responses.Add(temp);
+		}
+		
+		if (Hivemind())
+		{
+			return "\_s[{PickAllSnowmen}]{bullet} {responses[0]}\_s";
+		}
+		else
+		{
+			local output = "";
+			foreach (local scope, i in scopes)
+			{
+				output += "\p[{scope}]{bullet} {responses[i]}\w8";
 			}
 			return output;
 		}

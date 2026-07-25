@@ -226,6 +226,13 @@ function PickAllSnowmen
 	return scopes;
 }
 
+//To account for OnSurfaceChange not quite keeping up... send the event but after a 100ms delay. Not my favorite solution, but!
+//This is embedded in the scripts where it's used, so no need for \C on this script
+function DelayedStateUpdate
+{
+	return "\![timerraise,100,1,OnSendStats]";
+}
+
 
 //———————————————————— Notify (information saved for later use) ————————————————————
 function OnNotifyShellInfo

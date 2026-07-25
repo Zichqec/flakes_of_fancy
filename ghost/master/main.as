@@ -6,6 +6,10 @@
 //https://mynoise.net/NoiseMachines/winterSoundscapeGenerator.php?l=27340000000000310024&a=1&am=s&title=Winter%20Walk
 
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
+//Implemented delayed stats event in a few spots where it wasn't updating properly
+//Still need to decide how to handle snow drift heights and do a good test on everything... but it's looking better
+//When a snowdrift spawns, it retains the snowdrift depth it had last time it was visible
+//Also, how are we handling shell changes...? I think on a shell change it probably will update for me, hum...
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 //TODO should there be a commu event for stats too?
@@ -272,10 +276,7 @@ function OnMouseDoubleClick
 	{
 		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();
 		
-		Surfaces["{Shiori.Reference[3]}"] = -1; //I do not like that I have to set this here, but OnSurfaceChange sometimes isn't quite fast enough, and this guarantees the result, while using timerraise instead of embed does not... the purpose here is because otherwise the stats event lags behind by 1
-		//Who would have thought, relying on OnSurfaceChange was a bad idea! hmmmmmm
-		//This might be a temp solution, given I also elsewhere report that when making a snowman it didn't update the count properly...
-		return "\p[{Shiori.Reference[3]}]\s[-1]\![embed,OnSendStats]";
+		return "\p[{Shiori.Reference[3]}]\s[-1]{DelayedStateUpdate}";
 	}
 }
 

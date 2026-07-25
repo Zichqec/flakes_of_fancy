@@ -245,7 +245,7 @@ function OnSpawnSnowman(p)
 		
 		output += "\p[{scope}]\![set,alpha,0]\s[4]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
-		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
+		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]"; //"\p[{p[0]}]\s[-1]\p[{p[1]}]\s[-1]\p[{p[2]}]\s[-1]"; //← this solves the timing issue but introduces a flicker...
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
 		if (snowmancount >= 12 && !ProgrammerArtUnlocked()) //TODO I haven't tested this since I added the local variable
 		{
@@ -288,7 +288,6 @@ function OnSpawnSnowman@Move
 	local output = "";
 	output += KeepBalloonOpen();
 	
-	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]\![embed,OnSendStats]"; // + "{AllTogetherCenter}, {NonFlakeWidth} / 2 = {(NonFlakeWidth / 2).Floor()}, together {X}";
+	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]{DelayedStateUpdate}";
 	return output;
 }
-//TODO after making a snowman, the count of snowballs in the commu event is incorrect... hm! It updated later, but...

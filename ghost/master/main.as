@@ -21,9 +21,6 @@
 //TODO snowmen talking interrupts the menu? or at least the stats menu
 //This probably can't be fixed
 
-//TODO for some reason the menu takes a moment to load up the first time...? even though clicking buttons makes changes instantly. And this script takes no time at all in other ghosts...
-//This isn't happening on the laptop...?
-
 //TODO change all "snow drift" to "snowdrift" including in the shells
 
 //TODO sanitize all my sakurascript that needs it...

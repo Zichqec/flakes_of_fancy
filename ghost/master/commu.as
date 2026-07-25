@@ -41,7 +41,7 @@ function OnSendStats
 	
 	local shellname = CurrentShell.Replace('"','""');
 	local output = "";
-	if (InMainMenu) output += "\![__MAIN_MENU__]";
+	output += KeepBalloonOpen();
 	output += "\![notifyother,__SYSTEM_ALL_GHOST__,OnFlakesOfFancyStateNotify";
 	output += `,{snowlevel}`;
 	output += `,"{shellname}"`;

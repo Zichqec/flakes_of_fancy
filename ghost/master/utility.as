@@ -294,11 +294,10 @@ function OnNotifyDressupInfo
 	}
 	if (stagecountscope != -1) SnowDriftStageCountLatch = false;
 	
-	//TODO this might get snipped?
+	//Send stats any time the depth changes -- only applicable when this is sent as GET
 	local output = "";
-	if (BalloonIsOpen()) output += "\C";
-	output += "\![embed,OnSendStats]"; //Send stats any time the depth changes
-	//TODO for some reason... sometimes this omits snow drifts from the list. ???????
+	output += KeepBalloonOpen();
+	output += "\![embed,OnSendStats]";
 	return output;
 }
 

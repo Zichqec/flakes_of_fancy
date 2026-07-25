@@ -283,7 +283,6 @@ function OnSpawnSnowman@WidthCheck
 
 function OnSpawnSnowman@Move
 {
-	//TODO for some reason the snowman doesn't appear in the center of the snowballs properly like it should even though i have triple checked... I'll come back to this
 	local X = AllTogetherCenter - (NonFlakeWidth / 2).Floor();
 	
 	local output = "";

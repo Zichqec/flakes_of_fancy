@@ -3,8 +3,6 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//https://mynoise.net/NoiseMachines/winterSoundscapeGenerator.php?l=27340000000000310024&a=1&am=s&title=Winter%20Walk
-
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
 //Implemented delayed stats event in a few spots where it wasn't updating properly
 //Still need to decide how to handle snow drift heights and do a good test on everything... but it's looking better
@@ -176,6 +174,7 @@ function sakura@portalsites
 		{label: "Ghost Jam 2026", url: "https://ukagakadreamteam.com/events/ghost_jam_2026/rules.html"},
 		{label: "Ukagaka Dream Team Wiki", url: "https://ukagakadreamteam.com/wiki/"},
 		{label: "Ukagaka Dream Team Forum", url: "https://forum.ukagakadreamteam.com/"},
+		{label: "Winter soundscape", url: "https://mynoise.net/NoiseMachines/winterSoundscapeGenerator.php?l=27340000000000310024&a=1&am=s&title=Winter%20Walk"},
 	]);
 }
 

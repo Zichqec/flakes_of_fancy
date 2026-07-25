@@ -11,7 +11,7 @@
 //TODO should there be a commu event for stats too?
 
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose
-//This... I want to see if I can clean up the commu events at all
+//This... I want to see if I can clean up the commu events at all -- done with this, just need to test them on hivemind and stuff and make sure it's all working as intended
 
 //TODO cleanup button that cleans all items up off the screen (maybe a little submenu that lets you choose to clean up drifts, snowballs, snowmen, or all...)
 //This needs stress testing

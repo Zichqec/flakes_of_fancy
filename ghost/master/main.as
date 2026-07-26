@@ -56,7 +56,7 @@ function OnAosoraLoad
 	CheckShellLockLatch = true;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	DisplayIndicatorCleanupLatch = true; //As above, so below...
-	
+	PromptedRandomTalkLatch = false;
 	SnowdriftStageCountLatch = true;
 	CustomDisplayValidCheck();
 	ChainTalkQueue = [];
@@ -85,7 +85,17 @@ function OnBoot
 //NOTE: chain talks don't come through this function............. or at least not if i prompt them
 function OnTimedTalk
 {
+	//TalkScope is used in the talkblocks to be able to call the right scope for chains. Of course, we then need to be able to unset it even in cases where this is called by the TalkTimer...
+	if (!PromptedRandomTalkLatch) TalkScope = -1;
+	PromptedRandomTalkLatch = false;
+	
 	local scopes = SnowmanScopes();
+	local scope = Random.Select(scopes);
+	//If a scope has been sent by the mouse click event
+	Debug.WriteLine("TalkScope: {TalkScope}"); //TODO TalkScope is never unset, therefore when a snowman is manually chosen to talk, that is the ONLY one that will then talk until a hivemind dialogue clears it, with the current setup...
+	if (TalkScope != -1) scope = TalkScope;
+	LastScope = scope;
+	
 	if (scopes.length > 0)
 	{
 		TalkEndTime = Time.GetNowUnixEpoch(); //Set this here too to prevent possible leakage if dialogues happen at just the wrong time...
@@ -100,8 +110,6 @@ function OnTimedTalk
 		}
 		else
 		{
-			local scope = Random.Select(scopes);
-			
 			if (Hivemind())
 			{
 				TalkScope = -1; //I think??
@@ -112,11 +120,6 @@ function OnTimedTalk
 			}
 			else
 			{
-				//If a scope has been sent by the mouse click event
-				Debug.WriteLine("TalkScope: {TalkScope}"); //TODO TalkScope is never unset, therefore when a snowman is manually chosen to talk, that is the ONLY one that will then talk until a hivemind dialogue clears it, with the current setup...
-				if (TalkScope != -1) scope = TalkScope;
-				LastScope = scope;
-				
 				dialogue = Reflection.Get("RandomTalk")(scope);
 				dialogue = dialogue.Replace("\0","\p[{scope}]");
 			}
@@ -134,6 +137,7 @@ function OnTimedTalk
 
 function OnAITalk(scope)
 {
+	PromptedRandomTalkLatch = true;
 	if (!scope.IsNull()) TalkScope = scope;
 	else TalkScope = -1;
 	LastTalk = TalkTimer.CallRandomTalk();

@@ -218,7 +218,7 @@ function OnBalloonBreak, OnBalloonClose
 }
 
 //These have to be cleared when restoring, otherwise they get stuck
-//TODO i was going to have OnShellChanged here, but that seems to kill everything but the main surface...??? weird
+//i was going to have OnShellChanged here, but that seems to kill everything but the main surface...??? weird. but it seems to be working fine without, so...
 function OnWindowStateRestore //, OnShellChanged
 {
 	local snowflakes = "";

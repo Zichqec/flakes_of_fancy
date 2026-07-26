@@ -259,7 +259,7 @@ function howlresponse(type)
 			"I MISS THE OTHER SNOWFLAKES IN THE CLOUD I CAME FROM!",
 			"TAKE ME BACK, CLOUD MOTHER!",
 			"I CAN'T GET A JOB!",
-			"I'LL NEVER HAVE (adoctorappointment().ToUpper())!",
+			"I'LL NEVER HAVE {adoctorappointment().ToUpper()}!",
 		];
 	}
 	else if (type == "hopeful")

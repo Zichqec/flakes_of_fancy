@@ -302,9 +302,6 @@ function OnStats
 	return m;
 }
 
-//TODO i should probably test this when there are hundreds of objects on screen because it was KIND OF SORT OF crashing SSP... but i think in normal use that's unlikely, as you will have 50 or fewer drifts, and probably way fewer of everything else unless you are very dedicated
-//Still, testing would be good, because if you've filled up the screen then that's what this function is made for......... maybe I could break it into stages if needed? hm
-//I could, perhaps, get rid of the "all" option... that would curb the worst of it. or get rid of all if it's more than 100 characters at once...? hmm
 function OnClearMenu
 {
 	local m = "";

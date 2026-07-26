@@ -216,7 +216,7 @@ function OnKeyPress
 //It's a little janky, but since the main menu uses anchors instead of choices, this avoids having it be really touchy and closing if you miss clicking a choice...
 function OnBalloonBreak, OnBalloonClose
 {
-	if (Shiori.Reference[0].Contains("\![__MAIN_MENU__]")) return "\C\![set,autoscroll,disable]\![__MAIN_MENU__] \c[char,1]";
+	if (Shiori.Reference[0].Contains("\![{OpenMenu}]")) return "\C\![set,autoscroll,disable]\![{OpenMenu}] \c[char,1]";
 	else if (Shiori.Reference[0].Contains("\![__CHOICES__]")) return "\C\![set,autoscroll,disable]\p[{LastScope}]\![__CHOICES__] \c[char,1]";
 }
 

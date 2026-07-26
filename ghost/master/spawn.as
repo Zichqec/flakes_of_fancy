@@ -92,6 +92,9 @@ function OnSpawnSnowflake@ChoosePosition
 //———————————————————— Snowdrifts ————————————————————
 function OnSpawnSnowdrift
 {
+	//I was going to apply this to all the types, but it only applies here, since snowballs replace a scope and snowmen actually decrease them...
+	if (TooManyScopes()) return;
+	
 	local scope = -1;
 	for (local i = 200; i < 300; i++)
 	{

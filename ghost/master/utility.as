@@ -79,6 +79,18 @@ function ResetBalloonTimeout
 	TalkLatch = true;
 }
 
+//So... for some strange reason I couldn't possibly understand, SSP gets a bit cranky when there are around 215+ scopes on screen! Who could have foreseen this lol
+//I don't want to limit snowflakes, so we have to assume those will consume 100 of the available scopes
+//Snowdrifts can take up to 50, but are likely to be set to a lower level by the user.
+//The rest can be filled with snowballs and snowmen.
+//As long as the total is at or below this number... I think it shooould be okay and not crash. Hopefully.
+//Probably most people will not encounter this, but just in case.
+//Of course, if folks have a lower spec PC than mine it might still be an issue. But that's what readme warnings are for lol. Play with responsibly...
+function ScopeLimit
+{
+	return 100;
+}
+
 
 //———————————————————— Helper shortcuts (variable output, for checks) ————————————————————
 //Don't forget the ()!!!!!!
@@ -126,6 +138,17 @@ function SnowdriftScopes
 		}
 	}
 	return scopes;
+}
+
+function AllScopeCount
+{
+	return SnowdriftScopes().length + SnowballScopes().length + SnowmanScopes().length;
+}
+
+function TooManyScopes
+{
+	if (AllScopeCount() >= ScopeLimit()) return true;
+	else return false;
 }
 
 //Current depths since OnNotifyDressupInfo and OnSurfaceChange can't do it alone

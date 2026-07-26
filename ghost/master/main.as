@@ -15,9 +15,6 @@
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose
 //This... I want to see if I can clean up the commu events at all -- done with this, just need to test them on hivemind and stuff and make sure it's all working as intended
 
-//TODO cleanup button that cleans all items up off the screen (maybe a little submenu that lets you choose to clean up drifts, snowballs, snowmen, or all...)
-//This needs stress testing
-
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 
 //TODO you know it might be nice to have meta.as QOL stuff in here lol

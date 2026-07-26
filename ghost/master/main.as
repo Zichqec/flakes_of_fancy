@@ -256,7 +256,11 @@ function OnMouseClick, OnMouseDragStart
 	if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200)
 	{
 		Save.Data.SnowflakesCaught++;
-		return "\p[{Shiori.Reference[3]}]\s[-1]";
+		
+		local output = "";
+		output += KeepBalloonOpen();
+		output += "\p[{Shiori.Reference[3]}]\s[-1]";
+		return output;
 	}
 }
 
@@ -273,7 +277,11 @@ function OnMouseDoubleClick
 	{
 		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();
 		
-		return "\p[{Shiori.Reference[3]}]\s[-1]{DelayedStateUpdate}";
+		local output = "";
+		output += KeepBalloonOpen();
+		output += "\p[{Shiori.Reference[3]}]\s[-1]";
+		output += "{DelayedStateUpdate}";
+		return output;
 	}
 }
 
@@ -286,7 +294,7 @@ function OnMouseMove, OnMouseWheel
 		if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 300)
 		{
 			local output = "";
-			if (BalloonIsOpen()) output += "\C";
+			output += KeepBalloonOpen();
 			output += "\![get,property,OnSnowDriftPos,currentghost.scope({Shiori.Reference[3]}).rect]";
 			output += "\![embed,OnMakeSnowBall,{Shiori.Reference[3]}]";
 			return output;

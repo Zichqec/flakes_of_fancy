@@ -255,6 +255,11 @@ function howlresponse(type)
 			"I WOULD OFFER A HUG BUT I CAN'T MOOOOOVE!",
 			"I'LL NEVER OWN A HOUUUUUUUSE!",
 			"TO BE MADE OF SNOW IS TO BE MADE OF FROZEN TEARS!",
+			"I'M SO COLD MY TEARS FROZE!",
+			"I MISS THE OTHER SNOWFLAKES IN THE CLOUD I CAME FROM!",
+			"TAKE ME BACK, CLOUD MOTHER!",
+			"I CAN'T GET A JOB!",
+			"I'LL NEVER HAVE (adoctorappointment().ToUpper())!",
 		];
 	}
 	else if (type == "hopeful")
@@ -280,7 +285,7 @@ function howlresponse(type)
 			"HAVE A GLITTERY DAY!",
 			"IT'S A SPA DAY!",
 			"I WISH I HAD MORE FINGERS!",
-			"NUMBERS AREN'T REAL! THEY CAN'T HURT YOU!",
+			"NUMBERS AREN'T REAL, THEY CAN'T HURT YOU!",
 			"BEWARE THE WERESNOWMAN!", //i am aware of the irony...
 			"SWIM PRACTICE WAS GREAT!",
 			"HOW DO I MAKE MY VOICE BIG LIKE YOURS!",
@@ -347,5 +352,33 @@ function NeedlePoked
 		"Owie!",
 		"My snowflakes!",
 		"Aah!",
+		"Eek!",
+	]);
+}
+
+function adoctorappointment
+{
+	return Random.Select([
+		"a doctor appointment",
+		"a bestie that I've known for {Random.GetIndex(2,6)} years",
+		"a pet",
+		"a bank account",
+		"an apartment",
+		"my life together",
+		"a birthday party",
+		"my very own {mp3player}",
+		"a freshly toasted s'more that I made myself",
+	]);
+}
+
+function mp3player
+{
+	return Random.Select([
+		"mp3 player",
+		"candy store to manage",
+		"baseball glove",
+		"fishing rod",
+		"carefully curated playlist",
+		"library card",
 	]);
 }

@@ -4,8 +4,6 @@
 //look at hydrate... so clean...
 
 //TODO finish documenting the state event and ensure it's all as I want it to be
-
-//TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 //TODO should there be a commu event for stats too?
 
 //TODO would it be funny if, when you have at least 12 snowmen out, they just occasionally say a hivemind dialogue....................... i could take some of my commu code and make it generic for this purpose

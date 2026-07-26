@@ -158,8 +158,7 @@ function CustomDisplayValidCheck
 //I feel like this is a questionable solution, but...
 function KeepBalloonOpen
 {
-	if (InMainMenu) return "\C\![__MAIN_MENU__]";
-	else if (InDisplayMenu) return "\C\![__DISPLAY_MENU__]";
+	if (OpenMenu != "") return "\C\![{OpenMenu}]";
 	else if (BalloonIsOpen()) return "\C";
 }
 
@@ -356,7 +355,7 @@ function OnDisplayHandover
 			}
 		}
 		
-		if (InDisplayMenu) return OnDisplaySettings;
+		if (OpenMenu == "__DISPLAY_MENU__") return OnDisplaySettings;
 	}
 }
 

@@ -60,8 +60,7 @@ function OnAosoraLoad
 	TalkScope = -1;
 	TalkEndTime = Time.GetNowUnixEpoch();
 	TalkLatch = false;
-	InMainMenu = false;
-	InDisplayMenu = false;
+	OpenMenu = "";
 	ShellChangeStatsLatch = false;
 	CheckShellLockLatch = true;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
@@ -199,11 +198,12 @@ function OnTranslate
 		talkstr = talkstr.Replace("?\n","?\w8\w8\n");
 	}
 	
-	InMainMenu = false;
-	if (talkstr.Contains("\![__MAIN_MENU__]")) InMainMenu = true;
-	
-	InDisplayMenu = false;
-	if (talkstr.Contains("\![__DISPLAY_MENU__]")) InDisplayMenu = true;
+	//I'm not a fan of this system. Normally I would do this with SHIORI3FW.LastTalk, but I couldn't think of another way to do it here... but I feel like I've forgotten something obvious.
+	OpenMenu = "";
+	if (talkstr.Contains("\![__MAIN_MENU__]")) OpenMenu = "__MAIN_MENU__";
+	if (talkstr.Contains("\![__DISPLAY_MENU__]")) OpenMenu = "__DISPLAY_MENU__";
+	if (talkstr.Contains("\![__CLEAR_MENU__]")) OpenMenu = "__CLEAR_MENU__";
+	if (talkstr.Contains("\![__STATS_MENU__]")) OpenMenu = "__STATS_MENU__";
 	
 	return talkstr;
 }
@@ -372,10 +372,7 @@ function OnSecondChange
 	{
 		local output = "";
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
-		//TODO I would like to make this one consistent with the rest but I couldn't figure out how, so leaving it for now...
-		if (InMainMenu) output = "\C\![__MAIN_MENU__]";
-		else if (InDisplayMenu) output = "\C\![__DISPLAY_MENU__]";
-		else if (BalloonIsOpen() && currenttime - TalkEndTime < 15) output = "\C";
+		if (currenttime - TalkEndTime < 15 || OpenMenu != "") output = KeepBalloonOpen();
 		
 		//Snow drifts
 		//TODO this should work but probably needs rebalancing lol

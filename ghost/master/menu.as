@@ -4,7 +4,7 @@ function OnMainMenu(state)
 	if (BalloonIsOpen() && state != "init") m += "\C\![lock,balloonrepaint]\c";
 	
 	//Cleanup characters from display menu (this is also done in OnSecondChange to be certain)
-	if (InDisplayMenu)
+	if (OpenMenu == "__DISPLAY_MENU__")
 	{
 		foreach (local p in Surfaces.Keys())
 		{
@@ -262,7 +262,7 @@ function OnStats
 	m += "\C\![lock,balloonrepaint]\c";
 	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
-	m += "\![__MAIN_MENU__]";
+	m += "\![__STATS_MENU__]";
 	
 	m += "\0\f[align,center]";
 	m += "{line} Stats {line}\n";
@@ -310,7 +310,7 @@ function OnClearMenu
 	m += "\C\![lock,balloonrepaint]\c";
 	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
-	m += "\![__MAIN_MENU__]";
+	m += "\![__CLEAR_MENU__]";
 	
 	m += "\0\f[align,center]";
 	m += "{line} Clear snow {line}\n";

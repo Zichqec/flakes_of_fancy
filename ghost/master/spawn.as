@@ -245,7 +245,6 @@ function OnSpawnSnowman(p)
 		Save.Data.SnowmenMade++;
 		//The new scope isn't set until after this event, so adding 1 here gets the accurate count
 		local snowmancount = SnowmanScopes().length + 1;
-		if (snowmancount > Save.Data.MostConcurrentSnowmen) Save.Data.MostConcurrentSnowmen = snowmancount;
 		
 		local output = "";
 		output += KeepBalloonOpen();
@@ -254,7 +253,7 @@ function OnSpawnSnowman(p)
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
 		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]"; //"\p[{p[0]}]\s[-1]\p[{p[1]}]\s[-1]\p[{p[2]}]\s[-1]"; //← this solves the timing issue but introduces a flicker...
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
-		if (snowmancount >= 12 && !ProgrammerArtUnlocked()) //TODO I haven't tested this since I changed the conditions
+		if (snowmancount >= 12)
 		{
 			output += "\_s[";
 			foreach (local snowman in SnowmanScopes())
@@ -263,6 +262,7 @@ function OnSpawnSnowman(p)
 			}
 			output += "{scope}]";
 			
+			ResetBalloonTimeout();
 			if (!ProgrammerArtUnlocked())
 			{
 				output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
@@ -272,6 +272,8 @@ function OnSpawnSnowman(p)
 			
 			output += "\_s";
 		}
+		
+		if (snowmancount > Save.Data.MostConcurrentSnowmen) Save.Data.MostConcurrentSnowmen = snowmancount;
 		return output;
 	}
 }

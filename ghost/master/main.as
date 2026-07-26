@@ -19,6 +19,9 @@
 
 //TODO you know it might be nice to have meta.as QOL stuff in here lol
 
+//TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
+//Do we want an exit-hivemind dialogue??? lol
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {

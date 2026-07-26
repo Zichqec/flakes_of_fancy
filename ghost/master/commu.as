@@ -165,5 +165,9 @@ function OnNeedlePokeEx
 			output += "\p[{scope}]{NeedlePoked}";
 		}
 	}
-	if (output != "") return output;
+	if (output != "")
+	{
+		ResetBalloonTimeout();
+		return output;
+	}
 }

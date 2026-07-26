@@ -22,6 +22,8 @@
 //TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
 //Do we want an exit-hivemind dialogue??? lol
 
+//TODO chain dialogues can interrupt menus... really need to decide if I'm changing the chain system over
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {

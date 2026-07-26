@@ -49,7 +49,7 @@ function OnMainMenu(state)
 	
 	foreach (local limit in snowdriftlimit)
 	{
-		if (limit == Save.Data.SnowDriftLimit)
+		if (limit == Save.Data.SnowdriftLimit)
 		{
 			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeSnowdriftLimit,{limit}]{limit}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
 		}
@@ -71,13 +71,13 @@ function OnMainMenu(state)
 	
 	foreach (local modifier in snowdriftratemodifier)
 	{
-		if (modifier.rate == Save.Data.SnowDriftRateModifier)
+		if (modifier.rate == Save.Data.SnowdriftRateModifier)
 		{
-			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeSnowDriftRateModifier,{modifier.rate}]{modifier.label}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
+			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeSnowdriftRateModifier,{modifier.rate}]{modifier.label}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
 		}
 		else
 		{
-			m += "\_a[OnChangeSnowDriftRateModifier,{modifier.rate}]{modifier.label}\_a  ";
+			m += "\_a[OnChangeSnowdriftRateModifier,{modifier.rate}]{modifier.label}\_a  ";
 		}
 	}
 	m += "\n\n";
@@ -134,13 +134,13 @@ function OnChangeSnowRate
 
 function OnChangeSnowdriftLimit
 {
-	Save.Data.SnowDriftLimit = Shiori.Reference[0].ToNumber();
+	Save.Data.SnowdriftLimit = Shiori.Reference[0].ToNumber();
 	return OnMainMenu;
 }
 
-function OnChangeSnowDriftRateModifier
+function OnChangeSnowdriftRateModifier
 {
-	Save.Data.SnowDriftRateModifier = Shiori.Reference[0].ToNumber();
+	Save.Data.SnowdriftRateModifier = Shiori.Reference[0].ToNumber();
 	return OnMainMenu;
 }
 

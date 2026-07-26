@@ -137,7 +137,7 @@ function SnowdriftDepths
 		//If the surface is visible, include it. If it has a noted depth, note it as that. Otherwise, note it as 0, it was probably missed because the bind command didn't cause an actual update.
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
 		{
-			if (Save.Data.SnowDriftHeight.Contains("{i}") && Save.Data.SnowDriftHeight["{i}"] != -1) depths.Add(Save.Data.SnowDriftHeight["{i}"]);
+			if (Save.Data.SnowdriftHeight.Contains("{i}") && Save.Data.SnowdriftHeight["{i}"] != -1) depths.Add(Save.Data.SnowdriftHeight["{i}"]);
 			else depths.Add(0);
 		}
 		else depths.Add(-1);
@@ -276,41 +276,41 @@ I'm also considering whether I should make the arrays be linear instead of assoc
 //[character ID, category name, part name, option, on-1/off-0, thumbnail path]
 function OnNotifyDressupInfo
 {
-	//Get snow drift height and max depth
+	//Get snowdrift height and max depth
 	//NOTE: It seems like this sends information for any surfaces that have been initialized, even if they are later cleared? I haven't 100% confirmed but that's what the outputs lead me to believe...
 	//TODO at one point I did something or other and it stopped registering that there were any possible drift heights at all... maybe to do with changing shells or reloading in some fashion? Will have to tighten that up
-	Save.Data.SnowDriftHeight.Clear();
+	Save.Data.SnowdriftHeight.Clear();
 	local stagecountscope = -1;
 	for (local i = 0; i < Shiori.Reference.length; i++)
 	{
 		local dressup = Shiori.Reference[i].Split((1).ToAscii());
 		
-		if (dressup[1] == "Snow drift stage")
+		if (dressup[1] == "Snowdrift stage")
 		{
 			//If this dressup is on, save the character ID and stage number - we do not care if this character is in use because this event can't reliably tell
 			if (dressup[4] == "1") //I would do .ToNumber but I think this is probably fewer steps...
 			{
 				//Debug.WriteLine("Added {dressup[2]} to p{dressup[0]}");
-				Save.Data.SnowDriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
+				Save.Data.SnowdriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
 			}
 			
 			//Get the list of possible snowdrift heights as soon as applicable
 			//In an ideal world this should be the ONLY dressups...
-			if (SnowDriftStageCountLatch)
+			if (SnowdriftStageCountLatch)
 			{
 				if (stagecountscope == -1)
 				{
 					stagecountscope = dressup[0];
-					Save.Data.SnowDriftStageCount = 0;
+					Save.Data.SnowdriftStageCount = 0;
 				}
 				
 				//This means that you can only write the dressup names one way, but that's intentional and I will be codifying that naming scheme... it's a part of the stat share event, after all
 				//Will this cause an issue if the names get doubled for some reason...? I can't imagine why they would... it's a lot of extra steps to try and check for that, and this loop is feeling strain as it is
-				if (dressup[0] == stagecountscope) Save.Data.SnowDriftStageCount++;
+				if (dressup[0] == stagecountscope) Save.Data.SnowdriftStageCount++;
 			}
 		}
 	}
-	if (stagecountscope != -1) SnowDriftStageCountLatch = false;
+	if (stagecountscope != -1) SnowdriftStageCountLatch = false;
 	
 	//Send stats any time the depth changes -- only applicable when this is sent as GET
 	local output = "";
@@ -324,7 +324,7 @@ function OnDressupChanged
 {
 	//This runs twice when changing between two dressups, one to remove the first dressup (as notify) and one to add the new one (as get)
 	//By checking if the part name is greater than 0 and the piece is valid, we can know for sure it's the increase we're looking for
-	if (Shiori.Reference[3] == "Snow drift stage")
+	if (Shiori.Reference[3] == "Snowdrift stage")
 	{
 		if (Shiori.Reference[2] == "1" && Shiori.Reference[1].ToNumber() > 0) Save.Data.SnowdriftsIncreased++;
 	}

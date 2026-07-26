@@ -5,10 +5,10 @@ OnFlakesOfFancyStateNotify
 Sent at various points (TODO complete this and document them all)
 
 Reference0 - How hard it's snowing. A number from 0-4, with 0 being no snowfall and 4 being maximum snowfall.
-Reference1 - How many snow drifts are present.
+Reference1 - How many snowdrifts are present.
 Reference2 - How many snowballs are present.
 Reference3 - How many snowmen are present.
-Reference4 - How deep each snow drift is. This is an array of integers, where 0 is the smallest size snow drift. Only snow drifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snow drifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snow drift variants within the same shell *should* have the same maximum depth.
+Reference4 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest size snowdrift. Only snowdrifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snowdrifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snowdrift variants within the same shell *should* have the same maximum depth.
 
 Save.Data.SnowflakesCaught -- Put this somewhere?
 I would like for it to send the max snowdrift depth... but how can I guarantee it? Hmm

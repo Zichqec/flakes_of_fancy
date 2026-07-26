@@ -89,7 +89,7 @@ function OnSpawnSnowflake@ChoosePosition
 }
 
 
-//———————————————————— Snow drifts ————————————————————
+//———————————————————— Snowdrifts ————————————————————
 //TODO snowdrifts are still spawning partially offscreen
 function OnSpawnSnowdrift
 {
@@ -109,7 +109,7 @@ function OnSpawnSnowdrift
 		local output = "";
 		output += KeepBalloonOpen();
 		
-		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift stage,0,1]";
+		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snowdrift stage,0,1]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(2).rect]";
 		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
 		return output;
@@ -146,7 +146,7 @@ function OnIncreaseSnowdrift
 	for (local i = 200; i < 300; i++)
 	{
 		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < Save.Data.SnowDriftStageCount - 1)
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < Save.Data.SnowdriftStageCount - 1)
 		{
 			eligible.Add(i);
 		}
@@ -162,13 +162,13 @@ function OnIncreaseSnowdrift
 		local output = "";
 		output += KeepBalloonOpen();
 		
-		output += "\p[{scope}]\![bind,Snow drift stage,{height + 1},1]";
+		output += "\p[{scope}]\![bind,Snowdrift stage,{height + 1},1]";
 		return output;
 	}
 }
 
 //This one is for making snowballs
-function OnSnowDriftPos
+function OnSnowdriftPos
 {
 	local rect = Shiori.Reference[0].Split(",");
 	local left = rect[0].ToNumber();
@@ -176,7 +176,7 @@ function OnSnowDriftPos
 	local width = abs(right - left);
 	local center = right - (width /  2).Floor();
 	
-	SnowDriftPos = {left: left, right: right, center: center, width: width};
+	SnowdriftPos = {left: left, right: right, center: center, width: width};
 }
 
 //———————————————————— Snowballs ————————————————————
@@ -212,7 +212,7 @@ function OnSpawnSnowBall@ChoosePosition
 	local snowballscope = Shiori.Reference[0];
 	local snowdriftscope = Shiori.Reference[1];
 	
-	local X = SnowDriftPos.center - (NonFlakeWidth / 2).Floor();
+	local X = SnowdriftPos.center - (NonFlakeWidth / 2).Floor();
 	
 	local output = "";
 	output += KeepBalloonOpen();

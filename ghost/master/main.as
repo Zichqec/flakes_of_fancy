@@ -5,7 +5,7 @@
 
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
 //Implemented delayed stats event in a few spots where it wasn't updating properly
-//Still need to decide how to handle snow drift heights and do a good test on everything... but it's looking better
+//Still need to decide how to handle snowdrift heights and do a good test on everything... but it's looking better
 //When a snowdrift spawns, it retains the snowdrift depth it had last time it was visible
 //Also, how are we handling shell changes...? I think on a shell change it probably will update for me, hum...
 
@@ -18,19 +18,17 @@
 //TODO cleanup button that cleans all items up off the screen (maybe a little submenu that lets you choose to clean up drifts, snowballs, snowmen, or all...)
 //This needs stress testing
 
-//TODO change all "snow drift" to "snowdrift" including in the shells
-
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {
 	Save.Data.SnowAmount = 1;
-	Save.Data.SnowDriftLimit = 10;
-	Save.Data.SnowDriftRateModifier = 1;
+	Save.Data.SnowdriftLimit = 10;
+	Save.Data.SnowdriftRateModifier = 1;
 	Save.Data.TalkInterval = 300;
-	Save.Data.SnowDriftHeight = {};
-	Save.Data.SnowDriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
+	Save.Data.SnowdriftHeight = {};
+	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 	Save.Data.AllowedDisplays = "All";
 	Save.Data.CustomDisplays = [1];
 	Save.Data.SakuraDisplay = 0; //This should be overwritten right away I think? But check that TODO
@@ -64,7 +62,7 @@ function OnAosoraLoad
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	DisplayIndicatorCleanupLatch = true; //As above, so below...
 	
-	SnowDriftStageCountLatch = true;
+	SnowdriftStageCountLatch = true;
 	CustomDisplayValidCheck();
 }
 
@@ -73,7 +71,7 @@ function OnInitialize
 	if (Shiori.Reference[0] != "reload")
 	{
 		Surfaces.Clear();
-		Save.Data.SnowDriftHeight.Clear(); //This wouldn't be Save.Data, except that if you reload SHIORI and not the shell, it gets emptied and causes nans... it's literally only being saved for my convenience here
+		Save.Data.SnowdriftHeight.Clear(); //This wouldn't be Save.Data, except that if you reload SHIORI and not the shell, it gets emptied and causes nans... it's literally only being saved for my convenience here
 	}
 }
 
@@ -234,8 +232,8 @@ function OnWindowStateRestore //, OnShellChanged
 
 function OnShellChanging
 {
-	Save.Data.SnowDriftStageCount = 0; //This will be empty for a bit if you change shells and OnNotifyDressupInfo doesn't immediately kick in after... but that's better than it sending incorrect info I think. Note that this event happens before OnNotifyDressupInfo, and OnShellChanged happens after
-	SnowDriftStageCountLatch = true;
+	Save.Data.SnowdriftStageCount = 0; //This will be empty for a bit if you change shells and OnNotifyDressupInfo doesn't immediately kick in after... but that's better than it sending incorrect info I think. Note that this event happens before OnNotifyDressupInfo, and OnShellChanged happens after
+	SnowdriftStageCountLatch = true;
 }
 
 function OnShellChanged
@@ -298,7 +296,7 @@ function OnMouseMove, OnMouseWheel
 		{
 			local output = "";
 			output += KeepBalloonOpen();
-			output += "\![get,property,OnSnowDriftPos,currentghost.scope({Shiori.Reference[3]}).rect]";
+			output += "\![get,property,OnSnowdriftPos,currentghost.scope({Shiori.Reference[3]}).rect]";
 			output += "\![embed,OnMakeSnowBall,{Shiori.Reference[3]}]";
 			return output;
 		}
@@ -382,10 +380,10 @@ function OnSecondChange
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
 		if (currenttime - TalkEndTime < 15 || OpenMenu != "") output = KeepBalloonOpen();
 		
-		//Snow drifts
+		//Snowdrifts
 		//TODO this should work but probably needs rebalancing lol
 		local basetime = 300; //Going with 5 minutes if you have it set to the slowest snow speed
-		local drifttime = basetime * Save.Data.SnowDriftRateModifier;
+		local drifttime = basetime * Save.Data.SnowdriftRateModifier;
 		if (currenttime - LastDriftTime >= (drifttime / Save.Data.SnowAmount).Floor() && cantalk)
 		{
 			LastDriftTime = Time.GetNowUnixEpoch();
@@ -394,7 +392,7 @@ function OnSecondChange
 			
 			local count = SnowdriftScopes().length;
 			local action = "new";
-			if (count >= Save.Data.SnowDriftLimit) action = "increase";
+			if (count >= Save.Data.SnowdriftLimit) action = "increase";
 			else if (count >= 5 && Random.GetIndex(0,3) == 0) action = "increase";
 			
 			if (action == "increase") return output + "\![raise,OnIncreaseSnowdrift]";

@@ -158,7 +158,6 @@ function OnCloseMainMenu
 	return "\0\b[-1]";
 }
 
-//TODO what remains to be done is to create an array to track which displays are turned on when set to custom and which are not. That needs to be saved somewhere and i need to think about it a bit to be sure i'm doing it right.
 //Also, I need to set up these display indicator characters to clear when not needed, and make the snow actually obey the settings
 function OnDisplaySettings
 {

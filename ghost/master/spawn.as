@@ -90,7 +90,6 @@ function OnSpawnSnowflake@ChoosePosition
 
 
 //———————————————————— Snowdrifts ————————————————————
-//TODO snowdrifts are still spawning partially offscreen
 function OnSpawnSnowdrift
 {
 	local scope = -1;
@@ -180,7 +179,6 @@ function OnSnowdriftPos
 }
 
 //———————————————————— Snowballs ————————————————————
-//TODO there was an odd bug here for a bit where i rolled up snowballs but they appeared in the wrong places... no idea why, investigate later?
 function OnMakeSnowBall
 {
 	local scope = -1;

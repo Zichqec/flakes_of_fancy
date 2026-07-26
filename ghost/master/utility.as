@@ -278,7 +278,6 @@ function OnNotifyDressupInfo
 {
 	//Get snowdrift height and max depth
 	//NOTE: It seems like this sends information for any surfaces that have been initialized, even if they are later cleared? I haven't 100% confirmed but that's what the outputs lead me to believe...
-	//TODO at one point I did something or other and it stopped registering that there were any possible drift heights at all... maybe to do with changing shells or reloading in some fashion? Will have to tighten that up
 	Save.Data.SnowdriftHeight.Clear();
 	local stagecountscope = -1;
 	for (local i = 0; i < Shiori.Reference.length; i++)

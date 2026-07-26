@@ -3,11 +3,7 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
-//Implemented delayed stats event in a few spots where it wasn't updating properly -- done
-//Still need to decide how to handle snowdrift heights and do a good test on everything... but it's looking better -- solved? i think
-//When a snowdrift spawns, it retains the snowdrift depth it had last time it was visible -- solved
-//Also, how are we handling shell changes...? I think on a shell change it probably will update for me, hum... -- solved, i think
+//TODO finish documenting the state event and ensure it's all as I want it to be
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 //TODO should there be a commu event for stats too?
@@ -32,7 +28,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowdriftRateModifier = 1;
 	Save.Data.TalkInterval = 300;
 	Save.Data.SnowdriftHeight = {};
-	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
+	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere) //TODO maybe I should make this -1 instead??????
 	Save.Data.AllowedDisplays = "All";
 	Save.Data.CustomDisplays = [1];
 	Save.Data.SakuraDisplay = 0;

@@ -1,14 +1,17 @@
 //Communication event:
 /*
 OnFlakesOfFancyStateNotify
+OnFlakesOfFancySnowStatus
 
 Sent at various points (TODO complete this and document them all)
 
 Reference0 - How hard it's snowing. A number from 0-4, with 0 being no snowfall and 4 being maximum snowfall.
-Reference1 - How many snowdrifts are present.
-Reference2 - How many snowballs are present.
-Reference3 - How many snowmen are present.
-Reference4 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest size snowdrift. Only snowdrifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snowdrifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snowdrift variants within the same shell *should* have the same maximum depth.
+Reference1 - The name of the current shell.
+Reference2 - How many snowdrifts are present.
+Reference3 - How many snowballs are present.
+Reference4 - How many snowmen are present.
+Reference5 - The maximum snowdrift depth on this shell. This is a 1-indexed count, it is a count of the number of possible stages. Shells with 1 stage have snowdrifts that do not pile up. //TODO does this make sense to do...?? maybe 0-indexed is better...
+Reference6 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest size snowdrift. Only snowdrifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snowdrifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snowdrift variants within the same shell *should* have the same maximum depth.
 
 Save.Data.SnowflakesCaught -- Put this somewhere?
 I would like for it to send the max snowdrift depth... but how can I guarantee it? Hmm
@@ -47,11 +50,23 @@ function OnSendStats
 	output += `,"{Sanitize(shellname)}"`;
 	output += `,{SnowdriftScopes().length}`;
 	output += `,{SnowballScopes().length}`;
+	output += `,{Save.Data.SnowdriftStageCount}`;
 	output += `,{SnowmanScopes().length}`;
 	output += `,"{driftheights}"`;
 	output += "]";
 	return output;
 }
+
+/*
+User stats event
+
+OnFlakesOfFancyUserStats?
+OnFlakesOfFancySavedStats
+
+I'm wary of this event because we can potentially add a bunch more stats and then this becomes a mess...
+and it feels like it would be obnoxiously sent out a lot... like a lot a lot
+
+*/
 
 //The above event is sent by more than the events listed below, but the ones listed here are exclusively used for the purposes of sending this event
 

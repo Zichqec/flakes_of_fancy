@@ -59,6 +59,7 @@ function OnAosoraLoad
 	
 	SnowdriftStageCountLatch = true;
 	CustomDisplayValidCheck();
+	ChainTalkQueue = [];
 }
 
 function OnInitialize
@@ -89,33 +90,45 @@ function OnTimedTalk
 	{
 		TalkEndTime = Time.GetNowUnixEpoch(); //Set this here too to prevent possible leakage if dialogues happen at just the wrong time...
 		TalkLatch = true;
-		local scope = Random.Select(scopes);
 		
 		local dialogue = "";
-		if (Hivemind())
+		if (ChainTalkQueue.length > 0)
 		{
-			TalkScope = -1; //I think??
-			LastScope = -1;
-			
-			dialogue = Reflection.Get("HivemindTalk")();
-			
-			dialogue = dialogue.Replace("\0","\_s[{PickAllSnowmen}]");
+			//The scope in this case is set talk-side by TalkScope
+			dialogue = Reflection.Get("{ChainTalkQueue[0]}")();
+			ChainTalkQueue.Remove(0);
 		}
 		else
 		{
-			//If a scope has been sent by the mouse click event
-			if (TalkScope != -1) scope = TalkScope;
-			LastScope = scope;
+			local scope = Random.Select(scopes);
 			
-			dialogue = Reflection.Get("RandomTalk")(scope);
-			dialogue = dialogue.Replace("\0","\p[{scope}]");
+			if (Hivemind())
+			{
+				TalkScope = -1; //I think??
+				LastScope = -1;
+				
+				dialogue = Reflection.Get("HivemindTalk")();
+				dialogue = dialogue.Replace("\0","\_s[{PickAllSnowmen}]");
+			}
+			else
+			{
+				//If a scope has been sent by the mouse click event
+				if (TalkScope != -1) scope = TalkScope;
+				LastScope = scope;
+				
+				dialogue = Reflection.Get("RandomTalk")(scope);
+				dialogue = dialogue.Replace("\0","\p[{scope}]");
+			}
 		}
-		
 		LastTalk = dialogue;
 		return LastTalk;
 	}
-	TalkScope = -1;
-	TalkLatch = false;
+	else
+	{
+		ChainTalkQueue.Clear();
+		TalkScope = -1;
+		TalkLatch = false;
+	}
 }
 
 function OnAITalk(scope)

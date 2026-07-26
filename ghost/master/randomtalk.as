@@ -1,6 +1,6 @@
 talk RandomTalk(p)
 {
-	%{ TalkTimer.RandomTalkQueue = [Chain_VolumeWarning1, Chain_VolumeWarning2]; }
+	%{ ChainTalkQueue = ["Chain_VolumeWarning1", "Chain_VolumeWarning2"]; }
 	\b[0]HELLO!! ARE YOU THERE!! MY EYES DON'T WORK!! I NEED NEW ONES!!
 }
 
@@ -16,7 +16,7 @@ talk Chain_VolumeWarning2
 
 talk RandomTalk(p)
 {
-	%{ TalkTimer.RandomTalkQueue = [Chain_FaceThing]; }
+	%{ ChainTalkQueue = ["Chain_FaceThing"]; }
 	\b[2]What's this thing on my face?\_q{ColorAnchorAsChoice}{Choices}{ResetBalloonTimeout}
 	
 	\_a[OnFaceThing1,{p}]\![*] Your eyes\_a\n[half]
@@ -26,7 +26,7 @@ talk RandomTalk(p)
 
 talk OnFaceThing1
 {
-	%{ TalkTimer.RandomTalkQueue = [Chain_FaceThing]; }
+	%{ ChainTalkQueue = ["Chain_FaceThing"]; }
 	%{ local p = Shiori.Reference[0]; }
 	\p[{p}]\b[2]No, not that. The other thing.\_q{ColorAnchorAsChoice}{Choices}{ResetBalloonTimeout}
 	
@@ -37,31 +37,31 @@ talk OnFaceThing1
 
 talk OnFaceThing2
 {
-	%{ TalkTimer.RandomTalkQueue.Clear(); }{ResetBalloonTimeout}
+	%{ ChainTalkQueue.Clear(); }{ResetBalloonTimeout}
 	\p[{Shiori.Reference[0]}]\b[0]I don't like that name. Make a new one.
 }
 
 talk OnFaceThing2
 {
-	%{ TalkTimer.RandomTalkQueue.Clear(); }{ResetBalloonTimeout}
+	%{ ChainTalkQueue.Clear(); }{ResetBalloonTimeout}
 	\p[{Shiori.Reference[0]}]\b[0]Oh. Ew. I want something different.
 }
 
 talk OnFaceThing2
 {
-	%{ TalkTimer.RandomTalkQueue.Clear(); }{ResetBalloonTimeout}
+	%{ ChainTalkQueue.Clear(); }{ResetBalloonTimeout}
 	\p[{Shiori.Reference[0]}]\b[0]Are you sure? I think that's my {notface}.
 }
 
 talk OnFaceThing2
 {
-	%{ TalkTimer.RandomTalkQueue.Clear(); }{ResetBalloonTimeout}
+	%{ ChainTalkQueue.Clear(); }{ResetBalloonTimeout}
 	\p[{Shiori.Reference[0]}]\b[0]... I knew that.
 }
 
 talk OnFaceThing2
 {
-	%{ TalkTimer.RandomTalkQueue.Clear(); }{ResetBalloonTimeout}
+	%{ ChainTalkQueue.Clear(); }{ResetBalloonTimeout}
 	\p[{Shiori.Reference[0]}]\b[0]Nice. You should get a few for yourself.
 }
 
@@ -181,7 +181,7 @@ talk OnCarrotVegetable3
 
 talk RandomTalk(p)
 {
-	%{ TalkTimer.RandomTalkQueue = [Chain_FavoriteColor]; }
+	%{ ChainTalkQueue = ["Chain_FavoriteColor"]; }
 	\b[0]I'd tell you my favorite color, but it's one you can only see if you have snow for brains.
 }
 
@@ -224,7 +224,7 @@ talk RandomTalk(p)
 
 talk RandomTalk(p)
 {
-	%{ TalkTimer.RandomTalkQueue = [Chain_GoSleep1, Chain_GoSleep2, Chain_GoSleep3, Chain_GoSleep4, Chain_GoSleep5]; }
+	%{ ChainTalkQueue = ["Chain_GoSleep1", "Chain_GoSleep2", "Chain_GoSleep3", "Chain_GoSleep4", "Chain_GoSleep5"]; }
 	\b[0]Going to sleep now. Do not disturb.
 }
 

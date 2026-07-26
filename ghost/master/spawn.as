@@ -132,9 +132,11 @@ function OnSpawnSnowdrift@ChoosePosition
 	
 	Save.Data.SnowdriftsFormed++;
 	
+	//Without this, the snowdrift heights are sent with the value they have before the dressup changes take effect (when a drift has already been initialized and used before and is changing back to the default stage)
+	Save.Data.SnowdriftHeight["{scope}"] = 0;
+	
 	local output = "";
 	output += KeepBalloonOpen();
-	
 	output += "\p[{scope}]\s[{surface}]\![move,--X={X},--base=primaryscreen]\![set,alpha,100,500]";
 	output += "\![embed,OnSendStats]";
 	output += UpdateDynamicMenus();

@@ -4,10 +4,10 @@
 //look at hydrate... so clean...
 
 //TODO need to double check where all the stats command is sent and see if I should remove it from notifydressup...
-//Implemented delayed stats event in a few spots where it wasn't updating properly
-//Still need to decide how to handle snowdrift heights and do a good test on everything... but it's looking better
-//When a snowdrift spawns, it retains the snowdrift depth it had last time it was visible
-//Also, how are we handling shell changes...? I think on a shell change it probably will update for me, hum...
+//Implemented delayed stats event in a few spots where it wasn't updating properly -- done
+//Still need to decide how to handle snowdrift heights and do a good test on everything... but it's looking better -- solved? i think
+//When a snowdrift spawns, it retains the snowdrift depth it had last time it was visible -- solved
+//Also, how are we handling shell changes...? I think on a shell change it probably will update for me, hum... -- solved, i think
 
 //TODO more comprehensive stats? Snowmen made, snowballs made, snowflakes caught, snowdrifts accumulated, millions of snowflakes fallen...?
 //TODO should there be a commu event for stats too?

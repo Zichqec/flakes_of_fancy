@@ -44,7 +44,7 @@ function OnSendStats
 	output += KeepBalloonOpen();
 	output += "\![notifyother,__SYSTEM_ALL_GHOST__,OnFlakesOfFancyStateNotify";
 	output += `,{snowlevel}`;
-	output += `,"{shellname}"`;
+	output += `,"{Sanitize(shellname)}"`;
 	output += `,{SnowdriftScopes().length}`;
 	output += `,{SnowballScopes().length}`;
 	output += `,{SnowmanScopes().length}`;

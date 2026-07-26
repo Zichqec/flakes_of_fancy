@@ -20,8 +20,6 @@
 
 //TODO change all "snow drift" to "snowdrift" including in the shells
 
-//TODO sanitize all my sakurascript that needs it...
-
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 
 //———————————————————— Boot ————————————————————

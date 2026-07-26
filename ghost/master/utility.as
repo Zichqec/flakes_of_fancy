@@ -18,6 +18,12 @@ function FormatLinks(links)
 	return output;
 }
 
+//For cleaning sakurascript parameters. They have to be surrounded by quotes, and also have any quotes in the argument doubled.
+function Sanitize(arg)
+{
+	return '"' + arg.Replace('"','""') + '"';
+}
+
 
 //———————————————————— Formatting shortcuts (fixed output, mostly) ————————————————————
 function ColorAnchorAsChoice

@@ -13,8 +13,6 @@
 
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 
-//TODO you know it might be nice to have meta.as QOL stuff in here lol
-
 //TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
 //Do we want an exit-hivemind dialogue??? lol
 
@@ -240,12 +238,6 @@ function OnShellChanged
 {
 	//return "\![embed,OnSendStats]";
 	ShellChangeStatsLatch = true;
-}
-
-//TODO if meta.as is added, this needs to be incorporated in
-function OnInstallComplete
-{
-	CheckShellLockLatch = true;
 }
 
 

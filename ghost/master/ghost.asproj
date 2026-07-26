@@ -1,6 +1,7 @@
 commu.as
 main.as
 menu.as
+meta.as
 randomtalk.as
 spawn.as
 utility.as

@@ -244,6 +244,7 @@ function OnShellChanged
 	ShellChangeStatsLatch = true;
 }
 
+//TODO if meta.as is added, this needs to be incorporated in
 function OnInstallComplete
 {
 	CheckShellLockLatch = true;
@@ -363,10 +364,9 @@ function OnSecondChange
 	if (Shiori.Reference[3] == 0) cantalk = false;
 	
 	//TalkLatch is a latch that makes it get the TalkEndTime *one* time after a dialogue ends (without this latch it just constantly updates)
-	if (ShellChangeStatsLatch) return "\![embed,OnSendStats]";
+	if (ShellChangeStatsLatch) return "{KeepBalloonOpen}\![embed,OnSendStats]";
 	
-	//TODO won't this interrupt the menu sometimes...? hm. or the install dialogue, it might interrupt that...
-	if (CheckShellLockLatch) return "\![raise,OnLockShell]";
+	if (CheckShellLockLatch) return "{KeepBalloonOpen}\![embed,OnLockShell]";
 	
 	if (TalkLatch && !cantalk) TalkEndTime = Time.GetNowUnixEpoch();
 	else TalkLatch = false;
@@ -449,7 +449,13 @@ function OnSecondChange
 function OnLockShell
 {
 	CheckShellLockLatch = false;
-	if (!ProgrammerArtUnlocked()) return "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+	if (!ProgrammerArtUnlocked())
+	{
+		local output = "";
+		output += KeepBalloonOpen();
+		output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+		return output;
+	}
 }
 
 function OnSnowflakeCleanup@ActiveCheck

@@ -20,6 +20,8 @@
 
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 
+//TODO you know it might be nice to have meta.as QOL stuff in here lol
+
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
 {
@@ -31,7 +33,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 	Save.Data.AllowedDisplays = "All";
 	Save.Data.CustomDisplays = [1];
-	Save.Data.SakuraDisplay = 0; //This should be overwritten right away I think? But check that TODO
+	Save.Data.SakuraDisplay = 0;
 	Save.Data.SnowflakesFallen = 0;
 	Save.Data.SnowflakesCaught = 0;
 	Save.Data.SnowdriftsFormed = 0;

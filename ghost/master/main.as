@@ -18,9 +18,6 @@
 //TODO cleanup button that cleans all items up off the screen (maybe a little submenu that lets you choose to clean up drifts, snowballs, snowmen, or all...)
 //This needs stress testing
 
-//TODO snowmen talking interrupts the menu? or at least the stats menu
-//This probably can't be fixed
-
 //TODO change all "snow drift" to "snowdrift" including in the shells
 
 //TODO sanitize all my sakurascript that needs it...
@@ -365,7 +362,7 @@ function OnSecondChange
 	
 	//This check is the conditions for a randomtalk happening. This is necessary because otherwise snowflake spawns block the talking... oopsie
 	//This is janky and ideally I'd be able to replace it later... we'll see
-	if (Save.Data.TalkInterval > 0 && TalkTimer.RandomTalkElapsedSeconds >= TalkTimer.RandomTalkIntervalSeconds && cantalk) return;
+	if (Save.Data.TalkInterval > 0 && TalkTimer.RandomTalkElapsedSeconds >= TalkTimer.RandomTalkIntervalSeconds && cantalk && OpenMenu == "") return;
 	
 	local currenttime = Time.GetNowUnixEpoch();
 	if (Save.Data.SnowAmount > 0)

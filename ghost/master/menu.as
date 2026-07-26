@@ -355,9 +355,14 @@ function OnClearObjects
 	}
 	
 	local output = "";
+	local time = 0;
 	for (local i = start; i < end + 1; i++)
 	{
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1) output += "\p[{i}]\s[-1]";
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
+		{
+			output += "\p[{i}]\s[-1]";
+			time += 5;
+		}
 	}
-	return "\C" + output + "\![timerraise,100,1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up
+	return "\C\_l[-10000]\q[,SnowflakeBlocker]" + output + "\![timerraise,{time},1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up, hidden menu choice to prevent snowflakes from interrupting
 }

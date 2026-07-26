@@ -48,6 +48,7 @@ function OnAosoraLoad
 {
 	LastFlakeTime = Time.GetNowUnixEpoch();
 	LastDriftTime = Time.GetNowUnixEpoch();
+	LastStatsMenuTime = Time.GetNowUnixEpoch();
 	Monitor = [];
 	Surfaces = {};
 	stroke = 0;
@@ -260,6 +261,7 @@ function OnMouseClick, OnMouseDragStart
 		local output = "";
 		output += KeepBalloonOpen();
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
+		output += UpdateDynamicMenus();
 		return output;
 	}
 }
@@ -281,6 +283,7 @@ function OnMouseDoubleClick
 		output += KeepBalloonOpen();
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
 		output += "{DelayedStateUpdate}";
+		output += UpdateDynamicMenus();
 		return output;
 	}
 }
@@ -397,6 +400,8 @@ function OnSecondChange
 			if (action == "increase") return output + "\![raise,OnIncreaseSnowdrift]";
 			else return output + "\![raise,OnSpawnSnowdrift]";
 		}
+		
+		if (OpenMenu == "__STATS_MENU__" && currenttime - LastStatsMenuTime >= 30) return output + UpdateDynamicMenus();
 		
 		//Snowflakes
 		//(currenttime - LastFlakeTime >= Save.Data.SnowAmount && cantalk) //This is backwards for what I want, this only works if we want multiple seconds between all flakes

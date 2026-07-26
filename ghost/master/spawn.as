@@ -133,7 +133,9 @@ function OnSpawnSnowdrift@ChoosePosition
 	local output = "";
 	output += KeepBalloonOpen();
 	
-	output += "\p[{scope}]\s[{surface}]\![move,--X={X},--base=primaryscreen]\![set,alpha,100,500]\![embed,OnSendStats]";
+	output += "\p[{scope}]\s[{surface}]\![move,--X={X},--base=primaryscreen]\![set,alpha,100,500]";
+	output += "\![embed,OnSendStats]";
+	output += UpdateDynamicMenus();
 	return output;
 }
 
@@ -215,7 +217,11 @@ function OnSpawnSnowBall@ChoosePosition
 	local output = "";
 	output += KeepBalloonOpen();
 	
-	output += "\p[{snowdriftscope}]\s[-1]\p[{snowballscope}]\![set,alignmenttodesktop,bottom]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![set,alignmenttodesktop,free]\![embed,OnSendStats]";
+	output += "\p[{snowdriftscope}]\s[-1]";
+	output += "\p[{snowballscope}]\![set,alignmenttodesktop,bottom]\![move,--X={X},--base=primaryscreen]";
+	output += "\s[3]\![set,alpha,100]\![set,alignmenttodesktop,free]";
+	output += "\![embed,OnSendStats]";
+	output += UpdateDynamicMenus();
 	return output;
 }
 
@@ -288,6 +294,9 @@ function OnSpawnSnowman@Move
 	local output = "";
 	output += KeepBalloonOpen();
 	
-	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]{DelayedStateUpdate}";
+	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]";
+	output += "\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]";
+	output += "{DelayedStateUpdate}";
+	output += UpdateDynamicMenus();
 	return output;
 }

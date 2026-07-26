@@ -14,7 +14,7 @@ function OnMainMenu(state)
 	
 	m += "\0{b4}\![quicksection,1]\![set,autoscroll,disable]\![no-autopause]";
 	m += "{ColorAnchorAsChoice}";
-	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
+	m += "\![__MAIN_MENU__]";
 	
 	local snowamounts = SnowAmounts();
 	
@@ -254,6 +254,8 @@ function OnChangeAllowedDisplays
 
 function OnStats
 {
+	LastStatsMenuTime = Time.GetNowUnixEpoch();
+	
 	local h = "\f[color,default.anchor]";
 	local d = "\f[color,default]";
 	local space = "\_l[@1em]";
@@ -327,7 +329,7 @@ function OnClearMenu
 	m += "\![*]\_a[OnClearObjects,snowmen]Snowmen ({snowmen})\_a\n\n";
 	m += "\![*]\_a[OnClearObjects,all]All ({snowdrifts + snowballs + snowmen})\_a\n\n";
 	
-	
+	m += "\n";
 	m += "\![*]\_a[OnMainMenu]Back\_a  \![*]\_a[OnCloseMainMenu]Done\_a";
 	
 	return m;
@@ -359,5 +361,5 @@ function OnClearObjects
 	{
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1) output += "\p[{i}]\s[-1]";
 	}
-	return "\C" + output + "\![timerraise,50,1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up
+	return "\C" + output + "\![timerraise,100,1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up
 }

@@ -162,6 +162,12 @@ function KeepBalloonOpen
 	else if (BalloonIsOpen()) return "\C";
 }
 
+function UpdateDynamicMenus
+{
+	if (OpenMenu == "__STATS_MENU__") return "\![timerraise,100,1,OnStats]";
+	else if (OpenMenu == "__CLEAR_MENU__") return "\![timerraise,100,1,OnClearMenu]";
+}
+
 function ChooseDisplay
 {
 	local custommonitors = [];
@@ -304,6 +310,7 @@ function OnNotifyDressupInfo
 	local output = "";
 	output += KeepBalloonOpen();
 	output += "\![embed,OnSendStats]";
+	output += UpdateDynamicMenus();
 	return output;
 }
 

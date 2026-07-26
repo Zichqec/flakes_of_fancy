@@ -323,7 +323,6 @@ function OnClearMenu
 	local snowballs = SnowballScopes().length;
 	local snowmen = SnowmanScopes().length;
 	
-	//TODO i might be well advised to remove the numbers off here since otherwise i'll have to do a ton of checks to keep them up to date...
 	m += "\![*]\_a[OnClearObjects,snowdrifts]Snowdrifts ({snowdrifts})\_a\n\n";
 	m += "\![*]\_a[OnClearObjects,snowballs]Snowballs ({snowballs})\_a\n\n";
 	m += "\![*]\_a[OnClearObjects,snowmen]Snowmen ({snowmen})\_a\n\n";

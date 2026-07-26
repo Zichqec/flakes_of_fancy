@@ -113,6 +113,7 @@ function OnTimedTalk
 			else
 			{
 				//If a scope has been sent by the mouse click event
+				Debug.WriteLine("TalkScope: {TalkScope}"); //TODO TalkScope is never unset, therefore when a snowman is manually chosen to talk, that is the ONLY one that will then talk until a hivemind dialogue clears it, with the current setup...
 				if (TalkScope != -1) scope = TalkScope;
 				LastScope = scope;
 				

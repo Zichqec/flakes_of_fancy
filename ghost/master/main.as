@@ -7,6 +7,7 @@
 //TODO should there be a commu event for stats too?
 
 //TODO fix the hivemind numbers
+//Add in the font change at 24 to fix the off by one...
 
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 //Again, had an invisible snowman... p406 had its alpha set to 0 even though i just made all those snowmen without any weird stuff going on. maybe an overlap interaction or something...?

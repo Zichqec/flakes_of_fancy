@@ -85,16 +85,14 @@ function OnBoot
 //NOTE: chain talks don't come through this function............. or at least not if i prompt them
 function OnTimedTalk
 {
-	//TalkScope is used in the talkblocks to be able to call the right scope for chains. Of course, we then need to be able to unset it even in cases where this is called by the TalkTimer...
-	if (!PromptedRandomTalkLatch) TalkScope = -1;
+	local scopes = SnowmanScopes();
+	
+	
+	//If this dialogue was not prompted NOR are we in a chain, clear the TalkScope (TalkScope is used to decide if LastScope is the same scope as before for chain dialogues, or the newly picked random scope for new dialogues)
+	if (!(PromptedRandomTalkLatch || ChainTalkQueue.length > 0)) TalkScope = -1;
 	PromptedRandomTalkLatch = false;
 	
-	local scopes = SnowmanScopes();
-	local scope = Random.Select(scopes);
-	//If a scope has been sent by the mouse click event
-	Debug.WriteLine("TalkScope: {TalkScope}"); //TODO TalkScope is never unset, therefore when a snowman is manually chosen to talk, that is the ONLY one that will then talk until a hivemind dialogue clears it, with the current setup...
-	if (TalkScope != -1) scope = TalkScope;
-	LastScope = scope;
+	
 	
 	if (scopes.length > 0)
 	{
@@ -112,7 +110,6 @@ function OnTimedTalk
 		{
 			if (Hivemind())
 			{
-				TalkScope = -1; //I think??
 				LastScope = -1;
 				
 				dialogue = Reflection.Get("HivemindTalk")();
@@ -120,6 +117,11 @@ function OnTimedTalk
 			}
 			else
 			{
+				local scope = Random.Select(scopes);
+				//If a scope has been sent by the mouse click event
+				if (TalkScope != -1) scope = TalkScope;
+				LastScope = scope;
+				
 				dialogue = Reflection.Get("RandomTalk")(scope);
 				dialogue = dialogue.Replace("\0","\p[{scope}]");
 			}
@@ -131,6 +133,7 @@ function OnTimedTalk
 	{
 		ChainTalkQueue.Clear();
 		TalkScope = -1;
+		LastScope = -1;
 		TalkLatch = false;
 	}
 }

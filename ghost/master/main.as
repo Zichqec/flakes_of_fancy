@@ -268,8 +268,29 @@ function OnMouseDoubleClick
 		local output = "";
 		output += KeepBalloonOpen();
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
+		//Length - 1 will be the amount we want, but this will not have updated until the script runs, so checking for 12 is correct and ensures this doesn't run for lower amounts
+		if (SnowmanScopes().length == 12) output += ExitHivemindState(Shiori.Reference[3]);
 		output += "{DelayedStateUpdate}"; //One has to wonder why I write some function calls one way and others another way... some difference in how I'm thinking about them. Fascinating.
 		output += UpdateDynamicMenus();
+		return output;
+	}
+}
+
+function ExitHivemindState(exclude)
+{
+	local scopes = Pick12Snowmen();
+	
+	//Kind of a redundant check, but you know...
+	if (scopes.length > 0)
+	{
+		local output = "";
+		
+		foreach (local scope in scopes)
+		{
+			if (scope == exclude) continue;
+			output += "\p[{scope}]{HiveExit}";
+		}
+		
 		return output;
 	}
 }
@@ -445,6 +466,7 @@ function OnLockShell
 	}
 }
 
+//TODO ??? for some reason i spotted this in the script log firing every 10 seconds??? maybe something got stuck on???
 function OnSnowflakeCleanup@ActiveCheck
 {
 	FlakeCleanupLatch = false;
@@ -455,7 +477,11 @@ function OnSnowflakeCleanup@ActiveCheck
 		{
 			if (Surfaces["{i + 100}"] != -1) output += "\p[{i + 100}]\s[-1]";
 		}
-		else FlakeCleanupLatch = true; //If there's still an animation going, keep the latch set
+		else
+		{
+			Debug.WriteLine("Flake cleanup stuck on {i} : {i + 100}");
+			FlakeCleanupLatch = true; //If there's still an animation going, keep the latch set
+		}
 	}
 	return output;
 }

@@ -280,7 +280,7 @@ function OnMouseDoubleClick
 	}
 	else if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 500)
 	{
-		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();
+		if (Shiori.Reference[3] == LastScope) ChainTalkQueue.Clear();
 		
 		local output = "";
 		output += KeepBalloonOpen();
@@ -307,7 +307,8 @@ function OnMouseMove, OnMouseWheel
 		}
 		else if (Shiori.Reference[3] >= 400 && Shiori.Reference[3] < 500) //Make snowmen talk. Would another action be better...?
 		{
-			if (Shiori.Reference[3] != LastScope) TalkTimer.RandomTalkQueue.Clear();
+			if (Shiori.Reference[3] != LastScope) ChainTalkQueue.Clear();
+			
 			return OnAITalk(Shiori.Reference[3]);
 		}
 	}

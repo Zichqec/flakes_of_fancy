@@ -351,6 +351,8 @@ function OnClearObjects
 		start = 400;
 	}
 	
+	if (end >= 499) ChainTalkQueue.Clear(); //Clear chain if snowmen are getting cleared
+	
 	local output = "";
 	local time = 0;
 	for (local i = start; i < end + 1; i++)

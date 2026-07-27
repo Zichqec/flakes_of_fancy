@@ -55,7 +55,7 @@ function OnAosoraLoad
 	CheckShellLockLatch = true;
 	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
 	DisplayIndicatorCleanupLatch = true; //As above, so below...
-	PromptedRandomTalkLatch = false;
+	SpecificScopeTalkLatch = false;
 	SnowdriftStageCountLatch = true;
 	CustomDisplayValidCheck();
 	ChainTalkQueue = [];
@@ -80,39 +80,10 @@ function OnBoot
 
 
 //———————————————————— Talk control ————————————————————
-/*
-What a headache this is being...
-
-Normal talk occurs by TalkTimer → random scope
-	Prompted: false
-	Chain talk: no
-Normal talk occurs by mouse interaction → selected scope
-	Prompted: true
-	Chain talk: no
-Normal talk occurs by keypress → random scope
-	Prompted: true
-	Chain talk: no
-
-Chain talk occurs by TalkTimer → previous scope
-	Prompted: false
-	Chain talk: yes
-Chain talk occurs by mouse interaction → previous scope if it is the same as the one used before, otherwise normal talk on selected scope
-	The mouse interaction function simply clears the chain if the selected scope is different from LastScope
-	Prompted: true
-	Chain talk: yes
-Chain talk occurs by keypress → previous scope
-	Prompted: true
-	Chain talk: yes
-*/
-
-//IIRC the below calls this one, and this one does the actual call to randomtalk...
+//The below calls this one, and this one does the actual call to randomtalk...
 function OnTimedTalk
 {
 	local scopes = SnowmanScopes();
-	
-	//If a scope has NOT been sent by the mouse click event and we are NOT in a chain, select a new one at random (it's up here and not in the section for normal talks because otherwise the latch won't be unset)
-	if (!(PromptedRandomTalkLatch || ChainTalkQueue.length > 0)) LastScope = Random.Select(scopes);
-	PromptedRandomTalkLatch = false;
 	
 	if (scopes.length > 0)
 	{
@@ -135,10 +106,15 @@ function OnTimedTalk
 			}
 			else
 			{
+				//If a scope has NOT been sent by the mouse click event, select a new one at random
+				if (!SpecificScopeTalkLatch) LastScope = Random.Select(scopes);
+	
 				dialogue = Reflection.Get("RandomTalk")(LastScope);
 				dialogue = dialogue.Replace("\0","\p[{LastScope}]");
 			}
 		}
+		
+		SpecificScopeTalkLatch = false;
 		LastTalk = dialogue;
 		return LastTalk;
 	}
@@ -151,7 +127,6 @@ function OnTimedTalk
 
 function OnAITalk(scope)
 {
-	PromptedRandomTalkLatch = true; //TODO new issue: prompting for a dialogue with T doesn't get you a random scope when it should...
 	if (!scope.IsNull()) LastScope = scope;
 	LastTalk = TalkTimer.CallRandomTalk();
 	return LastTalk;
@@ -318,6 +293,7 @@ function OnMouseMove, OnMouseWheel
 		else if (Shiori.Reference[3] >= 400 && Shiori.Reference[3] < 500) //Make snowmen talk. Would another action be better...?
 		{
 			if (Shiori.Reference[3] != LastScope) ChainTalkQueue.Clear();
+			SpecificScopeTalkLatch = true;
 			
 			return OnAITalk(Shiori.Reference[3]);
 		}

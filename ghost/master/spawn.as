@@ -262,7 +262,7 @@ function OnSpawnSnowman(p)
 			{
 				output += "{snowman},";
 			}
-			output += "{scope}]";
+			output += "{scope}]"; //TODO if a previous balloon is still open, it stays open and hive dialogue is added to it...
 			
 			ResetBalloonTimeout();
 			if (!ProgrammerArtUnlocked())

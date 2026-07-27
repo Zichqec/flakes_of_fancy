@@ -48,7 +48,6 @@ function OnAosoraLoad
 	TalkTimer.RandomTalkIntervalSeconds = Save.Data.TalkInterval;
 	TalkTimer.RandomTalk = OnTimedTalk;
 	LastScope = -1;
-	TalkScope = -1;
 	TalkEndTime = Time.GetNowUnixEpoch();
 	TalkLatch = false;
 	OpenMenu = "";
@@ -81,18 +80,39 @@ function OnBoot
 
 
 //———————————————————— Talk control ————————————————————
+/*
+What a headache this is being...
+
+Normal talk occurs by TalkTimer → random scope
+	Prompted: false
+	Chain talk: no
+Normal talk occurs by mouse interaction → selected scope
+	Prompted: true
+	Chain talk: no
+Normal talk occurs by keypress → random scope
+	Prompted: true
+	Chain talk: no
+
+Chain talk occurs by TalkTimer → previous scope
+	Prompted: false
+	Chain talk: yes
+Chain talk occurs by mouse interaction → previous scope if it is the same as the one used before, otherwise normal talk on selected scope
+	The mouse interaction function simply clears the chain if the selected scope is different from LastScope
+	Prompted: true
+	Chain talk: yes
+Chain talk occurs by keypress → previous scope
+	Prompted: true
+	Chain talk: yes
+*/
+
 //IIRC the below calls this one, and this one does the actual call to randomtalk...
-//NOTE: chain talks don't come through this function............. or at least not if i prompt them
 function OnTimedTalk
 {
 	local scopes = SnowmanScopes();
 	
-	
-	//If this dialogue was not prompted NOR are we in a chain, clear the TalkScope (TalkScope is used to decide if LastScope is the same scope as before for chain dialogues, or the newly picked random scope for new dialogues)
-	if (!(PromptedRandomTalkLatch || ChainTalkQueue.length > 0)) TalkScope = -1;
+	//If a scope has NOT been sent by the mouse click event and we are NOT in a chain, select a new one at random (it's up here and not in the section for normal talks because otherwise the latch won't be unset)
+	if (!(PromptedRandomTalkLatch || ChainTalkQueue.length > 0)) LastScope = Random.Select(scopes);
 	PromptedRandomTalkLatch = false;
-	
-	
 	
 	if (scopes.length > 0)
 	{
@@ -102,7 +122,7 @@ function OnTimedTalk
 		local dialogue = "";
 		if (ChainTalkQueue.length > 0)
 		{
-			//The scope in this case is set talk-side by TalkScope
+			//The scope in this case is set talk-side by LastScope
 			dialogue = Reflection.Get("{ChainTalkQueue[0]}")();
 			ChainTalkQueue.Remove(0);
 		}
@@ -110,20 +130,13 @@ function OnTimedTalk
 		{
 			if (Hivemind())
 			{
-				LastScope = -1;
-				
 				dialogue = Reflection.Get("HivemindTalk")();
 				dialogue = dialogue.Replace("\0","\_s[{PickAllSnowmen}]");
 			}
 			else
 			{
-				local scope = Random.Select(scopes);
-				//If a scope has been sent by the mouse click event
-				if (TalkScope != -1) scope = TalkScope;
-				LastScope = scope;
-				
-				dialogue = Reflection.Get("RandomTalk")(scope);
-				dialogue = dialogue.Replace("\0","\p[{scope}]");
+				dialogue = Reflection.Get("RandomTalk")(LastScope);
+				dialogue = dialogue.Replace("\0","\p[{LastScope}]");
 			}
 		}
 		LastTalk = dialogue;
@@ -132,17 +145,14 @@ function OnTimedTalk
 	else
 	{
 		ChainTalkQueue.Clear();
-		TalkScope = -1;
-		LastScope = -1;
 		TalkLatch = false;
 	}
 }
 
 function OnAITalk(scope)
 {
-	PromptedRandomTalkLatch = true;
-	if (!scope.IsNull()) TalkScope = scope;
-	else TalkScope = -1;
+	PromptedRandomTalkLatch = true; //TODO new issue: prompting for a dialogue with T doesn't get you a random scope when it should...
+	if (!scope.IsNull()) LastScope = scope;
 	LastTalk = TalkTimer.CallRandomTalk();
 	return LastTalk;
 }
@@ -285,7 +295,7 @@ function OnMouseDoubleClick
 		local output = "";
 		output += KeepBalloonOpen();
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
-		output += "{DelayedStateUpdate}";
+		output += "{DelayedStateUpdate}"; //One has to wonder why I write some function calls one way and others another way... some difference in how I'm thinking about them. Fascinating.
 		output += UpdateDynamicMenus();
 		return output;
 	}

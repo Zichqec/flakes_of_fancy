@@ -127,7 +127,7 @@ function OnThingsThatAreCold
 		
 		if (Hivemind())
 		{
-			return "\_s[{PickAllSnowmen}]{bullet} {responses[0]}\_s";
+			return "\_s[{PickAllSnowmen}]{bullet}{SnowFont} {responses[0]}\_s";
 		}
 		else
 		{
@@ -151,7 +151,7 @@ function OnLoboHowl
 		
 		if (Hivemind())
 		{
-			return "\_s[{PickAllSnowmen}]{howlresponse(Shiori.Reference[0])}\_s";
+			return "\_s[{PickAllSnowmen}]{SnowFont}{howlresponse(Shiori.Reference[0])}\_s";
 		}
 		else
 		{

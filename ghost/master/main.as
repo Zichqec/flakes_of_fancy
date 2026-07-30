@@ -103,7 +103,7 @@ function OnTimedTalk
 			if (Hivemind())
 			{
 				dialogue = Reflection.Get("HivemindTalk")();
-				dialogue = dialogue.Replace("\0","\_s[{PickAllSnowmen}]");
+				dialogue = dialogue.Replace("\0","\_s[{PickAllSnowmen}]{SnowFont}");
 			}
 			else
 			{

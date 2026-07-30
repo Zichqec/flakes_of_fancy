@@ -6,8 +6,10 @@
 //TODO finish documenting the state event and ensure it's all as I want it to be
 //TODO should there be a commu event for stats too?
 
-//TODO fix the hivemind numbers
+//TODO fix the hivemind numbers -- should be fixed now
 //Add in the font change at 24 to fix the off by one...
+//TODO add dialogues for going into/out of perfect hive? might just be a regular hivemind dialogue...
+//TODO do we want to obscure the backlog view? i kinda think not because it also means obscuring the voice synthesis and stuff...
 
 //TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
 //Again, had an invisible snowman... p406 had its alpha set to 0 even though i just made all those snowmen without any weird stuff going on. maybe an overlap interaction or something...?
@@ -15,6 +17,10 @@
 
 //TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
 //Do we want an exit-hivemind dialogue??? lol
+
+//TODO keep an eye for the flake cleanup problem
+
+//TODO clicking snow amounts in the menu keeps breaking the balloon again, thought i solved this
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData

@@ -3,24 +3,30 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
+//Communication stuff to finish:
 //TODO finish documenting the state event and ensure it's all as I want it to be
 //TODO should there be a commu event for stats too?
 
-//TODO fix the hivemind numbers -- should be fixed now
-//Add in the font change at 24 to fix the off by one...
-//TODO add dialogues for going into/out of perfect hive? might just be a regular hivemind dialogue...
-//TODO do we want to obscure the backlog view? i kinda think not because it also means obscuring the voice synthesis and stuff...
 
-//TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
-//Again, had an invisible snowman... p406 had its alpha set to 0 even though i just made all those snowmen without any weird stuff going on. maybe an overlap interaction or something...?
-//I will need something to deal with this. Ugh...
-
+//Hivemind stuff to finish:
 //TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
 //Do we want an exit-hivemind dialogue??? lol
+//TODO add dialogues for going into/out of perfect hive? might just be a regular hivemind dialogue...
+//Add in the font change at 24 to fix the off by one... | this looks like it's correct already...?
+//TODO fix the hivemind numbers -- should be fixed now
 
-//TODO keep an eye for the flake cleanup problem
 
-//TODO clicking snow amounts in the menu keeps breaking the balloon again, thought i solved this
+//One off bugs to solve:
+//TODO breaking the balloon in the display config gets rid of the extra balloons that mode uses
+
+
+//Things that are unsolved but may just be because I'm using debug mode to do weird stuff:
+//- Sometimes it gets stuck in a loop of trying to clean up snowflakes (this is probably an SSP issue I think)
+//- Sometimes snowmen spawn invisible or become invisible? Maybe after Ctrl Shift F12?
+	//TODO somehow... I had an invisible snowman at one point? Maybe because I was reloading and stuff, but that's real odd, keep an eye out for that... I wonder if I should try to do surface restore, but agh. It wouldn't work while snowing...
+	//Again, had an invisible snowman... p406 had its alpha set to 0 even though i just made all those snowmen without any weird stuff going on. maybe an overlap interaction or something...?
+	//I will need something to deal with this. Ugh...
+
 
 //———————————————————— Boot ————————————————————
 function OnAosoraDefaultSaveData
@@ -475,7 +481,9 @@ function OnLockShell
 	}
 }
 
-//TODO ??? for some reason i spotted this in the script log firing every 10 seconds??? maybe something got stuck on???
+//??? for some reason i spotted this in the script log firing every 10 seconds??? maybe something got stuck on???
+//It might be an issue on SSP's end, sometimes one or two characters get stuck claiming to be in an animation, even though the animation has ended. Just a normal flake falling animation. If I can figure out what causes this I could report it...
+//Changing shells cleared it
 function OnSnowflakeCleanup@ActiveCheck
 {
 	FlakeCleanupLatch = false;
@@ -488,7 +496,8 @@ function OnSnowflakeCleanup@ActiveCheck
 		}
 		else
 		{
-			Debug.WriteLine("Flake cleanup stuck on {i} : {i + 100}");
+			Debug.WriteLine("Flake cleanup stuck on {i} : {i + 100} | {Shiori.Reference[i]}");
+			output += "\![ Flake cleanup stuck on {i} : {i + 100} | {Shiori.Reference[i]} ]";
 			FlakeCleanupLatch = true; //If there's still an animation going, keep the latch set
 		}
 	}

@@ -12,8 +12,6 @@
 //TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
 //Do we want an exit-hivemind dialogue??? lol
 //TODO add dialogues for going into/out of perfect hive? might just be a regular hivemind dialogue...
-//Add in the font change at 24 to fix the off by one... | this looks like it's correct already...?
-//TODO fix the hivemind numbers -- should be fixed now
 
 
 //One off bugs to solve:

@@ -222,29 +222,11 @@ function b4
 	else return "\b[2]";
 }
 
-//I'm a little unsure if the numbers here are right. Probably they're fine???
-//TODO the numbers here are NOT right and they're breaking my brain
-//12 needs to be 1/12 chance
-//13 2/12
-//14 3/12
-//15 4/12
-//16 5/12
-//17 6/12
-//18 7/12
-//19 8/12
-//20 9/12
-//21 10/12
-//22 11/12
-//23 needs to be 11/12 chance
-//24 needs to be 12/12 chance
-//I see why it's not fitting... maybe 12 & 13 should be the same?
+//The hope is that at 12 snowmen it's a 1/12 chance, at 23 snowmen it's a 12/12 chance, and then at 24 snowmen is when you get the font change
 function Hivemind
 {
 	local snowmen = SnowmanScopes().length; //1-24
 	local rand = Random.GetIndex(0,12); //0-11
-	Debug.WriteLine("snowmen: {snowmen}");
-	Debug.WriteLine("snowmen - 12: {snowmen - 12}");
-	Debug.WriteLine("rand: {rand}");
 	if (snowmen >= 12 && rand <= snowmen - 11) return true;
 	else return false;
 }

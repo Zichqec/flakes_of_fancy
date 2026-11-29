@@ -3,6 +3,9 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
+//- Sometimes BUT NOT ALWAYS clicking a snow amount in the menu will make it disappear, perhaps just perfect timing of a tag being sent that interrupts...
+
+
 //Communication stuff to finish:
 //TODO finish documenting the state event and ensure it's all as I want it to be
 //TODO should there be a commu event for stats too?

@@ -6,6 +6,7 @@
 //Communication stuff to finish:
 //TODO finish documenting the state event and ensure it's all as I want it to be
 //TODO should there be a commu event for stats too?
+//I need to decide about if the snow drift stage count should be 1 indexed or not
 
 
 //Hivemind stuff to finish:

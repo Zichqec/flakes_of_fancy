@@ -10,12 +10,8 @@
 
 //Hivemind stuff to finish:
 //TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
-//Do we want an exit-hivemind dialogue??? lol
 //TODO add dialogues for going into/out of perfect hive? might just be a regular hivemind dialogue...
-
-
-//One off bugs to solve:
-//TODO breaking the balloon in the display config gets rid of the extra balloons that mode uses
+//It may be a good idea to shorten the exiting hivemind dialogue lol, cuz it kinda gets in the way if you're tearing down a bunch of them
 
 
 //Things that are unsolved but may just be because I'm using debug mode to do weird stuff:
@@ -220,7 +216,8 @@ function OnKeyPress
 //It's a little janky, but since the main menu uses anchors instead of choices, this avoids having it be really touchy and closing if you miss clicking a choice...
 function OnBalloonBreak, OnBalloonClose
 {
-	if (Shiori.Reference[0].Contains("\![{OpenMenu}]")) return "\C\![set,autoscroll,disable]\![{OpenMenu}] \c[char,1]";
+	if (Shiori.Reference[0].Contains("\![__DISPLAY_MENU__]")) return "\C\![raise,OnDisplaySettings]"; //This exception is here because otherwise the additional balloons close out
+	else if (Shiori.Reference[0].Contains("\![{OpenMenu}]")) return "\C\![set,autoscroll,disable]\![{OpenMenu}] \c[char,1]";
 	else if (Shiori.Reference[0].Contains("\![__CHOICES__]")) return "\C\![set,autoscroll,disable]\p[{LastScope}]\![__CHOICES__] \c[char,1]";
 }
 

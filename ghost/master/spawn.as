@@ -255,7 +255,7 @@ function OnSpawnSnowman(p)
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
 		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]"; //"\p[{p[0]}]\s[-1]\p[{p[1]}]\s[-1]\p[{p[2]}]\s[-1]"; //← this solves the timing issue but introduces a flicker...
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
-		if (snowmancount == 12)
+		if (snowmancount == 12 || snowmancount >= 24)
 		{
 			output += "\_s[";
 			foreach (local snowman in SnowmanScopes())
@@ -265,12 +265,26 @@ function OnSpawnSnowman(p)
 			output += "{scope}]"; //TODO if a previous balloon is still open, it stays open and hive dialogue is added to it...
 			
 			ResetBalloonTimeout();
-			if (!ProgrammerArtUnlocked())
+			if (snowmancount == 12)
 			{
-				output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
-				output += ShellUnlockTalk();
+				if (!ProgrammerArtUnlocked())
+				{
+					output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
+					output += ShellUnlockTalk();
+				}
+				else output += HivemindTalk();
 			}
-			else output += HivemindTalk();
+			else //Must be 24 or above
+			{
+				local finalform = "";
+				for (local i = 0; i < snowmancount - 23; i++)
+				{
+					if (finalform != "") finalform += " ";
+					finalform += "FINAL";
+				}
+				
+				output += "{SnowFont('override')}BEHOLD OUR {finalform} FORM";
+			}
 			
 			output += "\_s";
 		}

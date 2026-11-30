@@ -4,17 +4,14 @@
 //look at hydrate... so clean...
 
 //- Sometimes BUT NOT ALWAYS clicking a snow amount in the menu will make it disappear, perhaps just perfect timing of a tag being sent that interrupts...
-
+//- Spectre talked and broke the menu, and then the menu came back up after (while snowing)
 
 //Communication stuff to finish:
 //TODO finish documenting the state event and ensure it's all as I want it to be
-//TODO should there be a commu event for stats too?
 //I need to decide about if the snow drift stage count should be 1 indexed or not
 
 
 //Hivemind stuff to finish:
-//TODO do we want to do anything about the fact you can make 12 snowmen, then destroy one and make another to prompt another hivemind dialogue, and repeat as much as you like? or is that just funny
-//TODO add dialogues for going into/out of perfect hive? might just be a regular hivemind dialogue...
 //It may be a good idea to shorten the exiting hivemind dialogue lol, cuz it kinda gets in the way if you're tearing down a bunch of them
 
 

@@ -235,14 +235,14 @@ function Hivemind
 //Used for commu stuff
 function Pick12Snowmen(limit)
 {
-	local num = 12;
-	if (limit.IsNumber() && limit > 0) num = limit; //If it's a number then it's de facto not null, right? this feels sketchy lol
+	local max = 12;
+	if (limit.IsNumber() && limit > 0) max = limit; //If it's a number then it's de facto not null, right? this feels sketchy lol
+	
 	local allscopes = SnowmanScopes();
 	local scopes = [];
-	for (local i = 0; i < limit; i++)
+	for (local i = 0; i < max; i++)
 	{
 		if (allscopes.length <= 0) break;
-		
 		local rand = Random.GetIndex(0,allscopes.length);
 		scopes.Add(allscopes[rand]);
 		allscopes.Remove(rand);

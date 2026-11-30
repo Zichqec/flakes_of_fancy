@@ -3,11 +3,12 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
+//- TODO write shell documentation for how you can make your own and the specifics to consider for this ghost
+
 //- Sometimes BUT NOT ALWAYS clicking a snow amount in the menu will make it disappear, perhaps just perfect timing of a tag being sent that interrupts...
 //- Spectre talked and broke the menu, and then the menu came back up after (while snowing). I was not able to replicate this later on command.
 
 //Communication stuff to finish:
-//TODO finish documenting the state event and ensure it's all as I want it to be
 //I need to decide about if the snow drift stage count should be 1 indexed or not
 
 

@@ -1,20 +1,29 @@
 //Communication event:
 /*
 OnFlakesOfFancyStateNotify
-OnFlakesOfFancySnowStatus
 
-Sent at various points (TODO complete this and document them all)
+Sent at the follow times to all open ghosts:
 
-Reference0 - How hard it's snowing. A number from 0-4, with 0 being no snowfall and 4 being maximum snowfall.
+- When Flakes of Fancy boots or closes
+- When another ghost is booted
+- When another ghost changes
+- At the top of every hour
+- When the shell is changed
+- When the snow rate is changed
+- Whenever a snowdrift spawns, becomes deeper, or is destroyed
+- When a snowball is made or destroyed
+- When a snowman is made or destroyed
+
+
+Reference information:
+
+Reference0 - How much it's snowing. A number from 0-4, with 0 being no snowfall and 4 being maximum snowfall.
 Reference1 - The name of the current shell.
 Reference2 - How many snowdrifts are present.
 Reference3 - How many snowballs are present.
 Reference4 - How many snowmen are present.
 Reference5 - The maximum snowdrift depth on this shell. This is a 1-indexed count, it is a count of the number of possible stages. Shells with 1 stage have snowdrifts that do not pile up. //TODO does this make sense to do...?? maybe 0-indexed is better...
 Reference6 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest size snowdrift. Only snowdrifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snowdrifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snowdrift variants within the same shell *should* have the same maximum depth.
-
-Save.Data.SnowflakesCaught -- Put this somewhere?
-I would like for it to send the max snowdrift depth... but how can I guarantee it? Hmm
 */
 
 //!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!

@@ -11,10 +11,6 @@
 //I need to decide about if the snow drift stage count should be 1 indexed or not
 
 
-//Hivemind stuff to finish:
-//It may be a good idea to shorten the exiting hivemind dialogue lol, cuz it kinda gets in the way if you're tearing down a bunch of them
-
-
 //Things that are unsolved but may just be because I'm using debug mode to do weird stuff:
 //- Sometimes it gets stuck in a loop of trying to clean up snowflakes (this is probably an SSP issue I think)
 //- Sometimes snowmen spawn invisible or become invisible? Maybe after Ctrl Shift F12?
@@ -295,7 +291,6 @@ function ExitHivemindState(exclude)
 	if (scopes.length > 0)
 	{
 		local output = "";
-		output += "\![ -{scopes.length}- ]";
 		
 		foreach (local scope in scopes)
 		{

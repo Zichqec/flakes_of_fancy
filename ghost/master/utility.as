@@ -233,11 +233,13 @@ function Hivemind
 
 //Randomize the order of the scopes, select no more than 12
 //Used for commu stuff
-function Pick12Snowmen
+function Pick12Snowmen(limit)
 {
+	local num = 12;
+	if (limit.IsNumber() && limit > 0) num = limit; //If it's a number then it's de facto not null, right? this feels sketchy lol
 	local allscopes = SnowmanScopes();
 	local scopes = [];
-	for (local i = 0; i < 12; i++)
+	for (local i = 0; i < limit; i++)
 	{
 		if (allscopes.length <= 0) break;
 		

@@ -292,17 +292,18 @@ function OnMouseDoubleClick
 
 function ExitHivemindState(exclude)
 {
-	local scopes = Pick12Snowmen();
+	local scopes = Pick12Snowmen(Random.GetIndex(3,6));
 	
 	//Kind of a redundant check, but you know...
 	if (scopes.length > 0)
 	{
 		local output = "";
+		output += "\![ -{scopes.length}- ]";
 		
 		foreach (local scope in scopes)
 		{
 			if (scope == exclude) continue;
-			output += "\p[{scope}]{HiveExit}";
+			output += "\p[{scope}]\c{HiveExit}";
 		}
 		
 		return output;

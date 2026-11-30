@@ -4,7 +4,7 @@
 //look at hydrate... so clean...
 
 //- Sometimes BUT NOT ALWAYS clicking a snow amount in the menu will make it disappear, perhaps just perfect timing of a tag being sent that interrupts...
-//- Spectre talked and broke the menu, and then the menu came back up after (while snowing)
+//- Spectre talked and broke the menu, and then the menu came back up after (while snowing). I was not able to replicate this later on command.
 
 //Communication stuff to finish:
 //TODO finish documenting the state event and ensure it's all as I want it to be

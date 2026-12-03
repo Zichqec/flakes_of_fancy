@@ -22,7 +22,7 @@ Reference1 - The name of the current shell.
 Reference2 - How many snowdrifts are present.
 Reference3 - How many snowballs are present.
 Reference4 - How many snowmen are present.
-Reference5 - The maximum snowdrift depth on this shell. This is a 1-indexed count, it is a count of the number of possible stages. Shells with 1 stage have snowdrifts that do not pile up. //TODO does this make sense to do...?? maybe 0-indexed is better...
+Reference5 - The maximum snowdrift depth on this shell. This is a 1-indexed count, it is a count of the number of possible stages. Shells with 1 stage have snowdrifts that do not pile up. This number minus 1 is the number of the deepest snowdrifts.
 Reference6 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest size snowdrift. Only snowdrifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snowdrifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snowdrift variants within the same shell *should* have the same maximum depth.
 */
 

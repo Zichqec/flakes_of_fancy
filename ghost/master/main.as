@@ -8,9 +8,6 @@
 //- Sometimes BUT NOT ALWAYS clicking a snow amount in the menu will make it disappear, perhaps just perfect timing of a tag being sent that interrupts...
 //- Spectre talked and broke the menu, and then the menu came back up after (while snowing). I was not able to replicate this later on command.
 
-//Communication stuff to finish:
-//I need to decide about if the snow drift stage count should be 1 indexed or not
-
 
 //Things that are unsolved but may just be because I'm using debug mode to do weird stuff:
 //- Sometimes it gets stuck in a loop of trying to clean up snowflakes (this is probably an SSP issue I think)
@@ -28,7 +25,7 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowdriftRateModifier = 1;
 	Save.Data.TalkInterval = 300;
 	Save.Data.SnowdriftHeight = {};
-	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere) //TODO maybe I should make this -1 instead??????
+	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
 	Save.Data.AllowedDisplays = "All";
 	Save.Data.CustomDisplays = [1];
 	Save.Data.SakuraDisplay = 0;

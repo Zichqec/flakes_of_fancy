@@ -103,6 +103,13 @@ function howmanyinahivemind
 	]);
 }
 
+function youvemadeahivemind
+{
+	return Random.Select([
+		"Uhh... how many of us are here now?",
+	]);
+}
+
 function notface
 {
 	return Random.Select([

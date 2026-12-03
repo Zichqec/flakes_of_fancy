@@ -99,7 +99,8 @@ talk RandomTalk(p)
 {
 	\b[2]How many snowmen do you need before they form an all-powerful hivemind?
 	
-	{howmanyinahivemind}
+	>youvemadeahivemind : HivemindActive()
+	>howmanyinahivemind
 }
 
 talk RandomTalk(p)

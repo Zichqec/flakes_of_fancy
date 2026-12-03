@@ -227,7 +227,14 @@ function Hivemind
 {
 	local snowmen = SnowmanScopes().length; //1-24
 	local rand = Random.GetIndex(0,12); //0-11
-	if (snowmen >= 12 && rand <= snowmen - 11) return true;
+	if (HivemindActive() && rand <= snowmen - 11) return true;
+	else return false;
+}
+
+function HivemindActive
+{
+	local snowmen = SnowmanScopes().length;
+	if (snowmen >= 12) return true;
 	else return false;
 }
 

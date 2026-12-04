@@ -288,6 +288,7 @@ function ExitHivemindState(exclude)
 	//Kind of a redundant check, but you know...
 	if (scopes.length > 0)
 	{
+		ResetBalloonTimeout();
 		local output = "";
 		
 		foreach (local scope in scopes)

@@ -271,10 +271,10 @@ function OnMouseDoubleClick
 		if (Shiori.Reference[3] == LastScope) ChainTalkQueue.Clear();
 		
 		local output = "";
-		output += KeepBalloonOpen();
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
 		//Length - 1 will be the amount we want, but this will not have updated until the script runs, so checking for 12 is correct and ensures this doesn't run for lower amounts
 		if (SnowmanScopes().length == 12) output += ExitHivemindState(Shiori.Reference[3]);
+		else output = KeepBalloonOpen() + output; //If we have this like normal it makes the hivemind break dialogues be weird
 		output += "{DelayedStateUpdate}"; //One has to wonder why I write some function calls one way and others another way... some difference in how I'm thinking about them. Fascinating.
 		output += UpdateDynamicMenus();
 		return output;
@@ -293,7 +293,7 @@ function ExitHivemindState(exclude)
 		foreach (local scope in scopes)
 		{
 			if (scope == exclude) continue;
-			output += "\p[{scope}]\c{HiveExit}";
+			output += "\p[{scope}]{HiveExit}";
 		}
 		
 		return output;

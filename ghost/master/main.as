@@ -12,7 +12,7 @@ Known bugs that I haven't been able to fix because they're fiddly (or possibly S
 
 - Sometimes, but not always, changing the snowfall amount in the menu will make the menu disappear. It is very likely due to snowflakes cutting off the menu when the timing is just right.
 - When Spectre talks through this ghost, it breaks the menu, and then sometimes (but not always) the menu will come back up (if it is snowing).
-- Sometimes snowmen are invisible when they spawn. This may be because I'm spawning them via input box, which I should not do. I should make a real debug menu. It also seemed like they may have become invisible after hitting Ctrl-Shift-F12, but I doubt it. (Surface restore can't be used to fix invisible snowmen because it would get cut off by snowflakes. Maybe some solution can be found?)
+- Sometimes snowmen are invisible when they spawn. This may be because I'm spawning them via input box, which I should not do. It also seemed like they may have become invisible after hitting Ctrl-Shift-F12, but I doubt it. (Surface restore can't be used to fix invisible snowmen because it would get cut off by snowflakes. Maybe some solution can be found?)
 - Sometimes it gets stuck in a loop of trying to clean up snowflakes that are not detected as having finished their aniamtions. This is almost certainly an SSP-side issue, but I can't figure out how to replicate it on command, it just happens randomly.
 */
 
@@ -397,7 +397,7 @@ function OnSecondChange
 		if (currenttime - TalkEndTime < 15 || OpenMenu != "") output = KeepBalloonOpen();
 		
 		//Snowdrifts
-		//TODO this should work but probably needs rebalancing lol
+		//This works but maybe could use rebalancing?
 		local basetime = 300; //Going with 5 minutes if you have it set to the slowest snow speed
 		local drifttime = basetime * Save.Data.SnowdriftRateModifier;
 		if (currenttime - LastDriftTime >= (drifttime / Save.Data.SnowAmount).Floor() && cantalk)

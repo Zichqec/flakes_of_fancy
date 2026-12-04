@@ -122,7 +122,7 @@ function OnMainMenu(state)
 	if (IsDebugMode)
 	{
 		m += "\n\n";
-		m += "——— Debug ———\n";
+		m += "— Debug —\n";
 		m += "Snowmen: {SnowmanScopes().length} (Hive {HivemindActive})\n";
 		m += "\![*]\_a[OnDebug@SpawnSnowman,1]Spawn 1 snowman\_a\n";
 		m += "\![*]\_a[OnDebug@SpawnSnowman,12]Spawn 12 snowmen\_a";

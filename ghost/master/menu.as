@@ -389,10 +389,10 @@ function OnDebug@SpawnSnowman
 		if (scopes.length >= amt) break;
 	}
 	
-	local output = "";
+	local output = "\C\![lock,balloonrepaint]\c";
 	foreach (scope in scopes)
 	{
 		output += "\p[{scope}]\s[4]";
 	}
-	return output;
+	return output + "\![timerraise,100,1,OnMainMenu]";
 }

@@ -2,7 +2,7 @@
 /*
 OnFlakesOfFancyStateNotify
 
-Sent at the follow times to all open ghosts:
+Sent at the following times to all open ghosts:
 
 - When Flakes of Fancy boots or closes
 - When another ghost is booted
@@ -10,23 +10,22 @@ Sent at the follow times to all open ghosts:
 - At the top of every hour
 - When the shell is changed
 - When the snow rate is changed
-- Whenever a snowdrift spawns, becomes deeper, or is destroyed
+- When a snowdrift spawns, becomes deeper, or is destroyed
 - When a snowball is made or destroyed
 - When a snowman is made or destroyed
 
 
-Reference information:
+References:
 
 Reference0 - How much it's snowing. A number from 0-4, with 0 being no snowfall and 4 being maximum snowfall.
 Reference1 - The name of the current shell.
 Reference2 - How many snowdrifts are present.
 Reference3 - How many snowballs are present.
 Reference4 - How many snowmen are present.
-Reference5 - The maximum snowdrift depth on this shell. This is a 1-indexed count, it is a count of the number of possible stages. Shells with 1 stage have snowdrifts that do not pile up. This number minus 1 is the number of the deepest snowdrifts.
-Reference6 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest size snowdrift. Only snowdrifts which are present will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on their position in the array which scope is being used). Note that how deep snowdrifts can get depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts. All snowdrift variants within the same shell *should* have the same maximum depth.
+Reference5 - The maximum depth of snowdrifts on the current shell. This is a count of the total number of snowdrift stages, and starts from 1. Shells with 1 stage have snowdrifts that are static. This number minus 1 is the number of the deepest snowdrifts. If this number is 0, there is an error with the shell, or the data has not been gathered yet.
+Reference6 - How deep each snowdrift is. This is an array of integers, where 0 is the smallest amount of snow, and larger numbers indicate more and more snow. Only snowdrifts which currently exist will be listed here, and they are not listed in any particular order (i.e. you cannot tell based on the array position which scope the value corresponds to). Note that how deep snowdrifts can become depends on the shell. The master shell ranges from 0-2, but other shells may have higher amounts, up to 99.
 */
 
-//!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!
 function OnSendStats
 {
 	ShellChangeStatsLatch = false;
@@ -65,17 +64,6 @@ function OnSendStats
 	output += "]";
 	return output;
 }
-
-/*
-User stats event
-
-OnFlakesOfFancyUserStats?
-OnFlakesOfFancySavedStats
-
-I'm wary of this event because we can potentially add a bunch more stats and then this becomes a mess...
-and it feels like it would be obnoxiously sent out a lot... like a lot a lot
-
-*/
 
 //The above event is sent by more than the events listed below, but the ones listed here are exclusively used for the purposes of sending this event
 

@@ -419,3 +419,8 @@ function OnNotifyBalloonInfo
 {
 	CurrentBalloon = Shiori.Reference[0];
 }
+
+function enable_debug
+{
+	IsDebugMode = Shiori.Reference[0].ToNumber();
+}

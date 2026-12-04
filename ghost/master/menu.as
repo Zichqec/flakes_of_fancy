@@ -119,6 +119,15 @@ function OnMainMenu(state)
 	}
 	m += "\![*]\_a[OnCloseMainMenu]Done\_a";
 	
+	if (IsDebugMode)
+	{
+		m += "\n\n";
+		m += "——— Debug ———\n";
+		m += "Snowmen: {SnowmanScopes().length} (Hive {HivemindActive})\n";
+		m += "\![*]\_a[OnDebug@SpawnSnowman,1]Spawn 1 snowman\_a\n";
+		m += "\![*]\_a[OnDebug@SpawnSnowman,12]Spawn 12 snowmen\_a";
+	}
+	
 	return m;
 }
 
@@ -364,4 +373,26 @@ function OnClearObjects
 		}
 	}
 	return "\C\_l[-10000]\q[,SnowflakeBlocker]" + output + "\![timerraise,{time},1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up, hidden menu choice to prevent snowflakes from interrupting
+}
+
+function OnDebug@SpawnSnowman
+{
+	local amt = Shiori.Reference[0];
+	if (amt.IsNull() || amt <= 0) amt = 1;
+	local scopes = [];
+	for (local i = 400; i < 500; i++)
+	{
+		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
+		{
+			scopes.Add(i);
+		}
+		if (scopes.length >= amt) break;
+	}
+	
+	local output = "";
+	foreach (scope in scopes)
+	{
+		output += "\p[{scope}]\s[4]";
+	}
+	return output;
 }

@@ -1,5 +1,5 @@
 —————————— Shell documentation ——————————
-Making a shell for Flakes of Fancy is very welcome! I set the code up to try and be flexible and support a variety of options for shells, but there are some things that must be done in a specific way, so please pay careful attention to them. It's recommended to copy the master shell (Blue Frost) or my downloadable alternate shell Pixel Flakes ( https://ukagaka.zichqec.com/shell/pixel_flakes ) to use as reference.
+Making a shell for Flakes of Fancy is very welcome! I set the code up to try and be flexible and support a variety of options for shells, but there are some things that must be done in a specific way, so please pay careful attention to them. It's recommended to copy the code of the master shell (Blue Frost) or of my downloadable alternate shell Pixel Flakes ( https://ukagaka.zichqec.com/shell/pixel_flakes ) to use as reference.
 
 
 —————————— Quick reference ——————————
@@ -10,17 +10,14 @@ Shells must have:
 - At least one snowball
 - At least one snowman
 
-
 Shells may optionally have:
 - Additional variants for each type of item (except the menu)
 - Snowdrifts that build up over time, with space for up to 100 stages
-
 
 Shells should not have:
 - Dressups (except for the snowdrift stages)
 - Great horizontal movement for snowflakes (such as attempting to create wind effects)
 - Extremely long snowflake animations that take more than ~15 seconds to complete
-
 
 Surfaces used for each item:
 - 0: Menu object
@@ -31,7 +28,7 @@ Surfaces used for each item:
 
 
 —————————— Creating variants ——————————
-Each type of item (except the menu) may have an arbitrary number of variants. These variants should NOT be set up as dressups, they should be created as animations with the interval never, and be called with a runonce animation that chooses a random variant to display. (Dressups are not used because they make the ghost run much more slowly, and require hundreds of definitions.)
+Each type of item (except the menu) may have any number of variants. These variants should NOT be set up as dressups, they should be created as animations with the interval never, and be called with a runonce animation that chooses a random variant to display. (Dressups are not used because they make the ghost run much more slowly, and require hundreds of definitions.)
 
 For example, a snowball with 2 variants could look like this:
 
@@ -56,28 +53,32 @@ surface3
 —————————— Snowflake animations ——————————
 Snowflakes are placed at random X positions on the screen when they spawn, and are bound to the bottom. They are expected to fall from the top to the bottom, then fade out. The animation MUST end and not play continuously in a loop. Only one animation should be used at a time, as other animations may prevent the ghost from removing snowflakes when they have finished falling.
 
-Snowflakes can be drawn as small images that are then moved from the top to the bottom by changing the coordinates in the animation definition. They can have as many frames of animation as you like while falling (i.e. animations of the flakes spinning or tumbling as they descend).
+Snowflakes can be drawn as small images that are then moved from the top to the bottom by changing the coordinates in the animation definition. They can have as many frames of animation as you like while falling (for animations of the flakes spinning or tumbling as they descend).
 
 It is recommended to add a randomized delay value at the start of the snowflake animation. This will prevent multiple flakes from appearing at exactly the same time and falling in sync, which would feel unnatural.
 
-It is recommended to make snowflakes fade in at the start of their animation by defining alpha values on each frame. This accomodates taller screens, and also people who scale the ghost down to a smaller size. You can also use this same alpha to make the snowflake fade away when it has finished falling.
+It is recommended to make snowflakes fade in at the start of their animation by defining alpha values on each pattern. This accomodates taller screens, and also people who scale the ghost down to a smaller size. You can also use this same alpha to make the snowflake fade away when it has finished falling.
 
 Snowflakes should NOT have great horizontal movement (e.g. to try and create a wind effect), I experimented with this and it creates a ton of lag and consumes large amounts of CPU. Some horizontal wiggle is permissible, but not traveling across the screen.
 
 Snowflake animations should be no longer than ~15 seconds. The ghost can only have 100 snowflakes on screen at once, and if that amount is reached, new snowflakes will not fall until old ones have finished falling. When run on the highest snowfall setting, several snowflakes spawn each second.
 
+Snowflakes can start falling from any Y value that you like, although bear in mind that they should not take overly long to fall to the bottom. Also mind that while users with taller displays will benefit from flakes falling from a higher point, additional height will cause users with shorter displays to have to wait longer for snowflakes to appear.
+
+It's recommended to make snowflakes fall from at least a height higher than -1200, to accomodate most typical displays. (My reference for this is my 1920*1080 desktop displays, and 1920*1200 laptop display.) Since it is ideal for snowflakes to fade in before the user sees them, the height should be adjusted accordingly to attempt to keep the fade in off screen.
+
 Snowflake variants may have animations of different lengths, there is no need to make them match.
 
 
 —————————— Snowdrift stages ——————————
-Snowdrifts can pile up over time and have more and more snow. This is purely a visual effect and serves no practical purpose.
+Snowdrifts can pile up over time and have more and more snow. This is purely a visual effect, although other ghosts will be notified of how deep the snowdrifts are and can react to this if the developer desires.
 
 Snowdrifts may have up to 100 stages. All shells MUST have at least stage 0, even if no buildup is desired.
 
-Each snowdrift variant MUST have the same number of stages defined. If one snowdrift has 5 stages, then all snowdrifts must have 5 stages.
+All snowdrift variants MUST have the same number of stages defined. If one snowdrift has 5 stages, then all snowdrifts must have 5 stages.
 If snowdrifts with different numbers of stages are desired, it is possible to make some stages be visual duplicates of each other (e.g. stage 3 could have the same image as stage 2, etc.). This is not recommended because it may be confusing for users.
 
-All snowdrift stages MUST be defined for ALL characters in the 200-299 range.
+All snowdrift stages MUST be defined for ALL characters in the 200-299 range. Since dressups are handled per-character, and each snowdrift is its own character on screen, each one must have access to the same dressups.
 
 Snowdrift stages must follow a particular naming scheme. The category name must be "Snowdrift stage", and each part name should be an integer, starting with 0 for the stage with the least amount of snow, and counting up from there. So stage 0 has a small amount of snow, stage 1 has more snow than that, and stage 2 has even more than that, etc. Leading 0s should not be used.
 
@@ -92,7 +93,7 @@ char200.bindgroup20001.name,Snowdrift stage,1
 char200.bindgroup20002.name,Snowdrift stage,2
 char200.bindgroup20003.name,Snowdrift stage,3
 
-This should be copied for char200 through char299. It is recommended use column editing, macros, or some other form of automation for this. (Feel free to copy from the master shell or Pixel flakes.
+This should be copied for char200 through char299. It is recommended to use column editing, macros, or some other form of automation for this. (Feel free to copy these definitions from the master shell or Pixel flakes).
 
 It is recommended to hide the dressup menu for all characters in the 200-299 range, to prevent the user from manually changing the snowdrift stage.
 
@@ -100,4 +101,6 @@ It is recommended to hide the dressup menu for all characters in the 200-299 ran
 —————————— Other tips / warnings ——————————
 Snowballs are the only item that is not bound to the bottom. They are freely moveable to allow the user to stack them up to create snowmen. When drawing them, keep this in mind.
 
-You can use the setting point.basepos.y to make items sit slightly lower than the taskbar, allowing for an effect where it looks like the snow is piled on top of the taskbar and overlapping the information on it. Keep in mind that the taskbar will move to the front if clicked.
+You can use the setting point.basepos.y to make items sit slightly lower than the taskbar, allowing for an effect where it looks like the snow is piled on top of the taskbar and spilling over the sides. Keep in mind that the taskbar will move to the front if clicked. (Clicking the ghost will bring it back to the front.)
+
+If you try to do anything fancy beyond what the master shell or Pixel flakes do, it would be a good idea to set the ghost to the Blizzard setting, open task manager, and keep an eye on your CPU usage. You should compare it to the master shell or Pixel flakes and see if there is a notable difference in CPU usage when using your shell. This ghost is very prone to consuming lots of CPU, so please be mindful if you try anything outside of what has been specified here.

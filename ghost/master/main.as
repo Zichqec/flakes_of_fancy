@@ -3,8 +3,6 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//- TODO write shell documentation for how you can make your own and the specifics to consider for this ghost
-
 //TODO when the stats event is done I want KEEP FROZEN to respond to it
 
 /*

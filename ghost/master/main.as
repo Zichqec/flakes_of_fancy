@@ -5,13 +5,16 @@
 
 //TODO when the stats event is done I want KEEP FROZEN to respond to it
 
+//TODO investigate whether I can keep OnHourTimeSignal or need to replace it. It seems to be getting suppressed by snow sometimes?? which is not good. And also it might be causing the bug where the main menu disappears after selecting something... possibly other stuff as well
+
 /*
 Known bugs that I haven't been able to fix because they're fiddly (or possibly SSP-side issues):
 
-- Sometimes, but not always, changing the snowfall amount in the menu will make the menu disappear. It is very likely due to snowflakes cutting off the menu when the timing is just right.
+- Sometimes, but not always, changing the snowfall amount in the menu will make the menu disappear. It is very likely due to snowflakes cutting off the menu when the timing is just right. | This might be caused by OnHourTimeSignal??
 - When Spectre talks through this ghost, it breaks the menu, and then sometimes (but not always) the menu will come back up (if it is snowing).
 - Sometimes snowmen are invisible when they spawn. This may be because I'm spawning them via input box, which I should not do. It also seemed like they may have become invisible after hitting Ctrl-Shift-F12, but I doubt it. (Surface restore can't be used to fix invisible snowmen because it would get cut off by snowflakes. Maybe some solution can be found?)
 - Sometimes it gets stuck in a loop of trying to clean up snowflakes that are not detected as having finished their aniamtions. This is almost certainly an SSP-side issue, but I can't figure out how to replicate it on command, it just happens randomly.
+- Sometimes, but not always, the clear snow menu doesn't update its numbers after clearing snow. Even when I clicked the buttons multiple times. Once I reloaded the ghost, it seemed to work fine?
 */
 
 

@@ -5,6 +5,8 @@
 
 //- TODO write shell documentation for how you can make your own and the specifics to consider for this ghost
 
+//TODO when the stats event is done I want KEEP FROZEN to respond to it
+
 /*
 Known bugs that I haven't been able to fix because they're fiddly (or possibly SSP-side issues):
 

@@ -85,7 +85,6 @@ function OnClose
 
 
 //This is received from KEEP FROZEN and is just for funsies
-//TODO when the stats event is done I want KEEP FROZEN to respond to it
 function OnThingsThatAreCold
 {
 	local meltphase = Shiori.Reference[0].ToNumber();

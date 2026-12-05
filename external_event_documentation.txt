@@ -10,7 +10,7 @@ It is sent at the following times:
 - When Flakes of Fancy boots or closes
 - When another ghost is booted
 - When another ghost changes
-- At the top of every hour
+- At the top of every hour (approximate, the exact time of notification may vary)
 - When the shell is changed
 - When the snow rate is changed
 - When a snowdrift spawns, becomes deeper, or is destroyed

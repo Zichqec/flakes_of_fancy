@@ -7,7 +7,7 @@ Sent at the following times to all open ghosts:
 - When Flakes of Fancy boots or closes
 - When another ghost is booted
 - When another ghost changes
-- At the top of every hour
+- At the top of every hour (approximate, the exact time of notification may vary)
 - When the shell is changed
 - When the snow rate is changed
 - When a snowdrift spawns, becomes deeper, or is destroyed
@@ -29,6 +29,7 @@ Reference6 - How deep each snowdrift is. This is an array of integers, where 0 i
 function OnSendStats
 {
 	ShellChangeStatsLatch = false;
+	SendHourStatsLatch = false;
 	
 	local snowlevel = 0;
 	local snowamounts = SnowAmounts();
@@ -73,9 +74,10 @@ function OnOtherGhostBooted, OnOtherGhostChanged, OnGhostCallComplete //OnGhostC
 	return "\![embed,OnSendStats]";
 }
 
-function OnHourTimeSignal
+//function OnHourTimeSignal //← This is no good because it gets suppressed and we really don't want this to be delayed that long anyway
+function OnMinuteChange
 {
-	return "\![embed,OnSendStats]";
+	if (Time.GetNowMinute() == 0) SendHourStatsLatch = true;
 }
 
 function OnClose

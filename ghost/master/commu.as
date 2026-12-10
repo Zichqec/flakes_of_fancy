@@ -59,8 +59,8 @@ function OnSendStats
 	output += `,{Sanitize(shellname)}`;
 	output += `,{SnowdriftScopes().length}`;
 	output += `,{SnowballScopes().length}`;
-	output += `,{Save.Data.SnowdriftStageCount}`;
 	output += `,{SnowmanScopes().length}`;
+	output += `,{Save.Data.SnowdriftStageCount}`;
 	output += `,"{driftheights}"`;
 	output += "]";
 	return output;

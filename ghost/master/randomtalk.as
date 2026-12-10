@@ -642,3 +642,31 @@ talk HivemindActivate
 {
 	WE ARE LIKE A MELTY CHEESE SANDWICH BUT IN OUR BRAINS
 }
+
+function HiveExit
+{
+	return Random.Select([
+		"Connection lost!",
+		"Where did everyone go!?",
+		"I'm alone again!",
+		"Eek!",
+		"Who turned the lights out!?",
+		"Where is everyone!?",
+		"Where am I!?",
+		"Who are you!?",
+		"What's going on!?",
+		"Ahhhh!",
+		"Is it over?",
+		"Aw, I was just getting comfy!",
+		"Aiiee!",
+		"I scream, you scream, we all scream for--\w4 oh, is it over?",
+		"Already?",
+		"Phew, thank you!",
+		"No!!",
+		"My snow brethren!!",
+		"You can't stop us forever!",
+		"Just you wait, we'll be back!",
+		"Echo! Echo? ... No echo.",
+		"Party's over, go home!!",
+	]);
+}

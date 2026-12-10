@@ -395,7 +395,8 @@ talk HivemindTalk
 
 talk HivemindTalk
 {
-	FREEZE\w8 THE\w8 EARTH! FREEZE\w8 THE\w8 EARTH!
+	FREEZE\w8 THE\w8 EARTH!
+	FREEZE\w8 THE\w8 EARTH!
 }
 
 talk HivemindTalk

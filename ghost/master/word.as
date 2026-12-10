@@ -67,8 +67,18 @@ function asurfer
 		"a baker",
 		"a cake decorator",
 		"a park ranger",
-		"the owner of a hot tub company",
+		"the owner of a {hottub} company",
 		"an ophthalmologist",
+	});
+}
+
+function hottub
+{
+	return Random.Select([
+		"hot tub",
+		"charcoal",
+		"lighter fluid",
+		"match",
 	});
 }
 

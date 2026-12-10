@@ -69,7 +69,7 @@ function asurfer
 		"a park ranger",
 		"the owner of a {hottub} company",
 		"an ophthalmologist",
-	});
+	]);
 }
 
 function hottub
@@ -79,7 +79,7 @@ function hottub
 		"charcoal",
 		"lighter fluid",
 		"match",
-	});
+	]);
 }
 
 function barn

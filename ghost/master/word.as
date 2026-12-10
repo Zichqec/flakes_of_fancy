@@ -29,6 +29,18 @@ function afork
 	]);
 }
 
+function anapple
+{
+	return Random.Select([
+		"an apple",
+		"a banana",
+		"a bag of chips",
+		"a pocket owl",
+		"an ice cream sandwich",
+		"a couch",
+	]);
+}
+
 function asnowburger
 {
 	return Random.Select([
@@ -36,6 +48,45 @@ function asnowburger
 		"snowflakes and milk",
 		"canned soup",
 		"snac 'n sneese",
+	]);
+}
+
+function asurfer
+{
+	return Random.Select([
+		"a surfer",
+		"a pilot",
+		"a geologist",
+		"a factory worker",
+		"a painter",
+		"a gardener",
+		"a firefighter",
+		"a farmer",
+		"a forester",
+		"a chef",
+		"a baker",
+		"a cake decorator",
+		"a park ranger",
+		"the owner of a hot tub company",
+		"an ophthalmologist",
+	});
+}
+
+function barn
+{
+	return Random.Select([
+		"barn",
+		"house",
+		"apartment building",
+		"convenience store",
+		"dog house",
+		"electricity substation",
+		"supermarket",
+		"gazebo",
+		"pavillion",
+		"garage",
+		"restaurant",
+		"laundromat",
 	]);
 }
 
@@ -54,6 +105,24 @@ function carrots
 		"mittens",
 		"lumps of coal",
 		"icicles",
+	]);
+}
+
+function cat
+{
+	return Random.Select([
+		"cat",
+		"fox",
+		"bear",
+		"raccoon",
+		"tiger",
+		"werewolf",
+		"yeti",
+		"rabbit",
+		"hawk",
+		"mouse",
+		"moose",
+		"deer",
 	]);
 }
 
@@ -78,6 +147,45 @@ function cats
 		"charcuterie boards",
 		"pine trees",
 		"hotdogs",
+	]);
+}
+
+function dealwithsalt
+{
+	return Random.Select([
+		"HOW TO DEAL WITH SALTED ROADS",
+		"WHAT IS SNOW MADE OF, ANYWAY?",
+		"WHAT TO DO IF YOU FEEL WARM",
+		"ARE HEXAGONS TRULY THE MOST OPTIMAL SHAPE?",
+		"WHAT TO DO IF YOUR {nosegoes} MISSING",
+		"SNOWBALL CRAFTING 101",
+		"PROPER SNOWBRICK DIMENSIONS",
+		"SOUP AND HOW TO EAT IT",
+		"DOES OUR ALLIANCE WITH THE ICE CUBES WARRANT RENEGOTIATION AT THIS TIME?",
+		"THE RISKS OF SLEDDING",
+		"HOW TALL IS TOO TALL",
+		"CIRCLES OR OVALS, WHICH IS BEST?",
+		"OPTIMAL ROLLING TECHNIQUE",
+		"WHERE DO CLOUDS COME FROM?",
+		"THE PROS AND CONS OF AVALANCHES",
+		"WHEN TO WORRY ABOUT THE CRITTER IN YOUR SNOW",
+		"ARE {worms} THE IDEAL PET?",
+		"WHAT'S FOR LUNCH?",
+		"PROPER ETIQUETTE IN THE SHARED SNOWBRAIN SPACE",
+	]);
+}
+
+function eyes
+{
+	return Random.Select([
+		"eyes",
+		"eye",
+		"arm",
+		"nose",
+		"mouth",
+		"snowflakes",
+		"toes",
+		"bones",
 	]);
 }
 
@@ -107,6 +215,28 @@ function youvemadeahivemind
 {
 	return Random.Select([
 		"Uhh... how many of us are here now?",
+	]);
+}
+
+function nosegoes
+{
+	return Random.Select([
+		"nose goes",
+		"eye goes",
+		"eyes go",
+		"mouth goes",
+		"arms go",
+	]);
+}
+
+function noses
+{
+	return Random.Select([
+		"noses",
+		"arms",
+		"toes",
+		"eyes",
+		"teeth",
 	]);
 }
 
@@ -206,6 +336,17 @@ function thebeach
 	]);
 }
 
+function toesarethese
+{
+	return Random.Select([
+		"arms are these",
+		"toes are these",
+		"nose is this",
+		"eyes are these",
+		"eye is this",
+	]);
+}
+
 function vegetable
 {
 	return Random.Select([
@@ -239,6 +380,37 @@ function thingsthatarecold
 		"The ocean",
 		"Unused firewood",
 		"Worms",
+		"A hiveless mind",
+		"Hail",
+		"The fridge",
+		"Air conditioning",
+		"Blizzards",
+		"My eyes",
+		"My arms",
+		"Snowstorms",
+		"The day that snowkind finally rules over the world",
+		"Canned corn",
+		"Not having any snowfriends",
+		"Beans",
+		"Running out of snow before you finish your snowman",
+		"Snowshoes",
+		"Ice skating",
+		"Sledding",
+		"Skiing",
+		"Snowboarding",
+		"Frozen marshmallows",
+		"Hotless cocoa",
+		"Getting snowed out of a cloud",
+		"Falling down hundreds of feet through the atmosphere",
+		"Frozen pie",
+		"Slush",
+		"Making snow cones",
+		"Sitting out all night without a jacket",
+		"Losing your scarf",
+		"Stick fingers without mittens",
+		"Eating a whole can of soup alone and not saving any for your snowfriends",
+		"Leaf stuck in your snowbody",
+		"The bugs in your snowbrain",
 	]);
 }
 
@@ -253,6 +425,20 @@ function howlresponse(type)
 			"I HAVE FROSTBITE!",
 			"I HAVE HYPOTHERMIA AND NOBODY IS HELPING!",
 			"IT'S SO BRIGHT OUT BUT MY EYES CAN'T CLOSE!",
+			"I DON'T KNOW WHERE I END AND THE GROUND BEGINS!",
+			"MY TOES ARE SO COLD THEY'VE GONE NUUUUMB!",
+			"WHO MADE ME!",
+			"I'VE NEVER ACTUALLY TASTED SOOOOUP!",
+			"NOBODY EVER SHARES SNACKS WITH MEEEE!",
+			"I HAVE A BUG IN MY EAAAAR!",
+			"NOBODY WANTS TO DANCE WITH MEEEEE!",
+			"ALL MY TEETH ARE ICICLES!",
+			"MY WHOLE LIFE HAS BEEN SPENT IN THE COOOOLD!",
+			"I'M SURROUNDED BY SNOW BUT STILL FEEL ALOOOONE!",
+			"I DON'T KNOW MY OWN NAAAME!",
+			"I HAVE BRAINFREEEEEEZE!",
+			"I DON'T HAVE ANY BOOONES!",
+			"I THINK I HAVE A COOOOOLD!",
 		];
 	}
 	else if (type == "sad")
@@ -267,6 +453,18 @@ function howlresponse(type)
 			"TAKE ME BACK, CLOUD MOTHER!",
 			"I CAN'T GET A JOB!",
 			"I'LL NEVER HAVE {adoctorappointment().ToUpper()}!",
+			"I WANT TO FALL WITH THE OTHER SNOWFLAKES AGAIN!",
+			"I'M NOT MEANT FOR THE SEAAA!",
+			"I TRIED TO DRINK HOT CHOCOLATE AND IT TURNED INTO COLD CHOCOLAAATE!",
+			"ALL MY SOUP TURNS INTO POPSICLES!",
+			"I CAN'T WALK TO THE WIG STOOORE!",
+			"I WANTED TO BE {asurfer} WHEN I GREW UP AND NOW LOOK AT MEEEE!",
+			"I MISS BEING IN THE SKYYYYY!",
+			"MY FRIENDS HAVE WORMS AND I DOOOOON'T!",
+			"I'LL NEVER HAVE HAAAAIR!",
+			"I CAN'T GROW MY OWN FINGERNAILS!",
+			"I WISH I HAD MORE SNOOOOW!",
+			"I WISH I WAS {taller}!",
 		];
 	}
 	else if (type == "hopeful")
@@ -278,6 +476,15 @@ function howlresponse(type)
 			"A THAW IS COMING SOON!",
 			"WINTER WON'T LAST FOREVER!",
 			"THE CLOUDS ARE CLEARING UP!",
+			"I GOT A PLANE TICKET TO THE EQUATOR!",
+			"THE POOLS WILL BE OPEN SOON, WE CAN GO FOR A SWIM!",
+			"I JUST BOUGHT A NEW HAIR DRYER!",
+			"WE'VE GOT ALL THESE STICKS, WE CAN BUILD A CAMPFIRE AND SING SONGS!",
+			"THE LAKE IS THAWING, WE CAN GO FISHING SOON!",
+			"I WANNA JUMP ON A TRAMPOLINE!",
+			"I'M GONNA TRY A HEATED BLANKET LATER!",
+			"GUESS WHO GOT A SPACE HEATER! IT'S MEEE!!",
+			"MY HOROSCOPE SAID I'LL HAVE WARM MUSHY FEELINGS LATEEER!",
 		];
 	}
 	else if (type == "strange")
@@ -299,6 +506,11 @@ function howlresponse(type)
 			"GET OUT THE BOOMBOX AND LET'S SING!",
 			"THAT CLOUD LOOKS LIKE {cloudlookslike().ToUpper()}!",
 			"WHO ELSE IS HUNGRY FOR {asnowburger().ToUpper()}!",
+			"SLIDING THROUGH A DRIVE-THRU, KNOCK KNOCK GIMMIE A BURGER!",
+			"IT'S A GREAT DAY FOR CLOUD WATCHING!",
+			"LET'S GO FOR A DRIVE IN THE CONVERTIBLE!",
+			"DING DONG THE DING IS DONGED!",
+			"LOOK OUT WORLD, I'M GONNA BE ON THE GREENSCREEN!",
 		];
 	}
 	else if (type == "vulgar")
@@ -360,6 +572,20 @@ function NeedlePoked
 		"My snowflakes!",
 		"Aah!",
 		"Eek!",
+		"Yeowch!",
+		"Bird attack!!",
+		"Why I oughta!!",
+		"Yikes!",
+		"Needle in a snowstack!",
+		"Leave my {eyes} alone!",
+		"Ough all my snowblood is leaking out",
+		"Hey!",
+		"I'm under attack!",
+		"Clouds curse you!",
+		"Lightning!?",
+		"Agony!",
+		"Pain!",
+		"Suffering!",
 	]);
 }
 
@@ -390,6 +616,34 @@ function mp3player
 	]);
 }
 
+function worlddomination
+{
+	return Random.Select([
+		"world domination",
+		"infinite snacks",
+		"an ice age",
+		"a hot cup of cocoa by the fireplace",
+		"a thousand more snowsiblings",
+		"our daily snow dance",
+		"warmup exercises",
+		"naptime",
+	]);
+}
+
+function worms
+{
+	return Random.Select([
+		"worms",
+		"twigs",
+		"soup cans",
+		"marshmallows",
+		"moles",
+		"ants",
+		"mice",
+		"baby carrots",
+	]);
+}
+
 function HiveExit
 {
 	return Random.Select([
@@ -413,5 +667,7 @@ function HiveExit
 		"My snow brethren!!",
 		"You can't stop us forever!",
 		"Just you wait, we'll be back!",
+		"Echo! Echo? ... No echo.",
+		"Party's over, go home!!",
 	]);
 }

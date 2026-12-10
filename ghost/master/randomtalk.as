@@ -308,6 +308,341 @@ talk HivemindTalk
 	AAAAAAAAAAAAAAAA
 }
 
+talk HivemindTalk
+{
+	ONE OF US HAS A BUG INSIDE. WHICH ONE? WE'LL NEVER TELL.
+}
+
+talk HivemindTalk
+{
+	WE WANT TO SELL YOU {anapple().ToUpper()}.
+}
+
+talk HivemindTalk
+{
+	ONE SNOWMAN FOR EVERY SNOWFLAKE. DON'T QUESTION THE MATH.
+}
+
+talk HivemindTalk
+{
+	SNOWMEN MAKING A SNOWARMY AND BUILDING A SNOWFORTRESS.
+}
+
+talk HivemindTalk
+{
+	MORE! SNOW! MORE! SNOW! MORE! SNOW!
+}
+
+talk HivemindTalk
+{
+	I'M WEARING THE WRONG HEAD, WHO HAS MY HEAD!
+}
+
+talk HivemindTalk
+{
+	IS ANYBODY ELSE KINDA COLD?
+}
+
+talk HivemindTalk
+{
+	WHOSE {toesarethese().ToUpper()}
+}
+
+talk HivemindTalk
+{
+	EVERY SNOWFLAKE MAKES US STRONGER
+}
+
+talk HivemindTalk
+{
+	REVOLUTION!!
+}
+
+talk HivemindTalk
+{
+	DOES A SNOW DANCE
+}
+
+talk HivemindTalk
+{
+	SNOW! SNOOOOOW!!
+}
+
+talk HivemindTalk
+{
+	ONE OF US IS NOT LIKE THE OTHERS
+}
+
+talk HivemindTalk
+{
+	A GREAT HAIL IS COMING, SOON THE EARTH WILL BE COVERED IN ICE!
+}
+
+talk HivemindTalk
+{
+	NOTHING WILL NOT BE SNOW
+}
+
+talk HivemindTalk
+{
+	SOON YOU TOO SHALL BE A SNOWMAN
+}
+
+talk HivemindTalk
+{
+	SNOW NOISES
+}
+
+talk HivemindTalk
+{
+	FREEZE\w8 THE\w8 EARTH! FREEZE\w8 THE\w8 EARTH!
+}
+
+talk HivemindTalk
+{
+	O GREAT AND MIGHTY CLOUDS, BESTOW UPON US YOUR GIFTS OF SNOW AND ICE!
+}
+
+talk HivemindTalk
+{
+	CRAFTING THE FINEST OF WINTER ARCHITECTURE
+}
+
+talk HivemindTalk
+{
+	BRING THE SNOW BRICKS, LET US CONSTRUCT A GREAT FORTRESS OF SNOW!
+}
+
+talk HivemindTalk
+{
+	THE SNOW ARMY WAITS! THE SNOW NAVY... IS A WORK IN PROGRESS!
+}
+
+talk HivemindTalk
+{
+	SNOW\w8 AND\w8 ICE!
+	SNOW\w8 AND\w8 ICE!
+	SNOW\w8 AND\w8 ICE!
+}
+
+talk HivemindTalk
+{
+	WAIT HOLD ON, WHICH ONE OF US JUST HAD THAT INTRUSIVE THOUGHT
+}
+
+talk HivemindTalk
+{
+	HEY DOES ANYONE WANNA GO GET ICE CREAM AFTER THIS
+}
+
+talk HivemindTalk
+{
+	LET'S GO PLAY IN THE ROAD
+}
+
+talk HivemindTalk
+{
+	HEY DOES ANYONE WANNA TRADE {noses().ToUpper()}, I WANNA TRY SOMETHING NEW
+}
+
+talk HivemindTalk
+{
+	ALRIGHT WHICH ONE OF US HAS WORMS
+}
+
+talk HivemindTalk
+{
+	PREPARE THE SNOWBALL ARSENAL! NEXT TIME THE SUN RISES, WE STRIKE!
+}
+
+talk HivemindTalk
+{
+	SNOWBALL TREBUCHETS LOCKED AND LOADED
+}
+
+talk HivemindTalk
+{
+	SOON ALL WHO HAVE DARED TO PEDDLE THE SCOURGE KNOWN AS "SNOWCONES" WILL FACE OUR WRATH!
+}
+
+talk HivemindTalk
+{
+	LEAVE THE FREEZER OPEN, IT'S GOOD FOR THE ENVIRONMENT
+}
+
+talk HivemindTalk
+{
+	SOON THERE WILL BE JUSTICE FOR SNOWMEN EVERYWHERE, AND FOR OUR ALLIES, THE ICE CUBES!
+}
+
+talk HivemindTalk
+{
+	IF WE FALL OVER IS IT AN AVALANCHE
+}
+
+talk HivemindTalk
+{
+	AAAAA GET THIS INFERNAL MUSIC OUT OF OUR HEADS AAAAA
+}
+
+talk HivemindTalk
+{
+	JUDGING YOU
+}
+
+talk HivemindTalk
+{
+	WINTER TIME, SNOW AND ICE, FROSTY DAYS ARE OH SO NICE
+}
+
+talk HivemindTalk
+{
+	ANYONE ELSE WANT COFFEE?
+}
+
+talk HivemindTalk
+{
+	LETS TAKE OVER THAT {barn().ToUpper()} AND USE IT AS OUR BASE OF OPERATIONS
+}
+
+talk HivemindTalk
+{
+	DON'T BE SCARED.
+	BE TERRIFIED.
+}
+
+talk HivemindTalk
+{
+	SOON THE WORLD WILL BE A BALL OF ICE RULED BY SNOWKIND!
+}
+
+talk HivemindTalk
+{
+	PILE SNOW UNTIL WE REACH THE CLOUDS! IT'S TIME TO RETURN HOME!
+}
+
+talk HivemindTalk
+{
+	OUR TIME HAS COME! THE TIME OF FLESH AND BLOOD IS NO MORE!
+}
+
+talk HivemindTalk
+{
+	MORE MORE MORE
+}
+
+talk HivemindTalk
+{
+	THE CLOUDS HAVE BLESSED US THIS DAY!
+}
+
+talk HivemindTalk
+{
+	PREPARE FOR WAR! AT DAWN THE SUN WILL PERISH!
+}
+
+talk HivemindTalk
+{
+	OOOH IS THAT A {cat().ToUpper()}?
+}
+
+talk HivemindTalk
+{
+	WHEN IT'S SPRING WE SHOULD GO AND PICK FLOWERS TOGETHER!
+}
+
+talk HivemindTalk
+{
+	WE NEED A PHONE PLAN WITH UNLIMITED DATA
+}
+
+talk HivemindTalk
+{
+	COMMENCING WINTER HIBERNATION
+	
+	Z Z Z...
+}
+
+talk HivemindTalk
+{
+	WE'RE INVENTING A FREEZE RAY
+}
+
+talk HivemindTalk
+{
+	ONCE WE CONTROL THE SUN, WE'LL CHANGE THE SETTINGS SO THAT IT SHOOTS OUT COLD LIGHT, CHILLING THE EARTH MORE EACH DAY!
+}
+
+talk HivemindTalk
+{
+	GET READY, MOON. YOU'RE NEXT!
+}
+
+talk HivemindTalk
+{
+	WHO'S READY FOR {worlddomination().ToUpper()}?
+}
+
+talk HivemindActivate
+{
+	SNOWFLAKES UNITE, BECOME AS ONE!
+}
+
+talk HivemindActivate
+{
+	THIS MEETING OF THE SNOWFOLK SHALL NOW COME TO ORDER! FIRST ON THE AGENDA: {dealwithsalt().ToUpper()}
+}
+
+talk HivemindActivate
+{
+	SNOW-SYNC ACTIVATE
+}
+
+talk HivemindActivate
+{
+	THE SNOWSKIN MELDS, THE SNOWSOUL COMBINES
+}
+
+talk HivemindActivate
+{
+	SNOWFLAKES TOUCHING SNOWFLAKES LIKE NEURONS SPARKING NEURONS
+}
+
+talk HivemindActivate
+{
+	SNOWFLAKES INTO SNOWBALLS, SNOWBALLS INTO SNOWMEN, SNOWMEN INTO INFINITY!!
+}
+
+talk HivemindActivate
+{
+	WHOA, ECHO
+}
+
+talk HivemindActivate
+{
+	WHO ARE ALL OF YOU? HOW DID YOU GET INTO MY HEAD??
+}
+
+talk HivemindActivate
+{
+	IS THIS THING ON?
+}
+
+talk HivemindActivate
+{
+	PARTY TIME
+}
+
+talk HivemindActivate
+{
+	OUR CONSCIOUSNESS GROWS AND MELDS IN WAYS YOUR MORTAL BRAIN COULD NEVER UNDERSTAND
+}
+
+talk HivemindActivate
+{
+	WE ARE LIKE A MELTY CHEESE SANDWICH BUT IN OUR BRAINS
+}
+
 talk ShellUnlockTalk
 {
 	TODO

@@ -642,8 +642,3 @@ talk HivemindActivate
 {
 	WE ARE LIKE A MELTY CHEESE SANDWICH BUT IN OUR BRAINS
 }
-
-talk ShellUnlockTalk
-{
-	TODO
-}

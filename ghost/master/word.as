@@ -225,6 +225,10 @@ function youvemadeahivemind
 {
 	return Random.Select([
 		"Uhh... how many of us are here now?",
+		"A thousand! Get to work!",
+		"12 and 12 and 12 again!",
+		"More is always better! We have work to do!",
+		"Don't ask questions, just build!",
 	]);
 }
 
@@ -443,5 +447,41 @@ function worms
 		"ants",
 		"mice",
 		"baby carrots",
+	]);
+}
+
+function pluto
+{
+	return Random.Select([
+		"Pluto",
+		"Ganymede",
+		"Titan",
+		"Europa",
+		"Triton",
+	]);
+}
+
+function tall
+{
+	return Random.Select([
+		"tall",
+		"old",
+		"smart",
+		"crowded",
+		"lonely",
+		"dense",
+	]);
+}
+
+function nails
+{
+	return Random.Select([
+		"nails",
+		"hair",
+		"eyelashes",
+		"lips",
+		"ears",
+		"leg hair",
+		"teeth",
 	]);
 }

@@ -24,6 +24,14 @@ function Sanitize(arg)
 	return '"' + arg.Replace('"','""') + '"';
 }
 
+function nexthour
+{
+	local hour = Time.GetNowHour() % 12;
+	hour += 1; //No need to change it from 0 because it will never *be* 0 due to this operation
+	if (hour > 12) hour = 1;
+	return hour;
+}
+
 
 //———————————————————— Formatting shortcuts (fixed output, mostly) ————————————————————
 function ColorAnchorAsChoice

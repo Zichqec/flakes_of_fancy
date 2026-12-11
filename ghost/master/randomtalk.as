@@ -303,6 +303,58 @@ talk RandomTalk(p)
 	If you talk to me about something that isn't on that list, I will scream.
 }
 
+talk RandomTalk(p)
+{
+	Who decided you could build snowmen anyway. What are your qualifications, am I up to code!?
+}
+
+talk RandomTalk(p)
+{
+	I want more friends. GET TO WORK!
+}
+
+talk RandomTalk(p)
+{
+	Teach me how to make snowmen. I'm going to become unstoppable.
+}
+
+talk RandomTalk(p)
+{
+	I don't want to hear all that crunch crunch! Snow stomps!
+}
+
+talk RandomTalk(p)
+{
+	One day snowmen will rule this planet, just like we rule {pluto}
+}
+
+talk RandomTalk(p)
+{
+	I'm thinking, how many snowman do we need to stack to reach the moon?
+}
+
+talk RandomTalk(p)
+{
+	How {tall} can a snowman become before it collapses?
+}
+
+talk RandomTalk(p)
+{
+	AAA BLOOD! THERE'S BLOOD ON THE GROUND!! 
+
+	Oh, wait, that's just snow.
+}
+
+talk RandomTalk(p)
+{
+	Get me some {nails}, I want to go to the salon later.
+}
+
+talk RandomTalk(p)
+{
+	I've got a train to catch at {nexthour}:30. DON'T LET ME FORGET!
+}
+
 talk HivemindTalk
 {
 	AAAAAAAAAAAAAAAA

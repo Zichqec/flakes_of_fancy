@@ -491,11 +491,11 @@ talk RandomTalk(p)
 
 talk RandomTalk(p)
 {
-	What does music sound like? Right now I'm kinda imagining it something like this:
+	\b[2]What does music sound like? Right now I'm kinda imagining it something like this:
 
 	AAaAaAaaAaaaAaAAAaAAAAaaAaAaAA\_q{ColorAnchorAsChoice}{Choices}{ResetBalloonTimeout}
 	
-	\_a[OnMusicGood,{p}]\![*] Yeah, that's about right\_a\n[half]
+	\_a[OnMusicGood,{p}]\![*] Yeah,\![dummy] that's about right\_a\n[half]
 	\_a[OnMusicBad,{p}]\![*] That's completely wrong\_a\n[half]
 	\_a[OnMusicSometimes,{p}]\![*] Sometimes it sounds like that\_a\n[half]
 }

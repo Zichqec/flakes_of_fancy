@@ -355,6 +355,171 @@ talk RandomTalk(p)
 	I've got a train to catch at {nexthour}:30. DON'T LET ME FORGET!
 }
 
+talk RandomTalk(p)
+{
+	Meow
+}
+
+talk RandomTalk(p)
+{
+	If fish swim and birds fly, what do snowmen do?
+	
+	{Capitalize(skateboard)}
+}
+
+talk RandomTalk(p)
+{
+	Collecting stamps so I can mail myself to the North Pole.
+}
+
+talk RandomTalk(p)
+{
+	Winter is the BEST time of year. Spring? Summer? Who's even SEEN those? Not me!
+}
+
+talk RandomTalk(p)
+{
+	Hey go get a blender, I want to make a {snowmango} smoothie.
+}
+
+talk RandomTalk(p)
+{
+	I heard about this wretched invention called a \f[italic,1]snow plow\f[italic,default]. Horrifying!
+}
+
+talk RandomTalk(p)
+{
+	%{ ChainTalkQueue = ["Chain_PetStore1", "Chain_PetStore2", "Chain_PetStore3"]; }
+	Problem: I want a pet
+	Solution: Go to the pet store
+}
+
+talk Chain_PetStore1
+{
+	{Chain}\b[0]Problem: I don't know where the pet store is
+	Solution: Hitchhike
+}
+
+talk Chain_PetStore2
+{
+	{Chain}\b[0]Problem: I don't have thumbs
+	Solution: Make a sign
+}
+
+talk Chain_PetStore3
+{
+	{Chain}\b[0]Problem: I need markers
+	Solution: Go to the marker store
+}
+
+talk RandomTalk(p)
+{
+	You should try being colder. It's good for your complexion.
+}
+
+talk RandomTalk(p)
+{
+	I'm going to ride every rollercoaster in the world.
+}
+
+talk RandomTalk(p)
+{
+	It's so hot that I can barely see your breath!
+}
+
+talk RandomTalk(p)
+{
+	Bring me a carrot, we need to fix your disgrace of a nose.
+}
+
+talk RandomTalk(p)
+{
+	An extra piece of coal would make me feel rather dapper. Get on that.
+}
+
+talk RandomTalk(p)
+{
+	I've got fun plans for tomorrow. {Capitalize(iceskating)}.
+	
+	Yeah, I bet you wish you were invited.
+}
+
+talk RandomTalk(p)
+{
+	I've decided that I want to be {grandpa} Snowman now.
+}
+
+talk RandomTalk(p)
+{
+	Casting a ritual to gain power from dark, unknown forces.
+}
+
+talk RandomTalk(p)
+{
+	I do NOT want to HEAR about the WEATHER! Of course it's snowing! Why wouldn't it be snowing! Can't you see that I'm here!?
+}
+
+talk RandomTalk(p)
+{
+	KICKING YOU, PUNCHING YOU, KICKING YOU, BITING YOU
+
+	Hey did that hurt, did you feel that??\_q{ColorAnchorAsChoice}{Choices}{ResetBalloonTimeout}
+	
+	\_a[OnFeelThatYes,{p}]\![*] Yes\_a\n[half]
+	\_a[OnFeelThatNo,{p}]\![*] No\_a\n[half]
+}
+
+talk OnFeelThatYes
+{
+	\p[{Shiori.Reference[0]}]\b[0]Whoa! Beating you up with the power of words! I knew I would be great at bullying.{ResetBalloonTimeout}
+}
+
+talk OnFeelThatNo
+{
+	\p[{Shiori.Reference[0]}]\b[0]What!? But I said it so loud! No fair!{ResetBalloonTimeout}
+}
+
+talk RandomTalk(p)
+{
+	Where does my unmatched intellect come from? {Capitalize(hexagons)}, of course.
+}
+
+talk RandomTalk(p)
+{
+	I think you should draw a face in the snow and see if that makes a snowflat instead of a snowman.
+}
+
+talk RandomTalk(p)
+{
+	What does music sound like? Right now I'm kinda imagining it something like this:
+
+	AAaAaAaaAaaaAaAAAaAAAAaaAaAaAA\_q{ColorAnchorAsChoice}{Choices}{ResetBalloonTimeout}
+	
+	\_a[OnMusicGood,{p}]\![*] Yeah, that's about right\_a\n[half]
+	\_a[OnMusicBad,{p}]\![*] That's completely wrong\_a\n[half]
+	\_a[OnMusicSometimes,{p}]\![*] Sometimes it sounds like that\_a\n[half]
+}
+
+talk OnMusicGood
+{
+	\p[{Shiori.Reference[0]}]\b[0]Nice, I'm a natural at this. Keep an eye out for my first album!{ResetBalloonTimeout}
+}
+
+talk OnMusicBad
+{
+	\p[{Shiori.Reference[0]}]\b[0]\f[height,+8]AAaAaAaaAaaaAaAAAaAAAAaaAaAaAA\f[height,default]{ResetBalloonTimeout}
+}
+
+talk OnMusicSometimes
+{
+	\p[{Shiori.Reference[0]}]\b[0]\f[italic,1]Sometimes??\f[italic,default] When?? In the mornings or evenings or what??{ResetBalloonTimeout}
+}
+
+talk RandomTalk(p)
+{
+	You should come watch television with me sometime! The neighbor always keeps their curtains open.
+}
+
 talk HivemindTalk
 {
 	AAAAAAAAAAAAAAAA

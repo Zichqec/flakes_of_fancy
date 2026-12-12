@@ -485,3 +485,81 @@ function nails
 		"teeth",
 	]);
 }
+
+function skateboard
+{
+	return Random.Select([
+		"skateboard",
+		"melt",
+		"stand here, I guess",
+		"plot the sun's demise",
+		"wish they had better friends",
+		"freeze",
+		"chill",
+		"nothing, they're perfect as they are",
+		"roll",
+		"sparkle",
+		"glitter",
+		"philosophize",
+	]);
+}
+
+function skateboard
+{
+	return Random.Select([
+		"snow mango",
+		"frost berry",
+		"snonana",
+		"freezer crust",
+		"snowball",
+	]);
+}
+
+function iceskating
+{
+	return Random.Select([
+		"ice skating",
+		"skiing",
+		"snowboarding",
+		"tubing",
+		"sledding",
+		"bird watching",
+		"winter scuba diving",
+		"ice fishing",
+		"tickets to see \f[italic,1]The Freezees\f[italic,default]",
+		"a trip to the aquarium",
+		"grocery shopping",
+		"car shopping",
+		"a job interview",
+		"taking the bar exam",
+		"jury duty",
+	]);
+}
+
+function grandpa
+{
+	return Random.Select([
+		"Grandpa",
+		"Grandma",
+		"The Royal",
+		"Super",
+		"The Greatest Magician",
+		"Rockstar",
+		"Normal Human",
+		"Caveman",
+		"Traffic Light",
+	]);
+}
+
+function hexagons
+{
+	return Random.Select([
+		"the millions, nay \f[italic,1]billions\f[italic,default] of tiny hexagons in my snow brain",
+		"it's natural when you have snow for brains",
+		"the clouds",
+		"it's a result of my perfectly shaped snow body",
+		"I dunno, ask a snowbiologist or something.\e",
+		"the bug that's stuck in my head snow",
+		"I absorbed it from my fellow snowmen",
+	]);
+}

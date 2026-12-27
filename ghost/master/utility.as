@@ -286,9 +286,15 @@ function PickAllSnowmen
 	return scopes;
 }
 
+function PerfectHive
+{
+	if (SnowmanScopes().length >= 24) return true;
+	else return false;
+}
+
 function SnowFont(override)
 {
-	if (SnowmanScopes().length >= 24 || override == "override") return "\f[name,MarshmallowWorld-MZMn.ttf]\f[height,+6]";
+	if (PerfectHive() || override == "override") return "\f[name,MarshmallowWorld-MZMn.ttf]\f[height,+6]";
 }
 
 //To account for OnSurfaceChange not quite keeping up... send the event but after a 100ms delay. Not my favorite solution, but!

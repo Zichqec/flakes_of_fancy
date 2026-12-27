@@ -118,7 +118,7 @@ function OnThingsThatAreCold
 			}
 			else temp = "{thingsthatarecold}";
 			
-			if (meltphase == 0) temp = temp.ToUpper();
+			if (meltphase == 0 || PerfectHive()) temp = temp.ToUpper();
 			if (meltphase < 2) temp += "!";
 			
 			responses.Add(temp);

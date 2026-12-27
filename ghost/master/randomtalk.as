@@ -390,25 +390,25 @@ talk RandomTalk(p)
 talk RandomTalk(p)
 {
 	%{ ChainTalkQueue = ["Chain_PetStore1", "Chain_PetStore2", "Chain_PetStore3"]; }
-	Problem: I want a pet
+	Problem: I want a pet\w8\w8
 	Solution: Go to the pet store
 }
 
 talk Chain_PetStore1
 {
-	{Chain}\b[0]Problem: I don't know where the pet store is
+	{Chain}\b[0]Problem: I don't know where the pet store is\w8\w8
 	Solution: Hitchhike
 }
 
 talk Chain_PetStore2
 {
-	{Chain}\b[0]Problem: I don't have thumbs
+	{Chain}\b[0]Problem: I don't have thumbs\w8\w8
 	Solution: Make a sign
 }
 
 talk Chain_PetStore3
 {
-	{Chain}\b[0]Problem: I need markers
+	{Chain}\b[0]Problem: I need markers\w8\w8
 	Solution: Go to the marker store
 }
 
@@ -481,7 +481,9 @@ talk OnFeelThatNo
 
 talk RandomTalk(p)
 {
-	Where does my unmatched intellect come from? {Capitalize(hexagons)}, of course.
+	Where does my unmatched intellect come from?
+	
+	{Capitalize(hexagons)}, of course.
 }
 
 talk RandomTalk(p)
@@ -512,7 +514,7 @@ talk OnMusicBad
 
 talk OnMusicSometimes
 {
-	\p[{Shiori.Reference[0]}]\b[0]\f[italic,1]Sometimes??\f[italic,default] When?? In the mornings or evenings or what??{ResetBalloonTimeout}
+	\p[{Shiori.Reference[0]}]\b[0]\f[italic,1]Sometimes?? \f[italic,default]When?? In the mornings or evenings or what??{ResetBalloonTimeout}
 }
 
 talk RandomTalk(p)

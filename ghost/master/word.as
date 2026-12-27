@@ -504,7 +504,7 @@ function skateboard
 	]);
 }
 
-function skateboard
+function snowmango
 {
 	return Random.Select([
 		"snow mango",

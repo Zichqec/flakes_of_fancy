@@ -433,6 +433,12 @@ function OnDisplayHandover
 
 function OnSurfaceChange
 {
+	//At the moment it is minimized, it sends a ton of OnSurfaceChange calls and -1s out all the characters, thus causing the ghost to lose track of them
+	//So in that case we want to ignore the calls to this function
+	//"minimizing" also means "minimized", but there's no reason to make changes while minimized either
+	local status = Shiori.Headers.Status.ToString();
+	if (status.Contains("minimizing")) return;
+	
 	local ref = Shiori.Reference[2].Split(",");
 	Surfaces["{ref[0]}"] = ref[1].ToNumber();
 }

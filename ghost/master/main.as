@@ -3,8 +3,6 @@
 //please don't judge me by this i swear i can write clean code
 //look at hydrate... so clean...
 
-//TODO minimizing flakes and bringing it back made snowmen stop responding? making a new snowman replaced the first one that was still there... if i can't work around this, then i need to make minimizing clear everything. snowdrifts were still working...
-
 /*
 Known bugs that I haven't been able to fix because they're fiddly (or possibly SSP-side issues):
 

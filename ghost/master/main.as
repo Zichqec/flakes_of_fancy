@@ -486,8 +486,7 @@ function OnSnowflakeCleanup@ActiveCheck
 		}
 		else
 		{
-			Debug.WriteLine("Flake cleanup stuck on {i} : {i + 100} | {Shiori.Reference[i]}");
-			output += "\![ Flake cleanup stuck on {i} : {i + 100} | {Shiori.Reference[i]} ]";
+			if (IsDebugMode) output += "\![ Flake cleanup stuck on {i} : {i + 100} | {Shiori.Reference[i]} ]";
 			FlakeCleanupLatch = true; //If there's still an animation going, keep the latch set
 		}
 	}

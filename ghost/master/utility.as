@@ -311,25 +311,8 @@ function OnNotifyShellInfo
 	CurrentShell = Shiori.Reference[0];
 }
 
-/*
-
-Ok so it turns out we cannot rely on OnNotifyDressupInfo for everything.
-
-The problem is that it does not fire if the bind command is run but nothing actually changes. Also, sometimes, it seems to occur AFTER the OnSurfaceChange that we're using to track the current snowdrifts.
-
-So... here's the new plan. again. lol
-
-Save an array of known snowdrift heights in OnNotifyDressupInfo
-Save an array of known surfaces in OnSurfaceChange
-
-If OnSurfaceChange includes a surface but it is not present in OnNotifyDressupInfo's array, assume that the stage is 0 (because it should be)
-um...................... somehow we're going to have to deal with reloading... but I think the fact I made this save data should make it okay?
-
-um... also I still need to tease out and make sure that OnSurfaceChange happens at appropriate times and OnSendStats ALWAYS happens after. If it does not, then I need to ensure it gets delayed in some fashion. I can't do it through OnNotifyDressupInfo, but perhaps by timerraise or a latch or something... timerraise is probably not a bad idea honestly (I can make it repeatedly hit the timer until it is in the clear to send it, and then clear itself)
-
-I'm also considering whether I should make the arrays be linear instead of associative. Hrm. It depends if I need the data in order, I guess, and if there are sorting functions... although I guess I don't need to sort if I've got a loop?
-
-*/
+//Ok so it turns out we cannot rely on OnNotifyDressupInfo for everything.
+//The problem is that it does not fire if the bind command is run but nothing actually changes. Also, sometimes, it seems to occur AFTER the OnSurfaceChange that we're using to track the current snowdrifts.
 
 //This DOES NOT FIRE if the bind command is run but nothing actually changes
 //This is used to A) find out the maximum depth of the snowdrifts, and B) try to find out what current depth each drift is (but it does this imperfectly)
@@ -349,7 +332,6 @@ function OnNotifyDressupInfo
 			//If this dressup is on, save the character ID and stage number - we do not care if this character is in use because this event can't reliably tell
 			if (dressup[4] == "1") //I would do .ToNumber but I think this is probably fewer steps...
 			{
-				//Debug.WriteLine("Added {dressup[2]} to p{dressup[0]}");
 				Save.Data.SnowdriftHeight["{dressup[0]}"] = dressup[2].ToNumber();
 			}
 			

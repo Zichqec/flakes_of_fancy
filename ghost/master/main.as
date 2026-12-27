@@ -1,8 +1,3 @@
-//What a collosal mess lol
-//I'll clean this up after jam
-//please don't judge me by this i swear i can write clean code
-//look at hydrate... so clean...
-
 /*
 Known bugs that I haven't been able to fix because they're fiddly (or possibly SSP-side issues):
 

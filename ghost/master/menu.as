@@ -396,7 +396,7 @@ function OnDebug@SpawnSnowman
 	}
 	
 	local output = "\C\![lock,balloonrepaint]\c";
-	foreach (scope in scopes)
+	foreach (local scope in scopes)
 	{
 		output += "\p[{scope}]\s[4]";
 	}

@@ -363,7 +363,7 @@ function OnClearObjects
 	if (end >= 499) ChainTalkQueue.Clear(); //Clear chain if snowmen are getting cleared
 	
 	local output = "";
-	local time = 0;
+	local time = 1;
 	for (local i = start; i < end + 1; i++)
 	{
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
@@ -372,7 +372,13 @@ function OnClearObjects
 			time += 5;
 		}
 	}
-	return "\C\_l[-10000]\q[,SnowflakeBlocker]" + output + "\![timerraise,{time},1,OnClearMenu]"; //Delay to give OnSurfaceChange a chance to catch up, hidden menu choice to prevent snowflakes from interrupting
+	//Delay to give OnSurfaceChange a chance to catch up, hidden menu choice to prevent snowflakes from interrupting
+	return "\C\_l[-10000]\q[,SnowflakeBlocker]" + output + "\![timerraise,{time},1,OnClearObjectsEnd]";
+}
+
+function OnClearObjectsEnd
+{
+	return "\C\![embed,OnSendStats]" + OnClearMenu();
 }
 
 function OnDebug@SpawnSnowman

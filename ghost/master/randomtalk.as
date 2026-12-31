@@ -296,9 +296,9 @@ talk RandomTalk(p)
 {
 	\b[2]Here's a list of things snowmen like to talk about:
 	
-	\![*] {cats}
-	\![*] {cats}
-	\![*] {cats}
+	\![*] {cats}\w8\w8
+	\![*] {cats}\w8\w8
+	\![*] {cats}\w8\w8
 	
 	If you talk to me about something that isn't on that list, I will scream.
 }

@@ -270,7 +270,7 @@ function OnSpawnSnowman(p)
 				{
 					output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
 				}
-				output += HivemindTalk();
+				output += HivemindActivate();
 			}
 			else //Must be 24 or above
 			{

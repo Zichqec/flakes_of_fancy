@@ -1,3 +1,5 @@
+//TODO snowfall interrupts these dialogues, it's quite annoying
+
 //—————————————————————————————— Installing something ——————————————————————————————
 //https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallBegin
 

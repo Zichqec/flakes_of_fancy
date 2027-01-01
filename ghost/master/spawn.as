@@ -249,12 +249,11 @@ function OnSpawnSnowman(p)
 		local snowmancount = SnowmanScopes().length + 1;
 		
 		local output = "";
-		output += KeepBalloonOpen();
-		
 		output += "\p[{scope}]\![set,alpha,0]\s[4]";
 		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
 		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]"; //"\p[{p[0]}]\s[-1]\p[{p[1]}]\s[-1]\p[{p[2]}]\s[-1]"; //← this solves the timing issue but introduces a flicker...
 		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
+		
 		if (snowmancount == 12 || snowmancount >= 24)
 		{
 			output += "\_s[";
@@ -286,6 +285,10 @@ function OnSpawnSnowman(p)
 			}
 			
 			output += "\_s";
+		}
+		else //If no dialogue is happening
+		{
+			output = KeepBalloonOpen() + output;
 		}
 		
 		if (snowmancount > Save.Data.MostConcurrentSnowmen) Save.Data.MostConcurrentSnowmen = snowmancount;

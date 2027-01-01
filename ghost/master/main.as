@@ -272,11 +272,14 @@ function OnMouseDoubleClick
 		
 		local output = "";
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
-		//Length - 1 will be the amount we want, but this will not have updated until the script runs, so checking for 12 is correct and ensures this doesn't run for lower amounts
-		if (SnowmanScopes().length == 12) output += ExitHivemindState(Shiori.Reference[3]);
-		else output = KeepBalloonOpen() + output; //If we have this like normal it makes the hivemind break dialogues be weird
-		output += "{DelayedStateUpdate}"; //One has to wonder why I write some function calls one way and others another way... some difference in how I'm thinking about them. Fascinating.
-		output += UpdateDynamicMenus();
+		//Length minus 1 will be the amount we want, but this will not have updated until the script runs, so checking for 12 is correct and ensures this doesn't run for lower amounts
+		if (SnowmanScopes().length == 12) output +=  ExitHivemindState(Shiori.Reference[3]) + DelayedStateUpdate();
+		else
+		{
+			output = KeepBalloonOpen() + output; //If we have this like normal it makes the hivemind break dialogues be weird
+			output += "{DelayedStateUpdate}"; //One has to wonder why I write some function calls one way and others another way... some difference in how I'm thinking about them. Fascinating. | This was written before I adjusted the structure of this check and added a second one up there
+			output += UpdateDynamicMenus();
+		}
 		return output;
 	}
 }

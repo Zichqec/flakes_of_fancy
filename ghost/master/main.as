@@ -142,6 +142,11 @@ function homeurl
 	return "https://raw.githubusercontent.com/Zichqec/flakes_of_fancy/refs/heads/main/";
 }
 
+function ghostver
+{
+	return "1.1.0";
+}
+
 function sakura@recommendsites
 {
 	return FormatLinks([

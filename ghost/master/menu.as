@@ -118,6 +118,8 @@ function OnMainMenu(state)
 		m += "\n\n";
 	}
 	m += "\![*]\_a[OnCloseMainMenu]Done\_a";
+	m += "\n[0]\f[align,right]\f[color,disable]v{ghostver}\f[color,default]\n[-100] \n\f[align,left]";
+	//The weirdness with \n[-100] \n here is because the number otherwise wiggles if debug mode is off and the balloon is clicked??? weird
 	
 	if (IsDebugMode)
 	{

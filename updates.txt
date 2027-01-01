@@ -1,4 +1,5 @@
 charset,OSNative
+file,delete.txt9d84de9ab551493aea445c4006e7dc58size=464date=2026-12-31T21:56:52
 file,developer_options.txt15374b4cd2a1cdde9168646d5161a73csize=195date=2026-06-20T13:10:24
 file,external_event_documentation.txt478e085467e19c5b570e67372e9be30bsize=2035date=2026-12-31T21:49:08
 file,install.txt4f3f2b03d0fd801c2c60d85dba5472b1size=108date=2026-06-18T12:11:07

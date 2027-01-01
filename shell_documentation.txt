@@ -67,7 +67,7 @@ Snowflakes can start falling from any Y value that you like, although bear in mi
 
 It's recommended to make snowflakes fall from at least a height higher than -1200, to accomodate most typical displays. (My reference for this is my 1920*1080 desktop displays, and 1920*1200 laptop display.) Since it is ideal for snowflakes to fade in before the user sees them, the height should be adjusted accordingly to attempt to keep the fade in off screen.
 
-Snowflake variants may have animations of different lengths, there is no need to make them match.
+Snowflake variants may have animations of different lengths, there is no need to make them match. A trick that Pixel flakes uses is to have shorter/faster animations for large snowflakes, and longer/slower animations for small snowflakes, which gives the impression of greater depth by making the smaller snowflakes appear to be further away.
 
 
 —————————— Snowdrift stages ——————————

@@ -1,0 +1,329 @@
+//———————————————————— Snowflakes ————————————————————
+function OnSpawnSnowflake
+{
+	local cmd = "";
+	for (local i = 100; i < 200; i++)
+	{
+		cmd += ",currentghost.scope({i}).animation.num";
+	}
+	
+	local output = "";
+	output += KeepBalloonOpen();
+	
+	output += "\![get,property,OnSpawnSnowflake@ActiveCheck" + cmd + "]";
+	return output;
+}
+
+function OnSpawnSnowflake@ActiveCheck
+{
+	local remove = "";
+	local scopes = [];
+	for (local i = 0; i < Shiori.Reference.length; i++)
+	{
+		//Chooses how many flakes to spawn based on the user's snow amount choice
+		//This will need to be adjusted later if I add lighter options
+		if (Shiori.Reference[i] == "")
+		{
+			if (scopes.length > Save.Data.SnowAmount)
+			{
+				if (Surfaces["{i + 100}"] != -1) remove += "\p[{i + 100}]\s[-1]";
+			}
+			else scopes.Add(i + 100);
+		}
+	}
+	
+	local output = "";
+	if (scopes.length > 0)
+	{
+		output += KeepBalloonOpen();
+		output += remove;
+		
+		for (local i = 0; i < scopes.length; i++)
+		{
+			local scope = scopes[i];
+			
+			output += "\p[{scope}]\![set,alpha,0]\s[1]";
+			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).surface(1).rect]";
+			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
+		}
+	}
+	return output;
+}
+
+//Sets a variable for use in a later function
+function OnSpawnSnowflake@WidthCheck
+{
+	local rect = Shiori.Reference[0].Split(",");
+	//Right - left
+	FlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
+}
+
+//This is separate because I think the different types of spawning are overlapping and causing a bug...
+//Update: actually it was probably unnecessary to split this but i don't have time to undo that and test aaaaaa
+//This might be the cause of drifts spawning partway off screen, try to track that down...
+function OnSpawning@WidthCheck
+{
+	local rect = Shiori.Reference[0].Split(",");
+	//Right - left
+	NonFlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
+}
+
+function OnSpawnSnowflake@ChoosePosition
+{
+	local scope = Shiori.Reference[0];
+	local surface = Shiori.Reference[1];
+	
+	//Select a monitor and a location on that monitor to spawn at
+	local monitor = ChooseDisplay();
+	local leftbound = monitor.left;
+	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
+	local X = leftbound + position;
+	
+	Save.Data.SnowflakesFallen++;
+	
+	local output = "";
+	output += KeepBalloonOpen();
+	
+	output += "\p[{scope}]\![move,--X={X},--base=primaryscreen]\s[{surface}]\![set,alpha,100]";
+	return output;
+}
+
+
+//———————————————————— Snowdrifts ————————————————————
+function OnSpawnSnowdrift
+{
+	//I was going to apply this to all the types, but it only applies here, since snowballs replace a scope and snowmen actually decrease them...
+	if (TooManyScopes()) return;
+	
+	local scope = -1;
+	for (local i = 200; i < 300; i++)
+	{
+		//Pick the first available scope
+		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
+		{
+			scope = i;
+			break;
+		}
+	}
+	
+	if (scope != -1)
+	{
+		local output = "";
+		output += KeepBalloonOpen();
+		
+		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snowdrift stage,0,1]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(2).rect]";
+		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
+		return output;
+	}
+}
+
+//split this so i can embed stats thing
+function OnSpawnSnowdrift@ChoosePosition
+{
+	local scope = Shiori.Reference[0];
+	local surface = Shiori.Reference[1];
+	
+	//Select a monitor and a location on that monitor to spawn at
+	local monitor = ChooseDisplay();
+	local leftbound = monitor.left;
+	local position = Random.GetIndex(0,monitor.width - NonFlakeWidth);
+	local X = leftbound + position;
+	
+	Save.Data.SnowdriftsFormed++;
+	
+	//Without this, the snowdrift heights are sent with the value they have before the dressup changes take effect (when a drift has already been initialized and used before and is changing back to the default stage)
+	Save.Data.SnowdriftHeight["{scope}"] = 0;
+	
+	local output = "";
+	output += KeepBalloonOpen();
+	output += "\p[{scope}]\s[{surface}]\![move,--X={X},--base=primaryscreen]\![set,alpha,100,500]";
+	output += "\![embed,OnSendStats]";
+	output += UpdateDynamicMenus();
+	return output;
+}
+
+function OnIncreaseSnowdrift
+{
+	local eligible = [];
+	local depths = SnowdriftDepths();
+	for (local i = 200; i < 300; i++)
+	{
+		//It's cleaner to check for 2 instead, because if it's not 2 then something is wrong and increasing the drift will not help...
+		if (Surfaces.Contains("{i}") && Surfaces["{i}"] == 2 && depths[i - 200] < Save.Data.SnowdriftStageCount - 1)
+		{
+			eligible.Add(i);
+		}
+	}
+	
+	if (eligible.length > 0)
+	{
+		local scope = Random.Select(eligible);
+		local height = depths[scope - 200];
+		
+		//The stat change for increasing snowdrifts is over in OnDressupChanged
+		
+		local output = "";
+		output += KeepBalloonOpen();
+		
+		output += "\p[{scope}]\![bind,Snowdrift stage,{height + 1},1]";
+		return output;
+	}
+}
+
+//This one is for making snowballs
+function OnSnowdriftPos
+{
+	local rect = Shiori.Reference[0].Split(",");
+	local left = rect[0].ToNumber();
+	local right = rect[2].ToNumber();
+	local width = abs(right - left);
+	local center = right - (width /  2).Floor();
+	
+	SnowdriftPos = {left: left, right: right, center: center, width: width};
+}
+
+//———————————————————— Snowballs ————————————————————
+function OnMakeSnowBall
+{
+	local scope = -1;
+	for (local i = 300; i < 400; i++)
+	{
+		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
+		{
+			scope = i;
+			break;
+		}
+	}
+	
+	if (scope != -1)
+	{
+		Save.Data.SnowballsMade++;
+		
+		local output = "";
+		output += KeepBalloonOpen();
+		
+		output += "\p[{scope}]\![set,alpha,0]\s[3]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(3).rect]";
+		output += "\![embed,OnSpawnSnowBall@ChoosePosition,{scope},{Shiori.Reference[0]}]";
+		return output;
+	}
+}
+
+function OnSpawnSnowBall@ChoosePosition
+{
+	local snowballscope = Shiori.Reference[0];
+	local snowdriftscope = Shiori.Reference[1];
+	
+	local X = SnowdriftPos.center - (NonFlakeWidth / 2).Floor();
+	
+	local output = "";
+	output += KeepBalloonOpen();
+	
+	output += "\p[{snowdriftscope}]\s[-1]";
+	output += "\p[{snowballscope}]\![set,alignmenttodesktop,bottom]\![move,--X={X},--base=primaryscreen]";
+	output += "\s[3]\![set,alpha,100]\![set,alignmenttodesktop,free]";
+	output += "\![embed,OnSendStats]";
+	output += UpdateDynamicMenus();
+	return output;
+}
+
+
+//———————————————————— Snowmen ————————————————————
+function OnSpawnSnowman(p)
+{
+	local scope = -1;
+	for (local i = 400; i < 500; i++)
+	{
+		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
+		{
+			scope = i;
+			break;
+		}
+	}
+	
+	if (scope != -1)
+	{
+		Save.Data.SnowmenMade++;
+		//The new scope isn't set until after this event, so adding 1 here gets the accurate count
+		local snowmancount = SnowmanScopes().length + 1;
+		
+		local output = "";
+		output += "\p[{scope}]\![set,alpha,0]\s[4]";
+		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).surface(4).rect]";
+		output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]"; //"\p[{p[0]}]\s[-1]\p[{p[1]}]\s[-1]\p[{p[2]}]\s[-1]"; //← this solves the timing issue but introduces a flicker...
+		output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
+		
+		if (snowmancount == 12 || snowmancount >= 24)
+		{
+			output += "\_s[";
+			foreach (local snowman in SnowmanScopes())
+			{
+				output += "{snowman},";
+			}
+			output += "{scope}]";
+			
+			ResetBalloonTimeout();
+			if (snowmancount == 12)
+			{
+				if (!ProgrammerArtUnlocked())
+				{
+					output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
+				}
+				output += HivemindActivate();
+			}
+			else //Must be 24 or above
+			{
+				local finalform = "";
+				for (local i = 0; i < snowmancount - 23; i++)
+				{
+					if (finalform != "") finalform += " ";
+					finalform += "FINAL";
+				}
+				
+				output += "{SnowFont('override')}BEHOLD OUR {finalform} FORM";
+			}
+			
+			output += "\_s";
+		}
+		else //If no dialogue is happening
+		{
+			output = KeepBalloonOpen() + output;
+		}
+		
+		if (snowmancount > Save.Data.MostConcurrentSnowmen) Save.Data.MostConcurrentSnowmen = snowmancount;
+		return output;
+	}
+}
+
+function OnSpawnSnowman@WidthCheck
+{
+	local ref0 = Shiori.Reference[0].Split(",");
+	local ref1 = Shiori.Reference[1].Split(",");
+	local ref2 = Shiori.Reference[2].Split(",");
+	
+	local left = ref0[0].ToNumber();
+	if (ref1[0].ToNumber() < left) left = ref1[0].ToNumber();
+	if (ref2[0].ToNumber() < left) left = ref2[0].ToNumber();
+	
+	local right = ref0[2].ToNumber();
+	if (ref1[2].ToNumber() > right) right = ref1[2].ToNumber();
+	if (ref2[2].ToNumber() > right) right = ref2[2].ToNumber();
+	
+	local width = abs(right - left);
+	AllTogetherCenter = right - (width /  2).Floor();
+}
+
+function OnSpawnSnowman@Move
+{
+	local X = AllTogetherCenter - (NonFlakeWidth / 2).Floor();
+	
+	local output = "";
+	output += KeepBalloonOpen();
+	
+	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]";
+	output += "\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]";
+	output += "{DelayedStateUpdate}";
+	output += UpdateDynamicMenus();
+	return output;
+}

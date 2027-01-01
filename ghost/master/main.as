@@ -1,60 +1,224 @@
-//What a collosal mess lol
-//I'll clean this up after jam
-//please don't judge me by this i swear i can write clean code
-//look at hydrate... so clean...
+/*
+Known bugs that I haven't been able to fix because they're fiddly (or possibly SSP-side issues):
+
+- When Spectre talks through this ghost, it breaks the menu, and then sometimes (but not always) the menu will come back up (if it is snowing).
+- Sometimes snowmen are invisible when they spawn. This may be because I'm spawning them via input box, which I should not do. It also seemed like they may have become invisible after hitting Ctrl-Shift-F12, but I doubt it. (Surface restore can't be used to fix invisible snowmen because it would get cut off by snowflakes. Maybe some solution can be found?)
+- Sometimes it gets stuck in a loop of trying to clean up snowflakes that are not detected as having finished their aniamtions. This is almost certainly an SSP-side issue, but I can't figure out how to replicate it on command, it just happens randomly. Tentatively, this might have been fixed incidentally by a recent SSP update...? 2026-12-04
+- Sometimes, but not always, the clear snow menu doesn't update its numbers after clearing snow. Even when I clicked the buttons multiple times. Once I reloaded the ghost, it seemed to work fine? But it came back after a while. Maybe to do with long sessions? Maybe I just need to restart my computer?
+- Changing the time via the time machine (specifically I was setting it in the past) makes snowfall stop until I change the values, or possibly just until I trigger the OnSendStats event? I noticed this after adding a latch for the top of the hour. I'm not sure why it happens and kind of don't care unless it becomes a bigger issue.
+*/
+
+
+//———————————————————— Boot ————————————————————
+function OnAosoraDefaultSaveData
+{
+	Save.Data.SnowAmount = 1;
+	Save.Data.SnowdriftLimit = 10;
+	Save.Data.SnowdriftRateModifier = 1;
+	Save.Data.TalkInterval = 300;
+	Save.Data.SnowdriftHeight = {};
+	Save.Data.SnowdriftStageCount = 0; //This is like length, it's a count-of not a 0-indexed list (but it starts at 0 here because we add to it elsewhere)
+	Save.Data.AllowedDisplays = "All";
+	Save.Data.CustomDisplays = [1];
+	Save.Data.SakuraDisplay = 0;
+	Save.Data.SnowflakesFallen = 0;
+	Save.Data.SnowflakesCaught = 0;
+	Save.Data.SnowdriftsFormed = 0;
+	Save.Data.SnowdriftsIncreased = 0;
+	Save.Data.SnowballsMade = 0;
+	Save.Data.SnowmenMade = 0;
+	Save.Data.MostConcurrentSnowmen = 0;
+	Save.Data.NeedlePokes = 0;
+	Save.Data.SnowdriftsRemoved = 0;
+	Save.Data.SnowballsRemoved = 0;
+	Save.Data.SnowmenRemoved = 0;
+}
+
+function OnAosoraLoad
+{
+	LastFlakeTime = Time.GetNowUnixEpoch();
+	LastDriftTime = Time.GetNowUnixEpoch();
+	LastStatsMenuTime = Time.GetNowUnixEpoch();
+	Monitor = [];
+	Surfaces = {};
+	stroke = 0;
+	TalkTimer.RandomTalkIntervalSeconds = Save.Data.TalkInterval;
+	TalkTimer.RandomTalk = OnTimedTalk;
+	LastScope = -1;
+	TalkEndTime = Time.GetNowUnixEpoch();
+	TalkLatch = false;
+	OpenMenu = "";
+	ShellChangeStatsLatch = false;
+	CheckShellLockLatch = true;
+	FlakeCleanupLatch = true; //It is safer to set this to true than to false, because if it's true when it doesn't need to be it will run once ONLY if the snow is off, but if it's false when it doesn't need to be it will never run
+	DisplayIndicatorCleanupLatch = true; //As above, so below...
+	SpecificScopeTalkLatch = false;
+	SnowdriftStageCountLatch = true;
+	SendHourStatsLatch = false;
+	CustomDisplayValidCheck();
+	ChainTalkQueue = [];
+}
+
+function OnInitialize
+{
+	if (Shiori.Reference[0] != "reload")
+	{
+		Surfaces.Clear();
+		Save.Data.SnowdriftHeight.Clear(); //This wouldn't be Save.Data, except that if you reload SHIORI and not the shell, it gets emptied and causes nans... it's literally only being saved for my convenience here
+	}
+}
 
 function OnBoot
 {
 	local output = "";
-	if (Save.Data.ProgrammerArtUnlocked == false) output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
-	output += "\1\s[-1]\0\s[0]\![embed,OnSendStats]";
+	if (!ProgrammerArtUnlocked()) output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+	output += "\1\s[-1]\0\s[0]\p[200]\![set,alpha,0]\s[2]\s[-1]\![set,alpha,100]\![reload,shell]"; //Doing it by reloading the shell is janky... but it IS working........
 	return output;
 }
 
-talk OnClose
+
+//———————————————————— Talk control ————————————————————
+//The below calls this one, and this one does the actual call to randomtalk...
+function OnTimedTalk
 {
-	\![embed,OnSendStats]
+	local scopes = SnowmanScopes();
+	
+	if (scopes.length > 0)
+	{
+		TalkEndTime = Time.GetNowUnixEpoch(); //Set this here too to prevent possible leakage if dialogues happen at just the wrong time...
+		TalkLatch = true;
+		
+		local dialogue = "";
+		if (ChainTalkQueue.length > 0)
+		{
+			//The scope in this case is set talk-side by LastScope
+			dialogue = Reflection.Get("{ChainTalkQueue[0]}")();
+			ChainTalkQueue.Remove(0);
+		}
+		else
+		{
+			if (Hivemind())
+			{
+				dialogue = Reflection.Get("HivemindTalk")();
+				dialogue = dialogue.Replace("\0","\_s[{PickAllSnowmen}]{SnowFont}");
+			}
+			else
+			{
+				//If a scope has NOT been sent by the mouse click event, select a new one at random
+				if (!SpecificScopeTalkLatch) LastScope = Random.Select(scopes);
+	
+				dialogue = Reflection.Get("RandomTalk")(LastScope);
+				dialogue = dialogue.Replace("\0","\p[{LastScope}]");
+			}
+		}
+		
+		SpecificScopeTalkLatch = false;
+		LastTalk = dialogue;
+		return LastTalk;
+	}
+	else
+	{
+		ChainTalkQueue.Clear();
+		TalkLatch = false;
+	}
 }
 
+function OnAITalk(scope)
+{
+	if (!scope.IsNull()) LastScope = scope;
+	LastTalk = TalkTimer.CallRandomTalk();
+	return LastTalk;
+}
+
+function OnLastTalk
+{
+	return LastTalk;
+}
+
+
+//———————————————————— Network/web ————————————————————
 function homeurl
 {
 	return "https://raw.githubusercontent.com/Zichqec/flakes_of_fancy/refs/heads/main/";
 }
 
+function ghostver
+{
+	return "1.1.0";
+}
+
 function sakura@recommendsites
 {
-	return "Blue{(1).ToAscii}https://www.tumblr.com/bluetheanimator{(2).ToAscii}" + "Galla{(1).ToAscii}https://gallathegalla.github.io/gtg-ghosts/{(2).ToAscii}" + "Zichqec{(1).ToAscii}https://ukagaka.zichqec.com/{(2).ToAscii}";
+	return FormatLinks([
+		{label: "Blue", url: "https://www.tumblr.com/bluetheanimator"},
+		{label: "Galla", url: "https://gallathegalla.github.io/gtg-ghosts/"},
+		{label: "Zichqec", url: "https://ukagaka.zichqec.com/"},
+	]);
 }
 
 function sakura@portalsites
 {
-	return "Leave a Review{(1).ToAscii}https://docs.google.com/forms/d/e/1FAIpQLScIiGvw1euLnlG2iF3K4DRw-WKdHPH_aKfS1lgeCZDGrcOUMA/viewform{(2).ToAscii}";
+	return FormatLinks([
+		{label: "Leave a Review", url: "https://docs.google.com/forms/d/e/1FAIpQLScIiGvw1euLnlG2iF3K4DRw-WKdHPH_aKfS1lgeCZDGrcOUMA/viewform"},
+		{label: "Aosora SHIORI", url: "https://github.com/kanadelab/aosora-shiori"},
+		{label: "Ghost Jam 2026", url: "https://ukagakadreamteam.com/events/ghost_jam_2026/rules.html"},
+		{label: "Ukagaka Dream Team Wiki", url: "https://ukagakadreamteam.com/wiki/"},
+		{label: "Ukagaka Dream Team Forum", url: "https://forum.ukagakadreamteam.com/"},
+		{label: "Winter soundscape", url: "https://mynoise.net/NoiseMachines/winterSoundscapeGenerator.php?l=27340000000000310024&a=1&am=s&title=Winter%20Walk"},
+	]);
 }
 
-//I don't know which i need to hit so i'm just gonna hit em all!!!!!!
-function OnOtherGhostBooted, OnOtherGhostChanged, OnGhostCalled, OnGhostCallComplete
+//———————————————————— Misc ————————————————————
+function OnTranslate
 {
-	return "\![embed,OnSendStats]";
+	local talkstr = Shiori.Reference[0];
+	
+	//The second check is to exclude the Aosora error balloon from autopause
+	if (!(talkstr.Contains("\![no-autopause]") || talkstr.Contains("■Aosora")))
+	{
+		talkstr = talkstr.Replace(", ",",\w4 ");
+		talkstr = talkstr.Replace(". ",".\w8\w8 ");
+		talkstr = talkstr.Replace("? ","?\w8\w8 ");
+		talkstr = talkstr.Replace("! ","!\w8\w8 ");
+		talkstr = talkstr.Replace(": ",":\w8\w8 ");
+		talkstr = talkstr.Replace("; ",";\w8\w8 ");
+		
+		//These make autopause work with Aosora's linebreak setup, without it being awkward
+		talkstr = talkstr.Replace(",\n",",\w4\n");
+		talkstr = talkstr.Replace(".\n",".\w8\w8\n");
+		talkstr = talkstr.Replace(":\n",":\w8\w8\n");
+		talkstr = talkstr.Replace(";\n",";\w8\n");
+		talkstr = talkstr.Replace("!\n","!\w8\w8\n");
+		talkstr = talkstr.Replace("?\n","?\w8\w8\n");
+	}
+	
+	//I'm not a fan of this system. Normally I would do this with SHIORI3FW.LastTalk, but I couldn't think of another way to do it here... but I feel like I've forgotten something obvious.
+	OpenMenu = "";
+	if (talkstr.Contains("\![__MAIN_MENU__]")) OpenMenu = "__MAIN_MENU__";
+	if (talkstr.Contains("\![__DISPLAY_MENU__]")) OpenMenu = "__DISPLAY_MENU__";
+	if (talkstr.Contains("\![__CLEAR_MENU__]")) OpenMenu = "__CLEAR_MENU__";
+	if (talkstr.Contains("\![__STATS_MENU__]")) OpenMenu = "__STATS_MENU__";
+	
+	return talkstr;
 }
 
-function OnHourTimeSignal
+function OnKeyPress
 {
-	return "\![embed,OnSendStats]";
+	if (Shiori.Reference[0] == "t") return OnAITalk;
+	else if (Shiori.Reference[0] == "r") return OnLastTalk;
+	else if (Shiori.Reference[0] == "f1") return "\![open,readme]";
 }
 
-function OnShellChanged
+//It's a little janky, but since the main menu uses anchors instead of choices, this avoids having it be really touchy and closing if you miss clicking a choice...
+function OnBalloonBreak, OnBalloonClose
 {
-	//return "\![embed,OnSendStats]";
-	ShellChangeStatsLatch = true;
-}
-
-function OnInstallComplete
-{
-	CheckShellLockLatch = true;
+	if (Shiori.Reference[0].Contains("\![__DISPLAY_MENU__]")) return "\C\![raise,OnDisplaySettings]"; //This exception is here because otherwise the additional balloons close out
+	else if (Shiori.Reference[0].Contains("\![{OpenMenu}]")) return "\C\![set,autoscroll,disable]\![{OpenMenu}] \c[char,1]";
+	else if (Shiori.Reference[0].Contains("\![__CHOICES__]")) return "\C\![set,autoscroll,disable]\p[{LastScope}]\![__CHOICES__] \c[char,1]";
 }
 
 //These have to be cleared when restoring, otherwise they get stuck
-//TODO i was going to have OnShellChanged here, but that seems to kill everything but the main surface...??? weird
+//i was going to have OnShellChanged here, but that seems to kill everything but the main surface...??? weird. but it seems to be working fine without, so...
 function OnWindowStateRestore //, OnShellChanged
 {
 	local snowflakes = "";
@@ -65,171 +229,104 @@ function OnWindowStateRestore //, OnShellChanged
 	return snowflakes + "\1\s[-1]\0\s[0]";
 }
 
-function OnTranslate
+function OnShellChanging
 {
-	local talkstr = Shiori.Reference[0];
-	
-	if (!talkstr.Contains("\![no-autopause]"))
+	Save.Data.SnowdriftStageCount = 0; //This will be empty for a bit if you change shells and OnNotifyDressupInfo doesn't immediately kick in after... but that's better than it sending incorrect info I think. Note that this event happens before OnNotifyDressupInfo, and OnShellChanged happens after
+	SnowdriftStageCountLatch = true;
+}
+
+function OnShellChanged
+{
+	//return "\![embed,OnSendStats]";
+	ShellChangeStatsLatch = true;
+}
+
+
+//———————————————————— Snow control ————————————————————
+//Remove/catch snowflakes
+function OnMouseClick, OnMouseDragStart
+{
+	if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200)
 	{
-		talkstr = talkstr.Replace(", ",",\w4 ");
-		talkstr = talkstr.Replace(". ",".\w8\w8 ");
-		talkstr = talkstr.Replace("? ","?\w8\w8 ");
-		talkstr = talkstr.Replace("! ","!\w8\w8 ");
-		talkstr = talkstr.Replace(": ",":\w8\w8 ");
-		talkstr = talkstr.Replace("; ",";\w8\w8 ");
-	}
-	
-	InMainMenu = false;
-	if (talkstr.Contains("\![__MAIN_MENU__]")) InMainMenu = true;
-	
-	return talkstr;
-}
-
-function OnAosoraDefaultSaveData
-{
-	Save.Data.SnowAmount = 1;
-	Save.Data.TalkInterval = 300;
-	Save.Data.ProgrammerArtUnlocked = false;
-}
-
-function OnAosoraLoad
-{
-	LastFlakeTime = Time.GetNowUnixEpoch();
-	LastDriftTime = Time.GetNowUnixEpoch();
-	Monitor = [];
-	Surfaces = {};
-	stroke = 0;
-	TalkTimer.RandomTalkIntervalSeconds = Save.Data.TalkInterval;
-	TalkTimer.RandomTalk = OnTimedTalk;
-	LastScope = -1;
-	TalkScope = -1;
-	TalkEndTime = Time.GetNowUnixEpoch();
-	TalkLatch = false;
-	InMainMenu = false;
-	ShellChangeStatsLatch = false;
-	Save.Data.ProgrammerArtUnlocked = false;
-	CheckShellLockLatch = false;
-	//TalkBuilder.Default.AutoLineBreak = "\n\w8";
-}
-
-function OnInitialize
-{
-	if (Shiori.Reference[0] != "reload")
-	{
-		Surfaces.Clear();
-	}
-}
-
-//IIRC the below calls this one, and this one does the actual call to randomtalk...
-//NOTE: chain talks don't come through this function............. or at least not if i prompt them
-function OnTimedTalk
-{
-	if (SnowmanScopes().length > 0)
-	{
-		TalkEndTime = Time.GetNowUnixEpoch(); //Set this here too to prevent possible leakage if dialogues happen at just the wrong time...
-		TalkLatch = true;
-		local scopes = SnowmanScopes();
-		local rand = Random.GetIndex(0,scopes.length);
-		local scope = scopes[rand];
+		Save.Data.SnowflakesCaught++;
 		
-		//If a scope has been sent by the mouse click event
-		if (TalkScope != -1) scope = TalkScope;
-		LastScope = scope;
-		
-		local dialogue = Reflection.Get("RandomTalk")(scope);
-		dialogue = dialogue.Replace("\0","\p[{scope}]");
-		
-		LastTalk = dialogue;
-		return LastTalk;
+		local output = "";
+		output += KeepBalloonOpen();
+		output += "\p[{Shiori.Reference[3]}]\s[-1]";
+		output += UpdateDynamicMenus();
+		return output;
 	}
-	TalkScope = -1;
-	TalkLatch = false;
 }
 
-function OnAITalk(scope)
-{
-	if (!scope.IsNull()) TalkScope = scope;
-	else TalkScope = -1;
-	LastTalk = TalkTimer.CallRandomTalk();
-	return LastTalk;
-}
-
-function SnowmanScopes
-{
-	local scopes = [];
-	for (local i = 400; i < 500; i++)
-	{
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
-		{
-			scopes.Add("{i}");
-		}
-	}
-	return scopes;
-}
-
-function SnowballScopes
-{
-	local scopes = [];
-	for (local i = 300; i < 400; i++)
-	{
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
-		{
-			scopes.Add("{i}");
-		}
-	}
-	return scopes;
-}
-
-function SnowdriftScopes
-{
-	local scopes = [];
-	for (local i = 200; i < 300; i++)
-	{
-		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
-		{
-			scopes.Add("{i}");
-		}
-	}
-	return scopes;
-}
-
-function OnKeyPress
-{
-	if (Shiori.Reference[0] == "t") return OnAITalk;
-	else if (Shiori.Reference[0] == "f1") return "\![open,readme]";
-}
-
+//Remove snowflakes, snowdrifts, snowballs, snowmen
 function OnMouseDoubleClick
 {
-	if (Shiori.Reference[3] == 0 && Shiori.Reference[5] == 0) return OnMainMenu("new");
+	if (Shiori.Reference[3] == 0 && Shiori.Reference[5] == 0) return OnMainMenu("init");
+	else if (Shiori.Reference[3] >= 100 && Shiori.Reference[3] < 200)
+	{
+		Save.Data.SnowflakesCaught++;
+		return "\p[{Shiori.Reference[3]}]\s[-1]";
+	}
 	else if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 500)
 	{
-		if (Shiori.Reference[3] == LastScope) TalkTimer.RandomTalkQueue.Clear();
+		if (Shiori.Reference[3] == LastScope) ChainTalkQueue.Clear();
 		
-		return "\p[{Shiori.Reference[3]}]\s[-1]\![embed,OnSendStats]"; //Remove item
+		if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 300) Save.Data.SnowdriftsRemoved++;
+		else if (Shiori.Reference[3] >= 300 && Shiori.Reference[3] < 400) Save.Data.SnowballsRemoved++;
+		else if (Shiori.Reference[3] >= 400 && Shiori.Reference[3] < 500) Save.Data.SnowmenRemoved++;
+		
+		local output = "";
+		output += "\p[{Shiori.Reference[3]}]\s[-1]";
+		//Length minus 1 will be the amount we want, but this will not have updated until the script runs, so checking for 12 is correct and ensures this doesn't run for lower amounts
+		if (SnowmanScopes().length == 12) output +=  ExitHivemindState(Shiori.Reference[3]) + DelayedStateUpdate();
+		else
+		{
+			output = KeepBalloonOpen() + output; //If we have this like normal it makes the hivemind break dialogues be weird
+			output += "{DelayedStateUpdate}"; //One has to wonder why I write some function calls one way and others another way... some difference in how I'm thinking about them. Fascinating. | This was written before I adjusted the structure of this check and added a second one up there
+			output += UpdateDynamicMenus();
+		}
+		return output;
+	}
+}
+
+function ExitHivemindState(exclude)
+{
+	local scopes = Pick12Snowmen(Random.GetIndex(3,6));
+	
+	//Kind of a redundant check, but you know...
+	if (scopes.length > 0)
+	{
+		ResetBalloonTimeout();
+		local output = "";
+		
+		foreach (local scope in scopes)
+		{
+			if (scope == exclude) continue;
+			output += "\p[{scope}]{HiveExit}";
+		}
+		
+		return output;
 	}
 }
 
 function OnMouseMove, OnMouseWheel
 {
-	if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 300)
+	stroke++;
+	if (stroke % 40 == 0)
 	{
-		stroke++;
-		if (stroke % 40 == 0)
+		//Make snowdrifts into snowballs
+		if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 300)
 		{
 			local output = "";
-			if (BalloonIsOpen()) output += "\C";
-			output += "\![get,property,OnSnowDriftPos,currentghost.scope({Shiori.Reference[3]}).rect]";
+			output += KeepBalloonOpen();
+			output += "\![get,property,OnSnowdriftPos,currentghost.scope({Shiori.Reference[3]}).rect]";
 			output += "\![embed,OnMakeSnowBall,{Shiori.Reference[3]}]";
 			return output;
 		}
-	}
-	else if (Shiori.Reference[3] >= 400 && Shiori.Reference[3] < 500) //Make snowmen talk. Would another action be better...?
-	{
-		stroke++;
-		if (stroke % 40 == 0)
+		else if (Shiori.Reference[3] >= 400 && Shiori.Reference[3] < 500) //Make snowmen talk. Would another action be better...?
 		{
-			if (Shiori.Reference[3] != LastScope) TalkTimer.RandomTalkQueue.Clear();
+			if (Shiori.Reference[3] != LastScope) ChainTalkQueue.Clear();
+			SpecificScopeTalkLatch = true;
 			
 			return OnAITalk(Shiori.Reference[3]);
 		}
@@ -241,9 +338,9 @@ function OnMouseLeaveAll
 	stroke = 0;
 }
 
+//Make snowballs into snowmen
 function OnOverlap
 {
-	//return "\0\b[4]\_q" + Shiori.Reference[0] + "\n" + Shiori.Reference[1];
 	local reference = Shiori.Reference[0].Split((1).ToAscii());
 	local overlaps = []; //Temporary list of all the overlapping scopes
 	local scopes = []; //Final scopes to remove
@@ -251,7 +348,7 @@ function OnOverlap
 	//Avoids a runtime error...
 	if (Shiori.Reference[0].length == 0) return;
 	
-	foreach (ref in reference)
+	foreach (local ref in reference)
 	{
 		local snowball = ref.Split("-");
 		snowball[0] = snowball[0].ToNumber();
@@ -261,7 +358,7 @@ function OnOverlap
 		if ((snowball[0] >= 300 && snowball[0] < 400) && (snowball[1] >= 300 && snowball[1] < 400))
 		{
 			//All we have to do is find an existing overlap, and if this matches at least one of the numbers, then we have a chain of 3 (because we already filtered out any non-snowballs)
-			foreach (overlap in overlaps)
+			foreach (local overlap in overlaps)
 			{
 				local pair = overlap.Split("-");
 				local found;
@@ -282,178 +379,36 @@ function OnOverlap
 	}
 }
 
-function OnSurfaceChange
-{
-	local ref = Shiori.Reference[2].Split(",");
-	Surfaces["{ref[0]}"] = ref[1].ToNumber();
-}
-
-//Don't forget the ()!!!!!!
-function BalloonIsOpen
-{
-	local status = Shiori.Headers.Status.ToString();
-	if (status.Contains("balloon")) return 1;
-	return 0;
-}
-
-function OnMainMenu(indicator)
-{
-	local m = "";
-	if (BalloonIsOpen() && indicator != "new") m += "\C\![lock,balloonrepaint]\c";
-	
-	m += "\0\b[2]\![quicksection,1]\![set,autoscroll,disable]";
-	m += "\![__MAIN_MENU__]"; //Don't have SHIORI3FW.LastTalk in Aosora, so trying this...
-	
-	local snowamounts = SnowAmounts();
-	
-	m += "Snow amount:\n{ColorAnchorAsChoice}";
-	
-	foreach (local snow in snowamounts)
-	{
-		if (snow.amount == Save.Data.SnowAmount)
-		{
-			m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeSnowRate,{snow.amount}]{snow.label}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
-		}
-		else
-		{
-			m += "\_a[OnChangeSnowRate,{snow.amount}]{snow.label}\_a  ";
-		}
-	}
-	m += "\n\n";
-	
-	local talkrates = [
-		{label: "Off", time: 0},
-		{label: "1m", time: 60},
-		{label: "3m", time: 180},
-		{label: "5m", time: 300},
-		{label: "10m", time: 600},
-		{label: "15m", time: 900},
-	];
-	
-	if (SnowmanScopes().length > 0)
-	{
-		m += "Talk rate:\n{ColorAnchorAsChoice}";
-		
-		foreach (local rate in talkrates)
-		{
-			if (rate.time == Save.Data.TalkInterval)
-			{
-				m += "{UnColorAnchorAsChoice}\f[underline,1]\_a[OnChangeTalkInterval,{rate.time}]{rate.label}\_a\f[underline,0]{ColorAnchorAsChoice}  ";
-			}
-			else
-			{
-				m += "\_a[OnChangeTalkInterval,{rate.time}]{rate.label}\_a  ";
-			}
-		}
-		m += "\n\n";
-	}
-	m += "\![*]\_a[OnCloseMainMenu]Done\_a";
-	
-	m += "\![unlock,balloonrepaint]";
-	
-	return m;
-}
-
-function SnowAmounts
-{
-	return [
-		{label: "None", amount: 0},
-		{label: "Light", amount: 1},
-		{label: "Medium", amount: 3},
-		{label: "Heavy", amount: 5},
-		{label: "Blizzard", amount: 7},
-	];
-}
-
-function OnChangeSnowRate
-{
-	Save.Data.SnowAmount = Shiori.Reference[0].ToNumber();
-	local time = Time.GetNowUnixEpoch();
-	LastFlakeTime = time;
-	LastDriftTime = time;
-	return OnMainMenu;
-}
-
-function OnChangeTalkInterval
-{
-	Save.Data.TalkInterval = Shiori.Reference[0];
-	TalkTimer.RandomTalkIntervalSeconds = Save.Data.TalkInterval;
-	TalkTimer.RandomTalkElapsedSeconds = 0;
-	
-	return OnMainMenu;
-}
-
-function OnCloseMainMenu
-{
-	return "\0\b[-1]";
-}
-
-//It's a little janky, but since the main menu uses anchors instead of choices, this avoids having it be really touchy and closing if you miss clicking a choice...
-function OnBalloonBreak, OnBalloonClose
-{
-	if (Shiori.Reference[0].Contains("\![__MAIN_MENU__]")) return "\C\![__MAIN_MENU__] \c[char,1]";
-	else if (Shiori.Reference[0].Contains("\![__CHOICES__]")) return "\C\p[{LastScope}]\![__CHOICES__] \c[char,1]";
-}
-
-function OnDisplayChangeEx
-{
-	Monitor.Clear();
-	
-	//First reference we can ignore since it's not display data
-	for (local i = 1; i < Shiori.Reference.length; i++)
-	{
-		local info = Shiori.Reference[i].Split(",");
-		local left = info[0].ToNumber();
-		local right = info[2].ToNumber();
-		
-		local width = abs(abs(right) - abs(left));
-		Monitor.Add({left: left, right: right, width: width});
-	}
-}
-
-function abs(num)
-{
-	if (num < 0) num *= -1;
-	return num;
-}
-
+//Spawn flakes and drifts
 function OnSecondChange
 {
 	local cantalk = true;
-	if (Shiori.Reference[3] == "0") cantalk = false;
-	//TODO I don't know why I have to write out the == false here and can't just write !cantalk...... i'm losing my mind a bit right now, i'll revisit this. can't get the debugging functions working either
+	if (Shiori.Reference[3] == 0) cantalk = false;
+	
 	//TalkLatch is a latch that makes it get the TalkEndTime *one* time after a dialogue ends (without this latch it just constantly updates)
-	if (ShellChangeStatsLatch == true)
-	{
-		ShellChangeStatsLatch = false;
-		return "\![embed,OnSendStats]";
-	}
+	if (ShellChangeStatsLatch) return "{KeepBalloonOpen}\![embed,OnSendStats]";
 	
-	if (CheckShellLockLatch == true)
-	{
-		CheckShellLockLatch = false;
-		return "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
-	}
+	if (CheckShellLockLatch) return "{KeepBalloonOpen}\![embed,OnLockShell]";
 	
-	if (cantalk == false && TalkLatch == true) TalkEndTime = Time.GetNowUnixEpoch();
+	if (TalkLatch && !cantalk) TalkEndTime = Time.GetNowUnixEpoch();
 	else TalkLatch = false;
 	
 	//This check is the conditions for a randomtalk happening. This is necessary because otherwise snowflake spawns block the talking... oopsie
-	if (TalkTimer.RandomTalkElapsedSeconds >= TalkTimer.RandomTalkIntervalSeconds && cantalk == true) return;
+	//This is janky and ideally I'd be able to replace it later... we'll see
+	if (Save.Data.TalkInterval > 0 && TalkTimer.RandomTalkElapsedSeconds >= TalkTimer.RandomTalkIntervalSeconds && cantalk && OpenMenu == "") return;
 	
+	local currenttime = Time.GetNowUnixEpoch();
 	if (Save.Data.SnowAmount > 0)
 	{
-		local currenttime = Time.GetNowUnixEpoch();
-		
-		local C = "";
+		local output = "";
 		//Hoping that by checking for when the last dialogue ended, we can avoid the problem of the balloon staying open forever...
-		//TODO ugh... this is gonna be weird when flakes don't fall every second. But maybe it's okay...?
-		if (InMainMenu) C = "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen() && currenttime - TalkEndTime < 15) C = "\C";
+		if (currenttime - TalkEndTime < 15 || OpenMenu != "") output = KeepBalloonOpen();
 		
-		//Snow drifts
+		//Snowdrifts
+		//This works but maybe could use rebalancing?
 		local basetime = 300; //Going with 5 minutes if you have it set to the slowest snow speed
-		if (currenttime - LastDriftTime >= (basetime / Save.Data.SnowAmount).Floor() && cantalk == true)
+		local drifttime = basetime * Save.Data.SnowdriftRateModifier;
+		if (currenttime - LastDriftTime >= (drifttime / Save.Data.SnowAmount).Floor() && cantalk)
 		{
 			LastDriftTime = Time.GetNowUnixEpoch();
 			
@@ -461,401 +416,94 @@ function OnSecondChange
 			
 			local count = SnowdriftScopes().length;
 			local action = "new";
-			//TODO it might be nice to have the option to change the snow drift limit... for now, 25 is enough to prevent Problems™
-			if (count >= 25) action = "increase";
+			if (count >= Save.Data.SnowdriftLimit) action = "increase";
 			else if (count >= 5 && Random.GetIndex(0,3) == 0) action = "increase";
 			
-			if (action == "increase") return C + "\![raise,OnIncreaseSnowdrift]";
-			else return C + "\![raise,OnSpawnSnowdrift]";
+			if (action == "increase") return output + "\![raise,OnIncreaseSnowdrift]";
+			else return output + "\![raise,OnSpawnSnowdrift]";
 		}
 		
+		if (OpenMenu == "__STATS_MENU__" && currenttime - LastStatsMenuTime >= 30) return output + UpdateDynamicMenus();
+		
 		//Snowflakes
-		//currenttime - LastFlakeTime >= Save.Data.SnowRate && 
-		else if (cantalk == true)
+		//(currenttime - LastFlakeTime >= Save.Data.SnowAmount && cantalk) //This is backwards for what I want, this only works if we want multiple seconds between all flakes
+		//Time difference x amount of snowflake. If amount of snowflake is less than 1, then it will take multiple seconds to add up to 1, in theory
+		else if (((currenttime - LastFlakeTime) + 1) * Save.Data.SnowAmount > 1 && cantalk)
 		{
 			LastFlakeTime = Time.GetNowUnixEpoch();
 			
-			return C + "\![raise,OnSpawnSnowflake]";
+			//This should not be sent if a drift is made, because that will cause stats to be sent anyway
+			if (SendHourStatsLatch) output += "\![embed,OnSendStats]";
+			
+			return output + "\![raise,OnSpawnSnowflake]";
+		}
+	}
+	else
+	{
+		//This is above flake cleanup because flake cleanup can get stuck. TODO move later if that gets fixed.
+		if (SendHourStatsLatch) return "\![embed,OnSendStats]";
+		
+		if (FlakeCleanupLatch)
+		{
+			//Once every 10 seconds because if something goes wrong I don't want it to overwhelm... and ideally this should capture all flakes on the first go
+			if (((currenttime - LastFlakeTime) % 10 == 0) && !BalloonIsOpen())
+			{
+				local cmd = "";
+				for (local i = 100; i < 200; i++)
+				{
+					cmd += ",currentghost.scope({i}).animation.num";
+				}
+				return "\![get,property,OnSnowflakeCleanup@ActiveCheck" + cmd + "]";
+			}
+		}
+		
+		//Clean up all p500+ characters. These characters are used in the display settings menu, and should be cleaned up after as soon as possible.
+		if (DisplayIndicatorCleanupLatch)
+		{
+			if (!BalloonIsOpen())
+			{
+				DisplayIndicatorCleanupLatch = false;
+				local output = "";
+				foreach (local p in Surfaces.Keys())
+				{
+					if (p >= 500) output += "\p[{p}]\s[-1]";
+				}
+				return output;
+			}
 		}
 	}
 }
 
-function OnSpawnSnowflake
+function OnLockShell
 {
-	local cmd = "";
-	for (local i = 100; i < 200; i++)
+	CheckShellLockLatch = false;
+	if (!ProgrammerArtUnlocked())
 	{
-		cmd += ",currentghost.scope({i}).animation.num";
+		local output = "";
+		output += KeepBalloonOpen();
+		output += "\![set,property,currentghost.shelllist(Programmer art).menu,hidden]";
+		return output;
 	}
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\![get,property,OnSpawnSnowflake@ActiveCheck" + cmd + "]";
-	return output;
 }
 
-function OnSpawnSnowflake@ActiveCheck
+//??? for some reason i spotted this in the script log firing every 10 seconds??? maybe something got stuck on???
+//It might be an issue on SSP's end, sometimes one or two characters get stuck claiming to be in an animation, even though the animation has ended. Just a normal flake falling animation. If I can figure out what causes this I could report it...
+//Changing shells cleared it
+function OnSnowflakeCleanup@ActiveCheck
 {
-	local scopes = [];
+	FlakeCleanupLatch = false;
+	local output = "";
 	for (local i = 0; i < Shiori.Reference.length; i++)
 	{
 		if (Shiori.Reference[i] == "")
 		{
-			scopes.Add(i + 100);
-			if (scopes.length >= Save.Data.SnowAmount) break;
+			if (Surfaces["{i + 100}"] != -1) output += "\p[{i + 100}]\s[-1]";
 		}
-	}
-	
-	if (scopes.length > 0)
-	{
-		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
-		
-		for (local i = 0; i < scopes.length; i++)
+		else
 		{
-			local rand = Random.GetIndex(0,SnowFlakeVariants.length);
-			local variant = SnowFlakeVariants[rand];
-		
-			local scope = scopes[i];
-			output += "\p[{scope}]\![set,alpha,0]\s[1]\![bind,Snowflake variant,{variant},1]";
-			output += "\![get,property,OnSpawnSnowflake@WidthCheck,currentghost.scope({scope}).rect]";
-			output += "\![embed,OnSpawnSnowflake@ChoosePosition,{scope},1]";
+			if (IsDebugMode) output += "\![ Flake cleanup stuck on {i} : {i + 100} | {Shiori.Reference[i]} ]";
+			FlakeCleanupLatch = true; //If there's still an animation going, keep the latch set
 		}
-		return output;
-	}
-}
-
-function OnSpawnSnowflake@WidthCheck
-{
-	local rect = Shiori.Reference[0].Split(",");
-	FlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
-}
-
-//This is separate because I think the different types of spawning are overlapping and causing a bug...
-//Update: actually it was probably unnecessary to split this but i don't have time to undo that and test aaaaaa
-function OnSpawning@WidthCheck
-{
-	local rect = Shiori.Reference[0].Split(",");
-	NonFlakeWidth = abs(rect[2].ToNumber() - rect[0].ToNumber());
-}
-
-function OnSnowDriftPos
-{
-	local rect = Shiori.Reference[0].Split(",");
-	local left = rect[0].ToNumber();
-	local right = rect[2].ToNumber();
-	local width = abs(right - left);
-	local center = right - (width /  2).Floor();
-	
-	SnowDriftPos = {left: left, right: right, center: center, width: width};
-}
-
-function OnSpawnSnowflake@ChoosePosition
-{
-	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
-	local leftbound = monitor.left;
-	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
-	
-	local X = leftbound + position;
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	//TODO there's an issue where sometimes it spawns a flake and repeatedly fades it in... but that might be because I was messing with timerraise
-	output += "\p[{Shiori.Reference[0]}]\![move,--X={X},--base=primaryscreen]\s[{Shiori.Reference[1]}]\![set,alpha,100,500]";
-	return output;
-}
-
-//split this so i can embed stats thing
-function OnSpawnSnowdrift@ChoosePosition
-{
-	local monitor = Monitor[Random.GetIndex(0,Monitor.length)];
-	local leftbound = monitor.left;
-	local position = Random.GetIndex(0,monitor.width - FlakeWidth);
-	
-	local X = leftbound + position;
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	//TODO there's an issue where sometimes it spawns a flake and repeatedly fades it in... but that might be because I was messing with timerraise
-	output += "\p[{Shiori.Reference[0]}]\![move,--X={X},--base=primaryscreen]\s[{Shiori.Reference[1]}]\![set,alpha,100,500]\![embed,OnSendStats]";
-	return output;
-}
-
-function OnSpawnSnowdrift
-{
-	local scope = -1;
-	for (local i = 200; i < 300; i++)
-	{
-		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
-		{
-			scope = i;
-			break;
-		}
-	}
-	
-	if (scope != -1)
-	{
-		local rand = Random.GetIndex(0,SnowDriftVariants.length);
-		local variant = SnowDriftVariants[rand];
-	
-		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
-		output += "\p[{scope}]\![set,alpha,0]\s[2]\![bind,Snow drift variant,{variant},1]\![bind,Snow drift stage,0,1]";
-		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
-		output += "\![embed,OnSpawnSnowdrift@ChoosePosition,{scope},2]";
-		return output;
-	}
-}
-
-function OnIncreaseSnowdrift
-{
-	local eligible = [];
-	for (local i = 200; i < 300; i++)
-	{
-		if (Surfaces["{i}"] != -1 && SnowDriftHeight["{i}"] < SnowDriftHeight.length) eligible.Add(i);
-	}
-	
-	if (eligible.length == 0) return;
-	
-	local rand = Random.GetIndex(0,eligible.length);
-	local character = eligible[rand];
-	local height = SnowDriftHeight["{character}"];
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{character}]\![bind,Snow drift stage,{height + 1},1]\![embed,OnSendStats]";
-	return output;
-}
-
-//TODO there was an odd bug here for a bit where i rolled up snowballs but they appeared in the wrong places... no idea why, investigate later?
-function OnMakeSnowBall
-{
-	local scope = -1;
-	for (local i = 300; i < 400; i++)
-	{
-		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
-		{
-			scope = i;
-			break;
-		}
-	}
-	
-	if (scope != -1)
-	{
-		local rand = Random.GetIndex(0,SnowBallVariants.length);
-		local variant = SnowBallVariants[rand];
-	
-		local output = "";
-		if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-		else if (BalloonIsOpen()) output += "\C";
-		output += "\p[{scope}]\![set,alpha,0]\s[3]\![bind,Snow ball variant,{variant},1]";
-		output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
-		output += "\![embed,OnSpawnSnowBall@ChoosePosition,{scope},{Shiori.Reference[0]}]";
-		return output;
-	}
-}
-
-function OnSpawnSnowBall@ChoosePosition
-{
-	local X = SnowDriftPos.center - (NonFlakeWidth / 2).Floor();
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[0]}]\![move,--X={X},--base=primaryscreen]\s[3]\![set,alpha,100]\![embed,OnSendStats]";
-	return output;
-}
-
-function OnSpawnSnowman(p)
-{
-	local scope = -1;
-	for (local i = 400; i < 500; i++)
-	{
-		if (Surfaces["{i}"] == -1 || !Surfaces.Contains("{i}"))
-		{
-			scope = i;
-			break;
-		}
-	}
-	
-	local rand = Random.GetIndex(0,SnowManVariants.length);
-	local variant = SnowManVariants[rand];
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{scope}]\![set,alpha,0]\s[4]\![bind,Snowman variant,{variant},1]";
-	output += "\![get,property,OnSpawning@WidthCheck,currentghost.scope({scope}).rect]";
-	output += "\![get,property,OnSpawnSnowman@WidthCheck,currentghost.scope({p[0]}).rect,currentghost.scope({p[1]}).rect,currentghost.scope({p[2]}).rect]";
-	output += "\![embed,OnSpawnSnowman@Move,{p[0]},{p[1]},{p[2]},{scope}]";
-	if (SnowmanScopes().length >= 11 && Save.Data.ProgrammerArtUnlocked == false)
-	{
-		Save.Data.ProgrammerArtUnlocked = true;
-		output += "\![set,property,currentghost.shelllist(Programmer art).menu,menu]";
 	}
 	return output;
-}
-
-function OnSpawnSnowman@WidthCheck
-{
-	local ref0 = Shiori.Reference[0].Split(",");
-	local ref1 = Shiori.Reference[1].Split(",");
-	local ref2 = Shiori.Reference[2].Split(",");
-	
-	local left = ref0[0].ToNumber();
-	if (ref1[0].ToNumber() < left) left = ref1[0].ToNumber();
-	if (ref2[0].ToNumber() < left) left = ref2[0].ToNumber();
-	
-	local right = ref0[2].ToNumber();
-	if (ref1[2].ToNumber() > right) right = ref1[2].ToNumber();
-	if (ref2[2].ToNumber() > right) right = ref2[2].ToNumber();
-	
-	local width = abs(right - left);
-	AllTogetherCenter = right - (width /  2).Floor();
-}
-
-function OnSpawnSnowman@Move
-{
-	//TODO for some reason the snowman doesn't appear in the center of the snowballs properly like it should even though i have triple checked... I'll come back to this
-	local X = AllTogetherCenter - (NonFlakeWidth / 2).Floor();
-	
-	local output = "";
-	if (InMainMenu) output += "\C\![__MAIN_MENU__]";
-	else if (BalloonIsOpen()) output += "\C";
-	output += "\p[{Shiori.Reference[3]}]\![move,--X={X},--base=primaryscreen]\s[4]\![set,alpha,100]\p[{Shiori.Reference[0]}]\s[-1]\p[{Shiori.Reference[1]}]\s[-1]\p[{Shiori.Reference[2]}]\s[-1]\![embed,OnSendStats]"; // + "{AllTogetherCenter}, {NonFlakeWidth} / 2 = {(NonFlakeWidth / 2).Floor()}, together {X}";
-	return output;
-}
-
-function ColorAnchorAsChoice
-{
-	return "\f[anchor.font.color,default.cursor]\f[anchor.visited.font.color,default.cursor]";
-}
-
-function UnColorAnchorAsChoice
-{
-	return "\f[anchor.font.color,default]\f[anchor.visited.font.color,default]";
-}
-
-function Chain
-{
-	TalkLatch = true;
-	return "\p[{LastScope}]";
-}
-
-function ResetBalloonTimeout
-{
-	TalkLatch = true;
-}
-
-function Choices
-{
-	return "\![__CHOICES__]";
-}
-
-function OnNotifyDressupInfo
-{
-	SnowFlakeVariants = [];
-	SnowDriftVariants = [];
-	SnowBallVariants = [];
-	SnowManVariants = [];
-	
-	SnowDriftHeight = {};
-	
-	for (local i = 0; i < Shiori.Reference.length; i++)
-	{
-		local dressup = Shiori.Reference[i].Split((1).ToAscii());
-		if (dressup[0] == 100 || dressup[0] == 200 || dressup[0] == 300 || dressup[0] == 400)
-		{
-			//I could make these single if checks, but it's just so long and cumbersome to read...
-			//I don't want these to be associative, but I can't find a basic array search function...
-			if (dressup[1] == "Snowflake variant")
-			{
-				if (InArray(dressup[2],SnowFlakeVariants) == 0) SnowFlakeVariants.Add(dressup[2]);
-			}
-			else if (dressup[1] == "Snow drift variant")
-			{
-				if (InArray(dressup[2],SnowDriftVariants) == 0) SnowDriftVariants.Add(dressup[2]);
-			}
-			else if (dressup[1] == "Snow ball variant")
-			{
-				if (InArray(dressup[2],SnowBallVariants) == 0) SnowBallVariants.Add(dressup[2]);
-			}
-			else if (dressup[1] == "Snowman variant")
-			{
-				if (InArray(dressup[2],SnowManVariants) == 0) SnowManVariants.Add(dressup[2]);
-			}
-		}
-		
-		//TODO this really needs infinite loop protection lol
-		//Get snow drift height
-		if (dressup[4] == "0") continue;
-		local character = dressup[0].ToNumber();
-		
-		//[character ID, category name, part name, option, on-1/off-0, thumbnail path]
-		if (character >= 200 && character < 300) //Snow drifts
-		{
-			//If this is the stage dressup, save the character ID and stage number
-			if (dressup[1] == "Snow drift stage") SnowDriftHeight["{character}"] = dressup[2].ToNumber();
-		}
-	}
-}
-
-//there must be a better way... but i'm head empty......
-function InArray(key, array)
-{
-	for (local i = 0; i < array.length; i++)
-	{
-		if (key == array[i]) return 1;
-	}
-	return 0;
-}
-
-//Communication event:
-//How hard it's snowing, How many snow drifts, How many snow balls, How many snowmen, Snow drift depth dressups, Wind speed, Wind direction,
-//OnFlakesOfFancyStateNotify
-
-//!!! THIS IS UNFINISHED AND MAY CHANGE AFTER JAM !!! THIS IS NOT SET IN STONE, IMPLEMENT AT YOUR OWN RISK !!!
-function OnSendStats
-{
-	local snowlevel = 0;
-	local snowamounts = SnowAmounts();
-	for (local i = 0; i < snowamounts.length; i++)
-	{
-		if (snowamounts[i].amount == Save.Data.SnowAmount) snowlevel = i;
-	}
-	
-	local driftheights = "";
-	local drifts = SnowDriftHeight.Keys();
-	for (local i = 0; i < drifts.length; i++)
-	{
-		local p = i + 200;
-		if (Surfaces.Contains("{p}") && Surfaces["{p}"] != -1)
-		{
-			if (i > 0) driftheights += ",";
-			driftheights += SnowDriftHeight["{drifts[i]}"];
-		}
-	}
-	
-	local shellname = CurrentShell.Replace('"','""');
-	local output = "";
-	output += "\![notifyother,OnFlakesOfFancyStateNotify";
-	output += `,{snowlevel}`;
-	output += `,"{shellname}"`;
-	output += `,{SnowdriftScopes.length}`;
-	output += `,{SnowballScopes.length}`;
-	output += `,{SnowmanScopes.length}`;
-	output += `,"{driftheights}"`;
-	output += "]";
-	return output;
-}
-
-function OnNotifyShellInfo
-{
-	CurrentShell = Shiori.Reference[0];
 }

@@ -290,16 +290,19 @@ function OnStats
 	m += "\f[bold,1]Snowdrifts\f[bold,default]\n";
 	m += "{space}{h}{Save.Data.SnowdriftsFormed}{d} gathered\n";
 	m += "{space}{h}{Save.Data.SnowdriftsIncreased}{d} increased\n";
+	m += "{space}{h}{Save.Data.SnowdriftsRemoved}{d} shoveled\n";
 	m += "\n[half]";
 	
 	m += "\f[bold,1]Snowballs\f[bold,default]\n";
 	m += "{space}{h}{Save.Data.SnowballsMade}{d} rolled\n";
+	m += "{space}{h}{Save.Data.SnowballsRemoved}{d} smashed\n";
 	m += "\n[half]";
 	
 	if (Save.Data.MostConcurrentSnowmen > 0)
 	{
 		m += "\f[bold,1]Snowmen\f[bold,default]\n";
 		m += "{space}{h}{Save.Data.SnowmenMade}{d} born\n";
+		m += "{space}{h}{Save.Data.SnowmenRemoved}{d} slain\n";
 		m += "{space}{h}{Save.Data.MostConcurrentSnowmen}{d} max record\n";
 		if (Save.Data.NeedlePokes > 0) m += "{space}{h}{Save.Data.NeedlePokes}{d} poked\n";
 	}
@@ -368,6 +371,10 @@ function OnClearObjects
 	{
 		if (Surfaces.Contains("{i}") && Surfaces["{i}"] != -1)
 		{
+			if (i >= 200 && i < 300) Save.Data.SnowdriftsRemoved++;
+			else if (i >= 300 && i < 400) Save.Data.SnowballsRemoved++;
+			else if (i >= 400 && i < 500) Save.Data.SnowmenRemoved++;
+			
 			output += "\p[{i}]\s[-1]";
 			time += 5;
 		}

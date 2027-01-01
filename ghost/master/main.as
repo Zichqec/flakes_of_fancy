@@ -29,6 +29,9 @@ function OnAosoraDefaultSaveData
 	Save.Data.SnowmenMade = 0;
 	Save.Data.MostConcurrentSnowmen = 0;
 	Save.Data.NeedlePokes = 0;
+	Save.Data.SnowdriftsRemoved = 0;
+	Save.Data.SnowballsRemoved = 0;
+	Save.Data.SnowmenRemoved = 0;
 }
 
 function OnAosoraLoad
@@ -262,6 +265,10 @@ function OnMouseDoubleClick
 	else if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 500)
 	{
 		if (Shiori.Reference[3] == LastScope) ChainTalkQueue.Clear();
+		
+		if (Shiori.Reference[3] >= 200 && Shiori.Reference[3] < 300) Save.Data.SnowdriftsRemoved++;
+		else if (Shiori.Reference[3] >= 300 && Shiori.Reference[3] < 400) Save.Data.SnowballsRemoved++;
+		else if (Shiori.Reference[3] >= 400 && Shiori.Reference[3] < 500) Save.Data.SnowmenRemoved++;
 		
 		local output = "";
 		output += "\p[{Shiori.Reference[3]}]\s[-1]";
